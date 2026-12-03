@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- taste-ignore: no-excessive-eyebrow-labels (3 separate views in single SPA file, <=2 per view) -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>橙C诚 · 独立开源工作室</title>
-<meta name="description" content="橙C诚的个人开源工作室：BotHive v0.7.2 安卓多 Bot 协作中枢与 Taste Engine v2.7 自主审美动效引擎。" />
+<meta name="description" content="橙C诚的个人开源工作室：BotHive v0.7.2 安卓多 Bot 协作中枢与 Taste Engine v3.5 自主审美动效引擎。" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <style>
   :root {
@@ -481,6 +482,127 @@
     .install-box { flex-direction: column; align-items: stretch; gap: 10px; }
     .install-box code { white-space: pre-wrap; word-break: break-all; }
   }
+
+  /* ── Taste Engine v3.5: Progressive Top Blur + Cursor Pressure Depression + Mobile Touch-Pulse Border Glow ── */
+  .progressive-blur-top {
+    position: fixed; top: 58px; left: 0; right: 0; height: 42px;
+    pointer-events: none; z-index: 44;
+    backdrop-filter: blur(12px) saturate(135%);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+  }
+  .tactile-press {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: perspective(920px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px)) scale(var(--sc, 1));
+    transition: transform 360ms cubic-bezier(0.34, 1.38, 0.64, 1), border-color 180ms ease;
+    will-change: transform;
+  }
+  .tactile-press.is-pointer-active,
+  .tactile-press.is-pressing {
+    transition: transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease;
+  }
+  .tactile-press::before,
+  .tactile-press::after {
+    content: ""; position: absolute; inset: 0; z-index: 3;
+    border-radius: inherit; pointer-events: none;
+    opacity: 0; transition: opacity 380ms cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+  /* Light warm-paper surface glow */
+  .tactile-press::before {
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 100, 66, 0.08), transparent 62%);
+  }
+  .tactile-press::after {
+    padding: 1.5px;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 100, 66, 0.48), transparent 62%);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+  }
+  /* Dark obsidian surface glow */
+  .tactile-press.dark::before,
+  .bix-card.tactile-press::before {
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.10), transparent 62%);
+  }
+  .tactile-press.dark::after,
+  .bix-card.tactile-press::after {
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.46), transparent 62%);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tactile-press.is-pointer-active::before,
+    .tactile-press.is-pointer-active::after {
+      opacity: 1; transition-duration: 180ms;
+    }
+  }
+  /* Cross-device tap/click bright light pulse (Mobile & Desktop pointerdown) */
+  .tactile-press.is-touch-pulse::before {
+    opacity: 1; transition-duration: 85ms;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 100, 66, 0.16), transparent 64%);
+  }
+  .tactile-press.is-touch-pulse::after {
+    opacity: 1; transition-duration: 85ms;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 100, 66, 0.72), transparent 64%);
+  }
+  .tactile-press.dark.is-touch-pulse::before,
+  .bix-card.tactile-press.is-touch-pulse::before {
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 64%);
+  }
+  .tactile-press.dark.is-touch-pulse::after,
+  .bix-card.tactile-press.is-touch-pulse::after {
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.68), transparent 64%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tactile-press { transform: none !important; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .progressive-blur-top { display: none; }
+  }
+
+
+  /* ── Taste Engine v3.5: Magnetic CTA + Right-Click Logo Brand Menu + Component Craft ── */
+  .page-section { scroll-margin-top: 84px; }
+  .metric-big, .mono-num { font-variant-numeric: tabular-nums; }
+  .magnetic-cta {
+    will-change: transform;
+    transition: transform 420ms cubic-bezier(0.34, 1.48, 0.64, 1), background-color 180ms ease, box-shadow 220ms ease;
+  }
+  .magnetic-cta.is-magnetized {
+    transition: transform 80ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 180ms ease;
+  }
+  .brand-ctx-menu {
+    position: fixed; z-index: 120; min-width: 210px; padding: 6px;
+    border-radius: 16px;
+    background: rgba(247, 245, 240, 0.84);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(24, 24, 22, 0.14);
+    box-shadow: 0 2px 6px rgba(24,24,22,0.06), 0 16px 38px rgba(24,24,22,0.16), inset 0 1px 0 rgba(255,255,255,0.75);
+    opacity: 0; transform: scale(0.92) translateY(-4px); pointer-events: none;
+    transition: opacity 160ms ease, transform 240ms cubic-bezier(0.34, 1.38, 0.64, 1);
+  }
+  .brand-ctx-menu.open { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
+  .brand-ctx-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-3);
+    padding: 6px 10px 4px; text-transform: uppercase;
+  }
+  .brand-ctx-item {
+    width: 100%; border: 0; background: transparent; color: var(--ink);
+    font-size: 13px; font-weight: 500; text-align: left;
+    padding: 8px 10px; border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: background-color 140ms ease;
+  }
+  .brand-ctx-item:hover { background: rgba(24, 24, 22, 0.07); }
+  .brand-ctx-item code { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+  @media (prefers-reduced-motion: reduce) {
+    .magnetic-cta { transform: none !important; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .brand-ctx-menu { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -526,6 +648,7 @@
     </nav>
   </div>
 </header>
+<div class="progressive-blur-top" aria-hidden="true"></div>
 
 <main>
   <!-- VIEW 1: STUDIO OVERVIEW -->
@@ -573,13 +696,13 @@
           <article class="proj-card dark tilt-card" data-go="taste" data-tilt>
             <div>
               <div class="proj-top">
-                <span class="proj-badge">Agent Skill · MIT · v2.7</span>
+                <span class="proj-badge">Agent Skill · MIT · v3.5</span>
                 <span class="mono-num" style="font-size:12px;color:#8A867E;">02</span>
               </div>
               <h2 data-i18n="p2_title">Taste Engine — 自主审美与动效引擎</h2>
               <p data-i18n="p2_desc">面向 Claude Code、Cursor、Codex 与 Antigravity 的反 AI 味技能套件。大白话转译、大厂排版蓝图、弹性转场与苹果 iOS 27 液态玻璃规范。</p>
               <div class="proj-meta">
-                <span class="proj-tag" data-i18n="p2_tag1">38 条大白话规则</span>
+                <span class="proj-tag" data-i18n="p2_tag1">58 条大白话规则</span>
                 <span class="proj-tag" data-i18n="p2_tag2">iOS 27 液态玻璃</span>
                 <span class="proj-tag" data-i18n="p2_tag3">自动审计门禁</span>
               </div>
@@ -706,7 +829,7 @@
   <div class="view-page" id="view-taste">
     <div class="page-hero">
       <div class="rail">
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span>Taste Engine v2.7 · Agent Skill · MIT</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span>Taste Engine v3.5 · Agent Skill · MIT</span></div>
         <h1 data-i18n="te_title">彻底告别紫蓝渐变 AI 模板味。</h1>
         <p class="lead" data-i18n="te_sub">面向编程助手的自主审美与动效引擎。写代码前强制联网调研并列出执行清单，将大白话翻译成精准前端规范，内置苹果 iOS 27 液态玻璃与自动反 AI 味门禁。</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;">
@@ -728,11 +851,11 @@
             <div class="stack-deck mode-horizontal expanded" data-deck>
               <div class="liquid-glass stack-card" data-slot="0" data-glass>
                 <div class="stack-card-body"><strong data-i18n="m1_t">大白话意图词典</strong><span class="sub" data-i18n="m1_d">口语秒转精准工程参数与避坑提示</span></div>
-                <span class="metric-big">38</span>
+                <span class="metric-big">58</span>
               </div>
               <div class="liquid-glass stack-card" data-slot="1" data-glass>
                 <div class="stack-card-body"><strong data-i18n="m2_t">一线大厂排版蓝图</strong><span class="sub" data-i18n="m2_d">编辑栅格、暗黑精密与独立分类架构</span></div>
-                <span class="metric-big">6</span>
+                <span class="metric-big">10</span>
               </div>
               <div class="liquid-glass stack-card" data-slot="2" data-glass>
                 <div class="stack-card-body"><strong data-i18n="m3_t">弹性可中断动效</strong><span class="sub" data-i18n="m3_d">展开缩回伸缩回弹与原生页面过渡</span></div>
@@ -927,7 +1050,7 @@
       </div>
     </div>
     <footer>
-      <span data-i18n="foot_l">橙C诚 · BotHive v0.7.2 &amp; Taste Engine v2.7</span>
+      <span data-i18n="foot_l">橙C诚 · BotHive v0.7.2 &amp; Taste Engine v3.5</span>
       <span>cxc1344.github.io © 2026</span>
     </footer>
   </div>
@@ -949,7 +1072,7 @@
       p1_title: 'BotHive — 个人智能体中枢', p1_desc: '安卓多 Bot 协作应用。自带密钥、总经理流水线派活、免 Root 本地 Ubuntu 24.04 真沙箱、独立 AI 浏览器与物理级液态玻璃界面。',
       p1_tag1: '安卓多智能体', p1_tag2: 'Ubuntu 24.04 沙箱', p1_tag3: '吉祥物 Bix', enter_bh: '进入 BotHive 专页 →', p1_dl: '下载 APK',
       p2_title: 'Taste Engine — 自主审美与动效引擎', p2_desc: '面向 Claude Code、Cursor、Codex 与 Antigravity 的反 AI 味技能套件。大白话转译、大厂排版蓝图、弹性转场与苹果 iOS 27 液态玻璃规范。',
-      p2_tag1: '38 条大白话规则', p2_tag2: 'iOS 27 液态玻璃', p2_tag3: '自动审计门禁', enter_te: '进入 Taste Engine 专页 →', copy_cmd_short: '复制安装命令', copied: '已复制 ✓',
+      p2_tag1: '58 条大白话规则', p2_tag2: 'iOS 27 液态玻璃', p2_tag3: '自动审计门禁', enter_te: '进入 Taste Engine 专页 →', copy_cmd_short: '复制安装命令', copied: '已复制 ✓',
       bh_title: '把一整支 AI 团队，装进你的口袋。', bh_sub: '不是套壳聊天框，而是真能在安卓手机本地跑 Linux 代码、控浏览器、记可溯源档案、守安全护栏的随身个人智能体中枢。',
       bh_dl: '下载最新安卓 APK', bh_repo: '查看 GitHub 源码',
       bh_feat_t: '核心架构能力（液态玻璃堆叠卡组）', bh_feat_s: '点击卡组弹性展开，或在「侧面堆叠」中点后卡让前卡飞走循环，一览 BotHive 六大硬核能力。', bh_deck_lbl: 'BotHive · 6 项核心模块',
@@ -986,7 +1109,7 @@
       close_eyebrow: '开源免费 · 持续迭代', close_title: '把它们装进你的手机与终端。', close_sub: 'BotHive 与 Taste Engine 均完全开源，零订阅费、零云端锁定。', copy_btn: '复制命令',
       lk1_t: '下载 BotHive v0.7.2 安卓安装包', lk1_s: 'Android 8.0+ · GPL-2.0 开源发行版',
       lk2_t: '浏览 BotHive 开源仓库', lk2_s: 'Kotlin + Jetpack Compose + AGSL 液态玻璃源码',
-      lk3_t: '关注开发者橙C诚的抖音', lk3_s: '实机演示与版本更新日记', foot_l: '橙C诚 · BotHive v0.7.2 & Taste Engine v2.7'
+      lk3_t: '关注开发者橙C诚的抖音', lk3_s: '实机演示与版本更新日记', foot_l: '橙C诚 · BotHive v0.7.2 & Taste Engine v3.5'
     },
     en: {
       doc_title: 'cxc1344 · Independent Open-Source Studio', brand_name: 'cxc1344', tab_overview: 'Overview',
@@ -997,7 +1120,7 @@
       p1_title: 'BotHive — Personal Agent Hub', p1_desc: 'Open-source Android multi-bot workspace with BYOK keys, manager delegation, local Ubuntu 24.04 sandbox, isolated AI browser, and physical Liquid Glass UI.',
       p1_tag1: 'Android Multi-Bot', p1_tag2: 'Ubuntu 24.04 Sandbox', p1_tag3: 'Mascot Bix', enter_bh: 'Open BotHive Page →', p1_dl: 'Download APK',
       p2_title: 'Taste Engine — Design & Motion OS', p2_desc: 'Anti-slop skill suite for Claude Code, Cursor, Codex & Antigravity. Plain-talk decoding, big-tech layouts, elastic transitions, and iOS 27 Liquid Glass.',
-      p2_tag1: '38 Plain-Talk Rules', p2_tag2: 'iOS 27 Liquid Glass', p2_tag3: 'Auto Audit Gate', enter_te: 'Open Taste Engine Page →', copy_cmd_short: 'Copy Install', copied: 'Copied ✓',
+      p2_tag1: '58 Plain-Talk Rules', p2_tag2: 'iOS 27 Liquid Glass', p2_tag3: 'Auto Audit Gate', enter_te: 'Open Taste Engine Page →', copy_cmd_short: 'Copy Install', copied: 'Copied ✓',
       bh_title: 'An entire AI team, right in your pocket.', bh_sub: 'Not another chat wrapper — a real Android workstation that runs Linux scripts, drives an isolated browser, keeps auditable memory, and guards every shell command.',
       bh_dl: 'Download Latest APK', bh_repo: 'View GitHub Source',
       bh_feat_t: 'Core Architecture (Liquid Glass Card Stack)', bh_feat_s: 'Tap trailing cards to launch the front card off-stage, or switch between Vertical and Side Deck modes.', bh_deck_lbl: 'BotHive · 6 Core Modules',
@@ -1034,7 +1157,7 @@
       close_eyebrow: 'Free & Open Source · Actively Maintained', close_title: 'Install both on your phone and terminal today.', close_sub: 'BotHive and Taste Engine are completely open source — zero subscriptions, zero cloud lock-in.', copy_btn: 'Copy',
       lk1_t: 'Download BotHive v0.7.2 APK', lk1_s: 'Android 8.0+ · Free GPL-2.0 Release',
       lk2_t: 'Browse BotHive Source on GitHub', lk2_s: 'Kotlin + Jetpack Compose + AGSL Liquid Glass',
-      lk3_t: 'Follow cxc1344 Build Logs', lk3_s: 'Live device demos and release journals', foot_l: 'cxc1344 · BotHive v0.7.2 & Taste Engine v2.7'
+      lk3_t: 'Follow cxc1344 Build Logs', lk3_s: 'Live device demos and release journals', foot_l: 'cxc1344 · BotHive v0.7.2 & Taste Engine v3.5'
     }
   };
 
@@ -1095,18 +1218,7 @@
 
   // 3D Perspective Tilt + Specular Glare
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('[data-tilt]').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        const rx = (0.5 - py) * 9;
-        const ry = (px - 0.5) * 9;
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-        card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
-        card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
-        card.style.setProperty('--glare', '1');
-      });
+    // Replaced by Taste Engine v3.5 tactile pressure controller
       card.addEventListener('pointerleave', () => {
         card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
         card.style.setProperty('--glare', '0');
@@ -1305,14 +1417,14 @@
   const getCommands = () => currentLang === 'zh' ? [
     { label: '打开 · 工作室总览', hint: '#overview', run: () => switchView('overview') },
     { label: '打开 · BotHive v0.7.2 专页', hint: '#bothive', run: () => switchView('bothive') },
-    { label: '打开 · Taste Engine v2.7 专页', hint: '#taste', run: () => switchView('taste') },
+    { label: '打开 · Taste Engine v3.5 专页', hint: '#taste', run: () => switchView('taste') },
     { label: '复制 · Taste Engine 一行安装命令', hint: 'CLI', run: () => navigator.clipboard?.writeText(INSTALL_CMD) },
     { label: '彩蛋 · 触发像素蜂 Bix 粒子脉冲', hint: 'Canvas 2D', run: () => { switchView('overview'); setTimeout(triggerBixPulse, 180); } },
     { label: '语言 · 切换至纯英文界面 (EN)', hint: 'i18n', run: () => applyLanguage('en', true) }
   ] : [
     { label: 'Go to · Studio Overview', hint: '#overview', run: () => switchView('overview') },
     { label: 'Go to · BotHive v0.7.2 Page', hint: '#bothive', run: () => switchView('bothive') },
-    { label: 'Go to · Taste Engine v2.7 Page', hint: '#taste', run: () => switchView('taste') },
+    { label: 'Go to · Taste Engine v3.5 Page', hint: '#taste', run: () => switchView('taste') },
     { label: 'Copy · Taste Engine Install Command', hint: 'CLI', run: () => navigator.clipboard?.writeText(INSTALL_CMD) },
     { label: 'Fun · Pulse Bix Particle Field', hint: 'Canvas 2D', run: () => { switchView('overview'); setTimeout(triggerBixPulse, 180); } },
     { label: 'Language · Switch to Chinese (中文)', hint: 'i18n', run: () => applyLanguage('zh', true) }
@@ -1468,6 +1580,173 @@
   const initHash = (location.hash || '').replace('#', '');
   applyLanguage('zh', true);
   if (initHash === 'bothive' || initHash === 'taste') switchView(initHash, false);
+
+  // ── Taste Engine v3.5: Localized Cursor Pressure Depression + Cross-Device Masked Border Glow ──
+  (() => {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const selectors = '[data-tilt], .proj-card, .bix-card, .metric-card, .arch-card, .compare-card';
+    document.querySelectorAll(selectors).forEach((el) => el.classList.add('tactile-press'));
+
+    let activeEl = null, activeRect = null, rafId = 0, px = 0, py = 0;
+    const pulseTimers = new WeakMap();
+
+    const applyPose = (el, rect, clientX, clientY, pressing) => {
+      const lx = clientX - rect.left;
+      const ly = clientY - rect.top;
+      el.style.setProperty('--mx', `${lx.toFixed(1)}px`);
+      el.style.setProperty('--my', `${ly.toFixed(1)}px`);
+      if (reducedMotion.matches) return;
+      const nx = Math.max(-1, Math.min(1, (lx / Math.max(rect.width, 1)) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, (ly / Math.max(rect.height, 1)) * 2 - 1));
+      const maxDeg = pressing ? 7.2 : 5.2;
+      // Right-hand CSS 3D rule: hovered/tapped corner physically depresses inward (-Z)
+      const rx = (-ny * maxDeg).toFixed(2);
+      const ry = (nx * maxDeg).toFixed(2);
+      el.style.setProperty('--rx', `${rx}deg`);
+      el.style.setProperty('--ry', `${ry}deg`);
+      el.style.setProperty('--tz', pressing ? '-5px' : '-2px');
+      el.style.setProperty('--sc', pressing ? '0.986' : '1');
+    };
+
+    const resetPose = (el) => {
+      if (!el) return;
+      el.classList.remove('is-pointer-active', 'is-pressing');
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+      el.style.setProperty('--tz', '0px');
+      el.style.setProperty('--sc', '1');
+    };
+
+    const drawHover = () => {
+      rafId = 0;
+      if (!activeEl || !activeRect) return;
+      applyPose(activeEl, activeRect, px, py, activeEl.classList.contains('is-pressing'));
+    };
+
+    document.addEventListener('pointerenter', (e) => {
+      if (!finePointer.matches || e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;
+      const el = e.target.closest('.tactile-press');
+      if (!el || el === activeEl) return;
+      if (activeEl) resetPose(activeEl);
+      activeEl = el;
+      activeRect = el.getBoundingClientRect();
+      px = e.clientX; py = e.clientY;
+      el.classList.add('is-pointer-active');
+      applyPose(el, activeRect, px, py, false);
+    }, true);
+
+    document.addEventListener('pointermove', (e) => {
+      if (!activeEl || e.pointerType !== 'mouse') return;
+      px = e.clientX; py = e.clientY;
+      if (!rafId) rafId = requestAnimationFrame(drawHover);
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', (e) => {
+      if (e.target === activeEl) {
+        cancelAnimationFrame(rafId); rafId = 0;
+        resetPose(activeEl);
+        activeEl = null; activeRect = null;
+      }
+    }, true);
+
+    // Cross-device press depression + Mobile touch-pulse border flash
+    document.addEventListener('pointerdown', (e) => {
+      if (!(e.target instanceof Element)) return;
+      const el = e.target.closest('.tactile-press');
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      el.classList.add('is-pressing', 'is-touch-pulse');
+      applyPose(el, rect, e.clientX, e.clientY, true);
+      clearTimeout(pulseTimers.get(el));
+    }, { passive: true });
+
+    const releaseAll = () => {
+      document.querySelectorAll('.tactile-press.is-pressing, .tactile-press.is-touch-pulse').forEach((el) => {
+        el.classList.remove('is-pressing');
+        if (el !== activeEl) {
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '0deg');
+          el.style.setProperty('--tz', '0px');
+          el.style.setProperty('--sc', '1');
+        }
+        clearTimeout(pulseTimers.get(el));
+        pulseTimers.set(el, setTimeout(() => el.classList.remove('is-touch-pulse'), 240));
+      });
+    };
+    window.addEventListener('pointerup', releaseAll, { passive: true });
+    window.addEventListener('pointercancel', releaseAll, { passive: true });
+  })();
+
+
+  // ── Taste Engine v3.5: Magnetic Primary CTAs + Right-Click Logo Brand Asset Menu ──
+  (() => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+
+    // 1) Magnetic pull on primary CTA buttons
+    const magTargets = document.querySelectorAll('.btn-primary, .nav-cta');
+    magTargets.forEach((btn) => {
+      btn.classList.add('magnetic-cta');
+      btn.addEventListener('pointermove', (e) => {
+        if (reduced.matches || !fine.matches || e.pointerType !== 'mouse') return;
+        const r = btn.getBoundingClientRect();
+        const dx = Math.max(-9, Math.min(9, (e.clientX - (r.left + r.width / 2)) * 0.22));
+        const dy = Math.max(-7, Math.min(7, (e.clientY - (r.top + r.height / 2)) * 0.22));
+        btn.classList.add('is-magnetized');
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.classList.remove('is-magnetized');
+        btn.style.transform = 'translate3d(0, 0, 0)';
+      });
+    });
+
+    // 2) Right-click Logo Brand Asset Menu (Vercel/Linear Easter Egg)
+    const brandEl = document.querySelector('.brand');
+    if (brandEl) {
+      const menu = document.createElement('div');
+      menu.className = 'brand-ctx-menu';
+      menu.setAttribute('role', 'menu');
+      menu.innerHTML = `
+        <div class="brand-ctx-title" translate="no">cxc1344 Brand Kit</div>
+        <button class="brand-ctx-item" data-act="svg"><span>复制 Logo SVG</span><code>SVG</code></button>
+        <button class="brand-ctx-item" data-act="hex"><span>复制品牌主色</span><code>#C96442</code></button>
+        <button class="brand-ctx-item" data-act="gh"><span>打开 GitHub 仓库</span><code>↗</code></button>
+      `;
+      document.body.appendChild(menu);
+
+      const closeMenu = () => menu.classList.remove('open');
+      brandEl.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        const x = Math.min(window.innerWidth - 224, Math.max(12, e.clientX));
+        const y = Math.min(window.innerHeight - 160, Math.max(12, e.clientY));
+        menu.style.left = `${x}px`;
+        menu.style.top = `${y}px`;
+        menu.classList.add('open');
+      });
+      menu.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.brand-ctx-item');
+        if (!btn) return;
+        const act = btn.dataset.act;
+        const svgMarkup = brandEl.querySelector('svg')?.outerHTML || '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24"><rect width="28" height="24" rx="6" fill="#171207"/></svg>';
+        if (act === 'svg' && navigator.clipboard) await navigator.clipboard.writeText(svgMarkup);
+        if (act === 'hex' && navigator.clipboard) await navigator.clipboard.writeText('#C96442');
+        if (act === 'gh') window.open('https://github.com/cxc1344/taste-engine', '_blank', 'noopener');
+        const label = btn.querySelector('span');
+        if (act !== 'gh' && label) {
+          const prev = label.textContent;
+          label.textContent = '已复制 ✓';
+          setTimeout(() => { label.textContent = prev; closeMenu(); }, 650);
+        } else {
+          closeMenu();
+        }
+      });
+      document.addEventListener('click', (e) => { if (!menu.contains(e.target)) closeMenu(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+    }
+  })();
+
 </script>
 </body>
 </html>

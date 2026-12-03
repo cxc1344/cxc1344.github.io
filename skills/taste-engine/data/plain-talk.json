@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
+  "version": "3.5.0",
   "note": "36 条中英大白话 → 高级审美 / 大厂排版 / 丝滑动效 / iOS 27 液态玻璃 / 3D与图表精准需求映射库",
   "entries": [
     {
@@ -757,6 +757,457 @@
         "hard-cut-transition"
       ],
       "load_ref": "references/02-bigtech-layouts.md"
+    },
+    {
+      "id": "cinematic-choreography",
+      "term": "电影感物理编排：起势、惯性拖尾与速度倾角 (Secondary Inertia & Anticipation)",
+      "en": "Cinematic Motion Choreography (Anticipation, Follow-Through & Velocity Tilt)",
+      "triggers": [
+        "电影感",
+        "大片感",
+        "动效没重量",
+        "动画太飘",
+        "太僵硬",
+        "起势",
+        "惯性",
+        "拖尾",
+        "丝滑高级动效",
+        "cinematic motion",
+        "weightless animation",
+        "follow through",
+        "secondary motion"
+      ],
+      "say": "把状态切换做成纯函数进度映射 u∈[0,1]，加入三层物理细节：主位移前 4–8% 反向起势、内层内容晚 45ms 阻尼回弹跟随（snap/back/spring 曲线）、拖拽或快滑时按瞬时速度微倾（±8–10°）并在静止时归零。",
+      "trap": "所有元素同帧起步同帧刹停，或者把整页绑死在不可打断的线性定时链里，一快速点击就闪烁跳帧。",
+      "pairs": [
+        "hard-cut-transition",
+        "stiff-expand-collapse"
+      ],
+      "load_ref": "references/07-cinematic-motion-and-materials.md"
+    },
+    {
+      "id": "pointer-border-glow",
+      "term": "双层遮罩指针扫光与移动端点击亮光 (Cross-Device Masked Border Glow)",
+      "en": "Masked Pointer-Glow Border Illumination",
+      "triggers": [
+        "鼠标扫光",
+        "边框微光",
+        "鼠标跟随发光",
+        "高级悬停",
+        "卡片扫光",
+        "边缘高光",
+        "pointer glow",
+        "border glow",
+        "spotlight hover",
+        "cursor light",
+        "移动端点击亮光",
+        "手机点击发光",
+        "触控反馈光",
+        "点击边框亮光",
+        "touch glow",
+        "tap flash"
+      ],
+      "say": "桌面端用单事件委托 + rAF 实时写入 --mx/--my，::before 铺 9% 淡面光、::after 用 mask-composite: exclude 仅点亮 1px 描边；移动端/触控屏在 pointerdown 时于落指坐标瞬时触发 is-touch-pulse 亮光脉冲（描边 56% 瞬亮 + 220ms 柔和衰减），绝不留粘滞 hover 残影。",
+      "trap": "把扫光写死在 @media (hover: hover) 里导致手机端点击毫无反馈，或者用大面积霓虹 box-shadow 替代 1px 精准描边。",
+      "pairs": [
+        "neon-glow",
+        "liquid-glass-surface"
+      ],
+      "load_ref": "references/07-cinematic-motion-and-materials.md"
+    },
+    {
+      "id": "hardware-pbr-material",
+      "term": "硬件级材质与舞台/表面分层 (Hardware PBR Material & Stage Separation)",
+      "en": "Hardware-Grounded Material & Stage/Surface Separation",
+      "triggers": [
+        "金属质感",
+        "拉丝金属",
+        "陶瓷质感",
+        "哑光高级",
+        "玄黑镜面",
+        "材质感",
+        "暗色高级质感",
+        "色带",
+        "渐变断层",
+        "metallic",
+        "obsidian",
+        "satin matte",
+        "material finish",
+        "color banding"
+      ],
+      "say": "严格拆分 Stage（中性无色相暗底 #050506/#0b0b0d、双色柔光、可读性暗角 scrim）与 Surface（玄黑镜银/烟金刻光/暮紫冷银/砂金暗场四套材质参数）；WebGL/Canvas 暗部渐变叠加亚像素抖动（dither/255）彻底消除 8-bit 色带。",
+      "trap": "直接往暗色背景泼大片紫蓝渐变或噪点贴图，导致界面脏灰、色带明显、前景内容被背景抢戏。",
+      "pairs": [
+        "ai-slop-look",
+        "dark-mode-muddy"
+      ],
+      "load_ref": "references/07-cinematic-motion-and-materials.md"
+    },
+    {
+      "id": "stage-recede-focus",
+      "term": "主角展开与背景退让景深 (Focal Staging & Background Recede)",
+      "en": "Focal Unfold & Background Stage Recede",
+      "triggers": [
+        "展开详情太突兀",
+        "弹窗很生硬",
+        "背景没层次",
+        "主角聚焦",
+        "拆包展开",
+        "景深退让",
+        "modal feels abrupt",
+        "focal staging",
+        "background recede",
+        "depth focus"
+      ],
+      "say": "选中主角卡片展开详情或面板时，背景舞台同步微缩退后（scale 0.965 / Z 轴后推 + 柔和压暗 kitDim），零件从主角源位按 40–70ms 错峰弹出，收起时原路收回，形成连续空间叙事。",
+      "trap": "生硬盖一层死黑半透明遮罩后瞬间闪出一个居中白框，彻底打断用户的空间定位感。",
+      "pairs": [
+        "hard-cut-transition",
+        "liquid-glass-stack"
+      ],
+      "load_ref": "references/07-cinematic-motion-and-materials.md"
+    },
+    {
+      "id": "optical-cjk-and-chips",
+      "term": "中英文光学排版、均衡折行与亮度反色 (CJK Optical Split & Balanced Chips)",
+      "en": "CJK/Latin Optical Split, Balanced Chip Wrap & Auto-Contrast",
+      "triggers": [
+        "中文排版怪",
+        "标签折行丑",
+        "孤儿标签",
+        "浅色按钮看不清字",
+        "中文字太挤",
+        "标题乱断行",
+        "orphan chip",
+        "cjk typography",
+        "auto contrast",
+        "weird line wrap"
+      ],
+      "say": "英文大标题紧字距（-0.055em）在 :lang(zh) 下自动放宽至 -0.02em、行高 1.12、word-break: keep-all，中文正文行高 1.7–1.8；多行标签按最小化两行最大宽度算法均衡断开消灭孤儿标签；动态色块按感知亮度 L>0.6 自动切深色文字。",
+      "trap": "把英文紧字距直接套到中文大标题上挤成一团，或标签行第一行 5 个、第二行孤零零挂 1 个。",
+      "pairs": [
+        "cramped-layout",
+        "flat-typography"
+      ],
+      "load_ref": "references/07-cinematic-motion-and-materials.md"
+    },
+    {
+      "id": "ambient-horizon-and-haptics",
+      "term": "克制地平线弧光与空间微音效/触感 (Restrained Horizon Glow & Micro-Cues)",
+      "en": "Optical Horizon Glow & Spatial Micro-Audio/Haptics",
+      "triggers": [
+        "地平线弧光",
+        "光晕氛围",
+        "交互音效",
+        "微音效",
+        "震动反馈",
+        "触感反馈",
+        "氛围光",
+        "horizon glow",
+        "ambient light",
+        "micro sound",
+        "haptic feedback"
+      ],
+      "say": "氛围光心保持近白、仅对色度边缘着色（避免赛博霓虹糊脸）；交互微反馈按 whoosh/card/pop/stamp 四类分级并随触发点 X 坐标微调立体声像（默认静音/需手势解锁，减弱动效自动关闭）。",
+      "trap": "在文字背后铺满高饱和发光球，或在用户未授权时自动播放刺耳提示音。",
+      "pairs": [
+        "neon-glow",
+        "motion-sickness"
+      ],
+      "load_ref": "references/07-cinematic-motion-and-materials.md"
+    },
+    {
+      "id": "cursor-pressure-tilt",
+      "term": "光标局部压感下陷 (Localized Cursor Pressure Tilt)",
+      "en": "Cursor Pressure Depression & Spring Recovery",
+      "triggers": [
+        "光标压感",
+        "鼠标压下去",
+        "按压倾斜",
+        "局部下陷",
+        "卡片压感",
+        "点哪哪陷",
+        "鼠标经过压下去",
+        "cursor pressure",
+        "press tilt",
+        "tactile depression",
+        "3d press"
+      ],
+      "say": "计算光标相对卡片中心的归一化偏移 (nx, ny) ∈ [-1, 1]，严格按 CSS 3D 右手定则施加局部下陷：rotateX = -ny * 5.5deg、rotateY = +nx * 5.5deg（光标在哪个角，哪个角就向屏幕内压下去）；pointerdown 时加深至 7.5deg + translateZ(-5px) scale(0.986)，松手/离开用弹性曲线（360ms cubic-bezier(0.34, 1.38, 0.64, 1)）回弹复原，减弱动效自动关闭 3D 倾斜。",
+      "trap": "正负号写反导致鼠标移到右上角反而右上角翘起来，或所有卡片只做生硬的全局 scale(0.98) 毫无方向压感。",
+      "pairs": [
+        "pointer-border-glow",
+        "cinematic-choreography"
+      ],
+      "load_ref": "references/07-cinematic-motion-and-materials.md"
+    },
+    {
+      "id": "cast-motion-retrofit",
+      "term": "存量页面动效增强模式 (Cast Motion-Only Retrofit)",
+      "en": "Cast Mode (Animate Without Rewriting Layout)",
+      "triggers": [
+        "只加动效",
+        "别改排版",
+        "给老页面加动画",
+        "保持原布局动起来",
+        "cast mode",
+        "animate existing"
+      ],
+      "say": "启用 cast 模式：严禁改动现有排版结构与视觉配色，先用 3 行交互命题明确「什么动、用什么物理手感、什么保持绝对静止」，再原位挂载 GPU 变换、光标压感与弹簧动效。",
+      "trap": "用户只想让按钮和卡片丝滑一点，AI 却顺手把整个页面推倒重写成另一套陌生模板。",
+      "pairs": [
+        "cinematic-choreography",
+        "cursor-pressure-tilt"
+      ],
+      "load_ref": "references/08-cross-platform-motion.md"
+    },
+    {
+      "id": "cross-platform-compose-swiftui",
+      "term": "安卓 Compose 与苹果 SwiftUI 跨端动效 (Cross-Platform Native Physics)",
+      "en": "Jetpack Compose + AGSL & SwiftUI Motion",
+      "triggers": [
+        "安卓动效",
+        "Compose动效",
+        "Jetpack Compose",
+        "AGSL",
+        "SwiftUI",
+        "苹果App动效",
+        "原生动效"
+      ],
+      "say": "安卓端使用 spring(dampingRatio=0.68f, stiffness=380f) + graphicsLayer 局部触控压感倾角 + AGSL RuntimeShader 折射玻璃 + SharedTransitionLayout；苹果端使用 .spring(response: 0.36, dampingFraction: 0.72) + matchedGeometryEffect + 原生 .glassEffect() 与触感反馈。",
+      "trap": "把网页 CSS 动画生搬硬套进安卓/苹果原生 App，或缺少 API 33 以下的降级与系统减弱动效兼容。",
+      "pairs": [
+        "ios27-liquid-glass",
+        "cursor-pressure-tilt"
+      ],
+      "load_ref": "references/08-cross-platform-motion.md"
+    },
+    {
+      "id": "honest-dashboard-analytics",
+      "term": "诚实数据看板与后台图表规范 (Honest Dashboard Design)",
+      "en": "Honest Analytics & KPI Craft",
+      "triggers": [
+        "数据后台",
+        "仪表盘",
+        "看板",
+        "图表丑",
+        "KPI卡片",
+        "漏斗图",
+        "dashboard",
+        "analytics ui"
+      ],
+      "say": "先定本屏只回答的 1 个核心问题并只放 3–6 个 KPI；1 变 0 严禁标刺眼红 -100%（改静默灰 was 1）；禁歪曲比例的梯形漏斗与大表盘（改水平步进条与子弹图）；堆叠图最多 6 色其余并 Other，坐标轴只给整数刻度。",
+      "trap": "每个 KPI 下面堆一大段废话、20 种彩虹色糊成一团、超宽屏只浮在中间一条窄栏里。",
+      "pairs": [
+        "bigtech-grid",
+        "ai-slop-look"
+      ],
+      "load_ref": "references/09-honest-dashboards-and-svg.md"
+    },
+    {
+      "id": "four-variant-live-switcher",
+      "term": "4 方案方向键实时盲选台 (4-Variant Live Switcher)",
+      "en": "Live 4-Variant Blind Comparison",
+      "triggers": [
+        "给我几个方案选",
+        "多出几版对比",
+        "方向键切换",
+        "盲选",
+        "variate",
+        "four variations",
+        "compare designs"
+      ],
+      "say": "对同一页面/组件直接产出 4 套视觉方向迥异的可运行 HTML 文件，启动内置零依赖 scripts/variate.mjs，在浏览器用 ←/→ 或 1–4 实时盲选切换，按 Enter 自动保留胜出版本。",
+      "trap": "只用文字描述 4 个抽象概念让用户靠脑补挑选，或生成 4 个只换了按钮颜色的伪变体。",
+      "pairs": [
+        "ai-slop-look",
+        "claude-editorial"
+      ],
+      "load_ref": "references/08-cross-platform-motion.md"
+    },
+    {
+      "id": "crisp-svg-icons",
+      "term": "1x 屏 SVG 图标像素锐利与统一笔触 (Crisp 1x SVG Icons)",
+      "en": "Pixel-Snapped SVG Icon Craft",
+      "triggers": [
+        "图标发虚",
+        "SVG模糊",
+        "图标粗细不一",
+        "画一套图标",
+        "blurry icons",
+        "svg icons"
+      ],
+      "say": "线描图标统一画在 24×24 整数网格上，固定 stroke-width（1.5 或 1.75）与圆角端点；严禁对图标或其父容器使用 translate(-50%) 导致半像素发虚，一律改用 flex/grid 居中。",
+      "trap": "混用 3 套不同粗细的图标库，或者用绝对定位 translate(-50%) 把 24px 图标挤在半像素上变糊。",
+      "pairs": [
+        "bigtech-grid",
+        "ai-slop-look"
+      ],
+      "load_ref": "references/09-honest-dashboards-and-svg.md"
+    },
+    {
+      "id": "progressive-edge-blur",
+      "term": "苹果级渐进边缘模糊与多层自然阴影 (Progressive Blur & Layered Shadows)",
+      "en": "Apple-Grade Progressive Edge Blur",
+      "triggers": [
+        "渐进模糊",
+        "边缘模糊",
+        "顶部过渡模糊",
+        "阴影太脏",
+        "自然阴影",
+        "progressive blur",
+        "beautiful shadows"
+      ],
+      "say": "吸顶导航或悬浮底栏下方使用 backdrop-filter + mask-image: linear-gradient(...) 实现渐进模糊溶解过渡；卡片投影用三层叠加（贴底接触影 + 主方向影 + 柔和环境散射影）取代脏灰单层阴影。",
+      "trap": "用一根生硬黑线加纯色遮挡切死滚动内容，或给浅色卡片加一块又黑又厚的脏阴影。",
+      "pairs": [
+        "ios27-liquid-glass",
+        "surface-hierarchy"
+      ],
+      "load_ref": "references/09-honest-dashboards-and-svg.md"
+    },
+    {
+      "id": "ai-reflex-traps",
+      "term": "反 AI 隐蔽套路三阶门禁 (3-Tier Anti-Reflex Gate)",
+      "en": "3-Tier Floor/Reflex/Finish Gate",
+      "triggers": [
+        "还是有AI味",
+        "假精致",
+        "假表单",
+        "眉毛字太多",
+        "标题硬标色",
+        "hallmark",
+        "ai reflex"
+      ],
+      "say": "运行 slop-check.mjs 三阶审计（FLOOR 阻断硬伤 / REFLEX 抓 AI 反射习惯 / FINISH 工艺建议），清零空壳假表单、每段必塞小英文眉毛字、H1 强行把两个字涂渐变色等隐蔽 AI 味。",
+      "trap": "去掉了紫蓝渐变却依然满屏假表单、花哨单字高亮和千篇一律的装饰性小标签。",
+      "pairs": [
+        "ai-slop-look",
+        "claude-editorial"
+      ],
+      "load_ref": "references/05-workflow-gate.md"
+    },
+    {
+      "id": "extract-website-design",
+      "term": "一键扒皮官网生成 DESIGN.md (Website Design DNA Extractor)",
+      "en": "Extract Design System from URL",
+      "triggers": [
+        "扒这个网站",
+        "抄这个网站风格",
+        "提取设计系统",
+        "生成DESIGN.md",
+        "同款配色字体",
+        "extract design system"
+      ],
+      "say": "运行内置 scripts/extract-design.mjs --url <网址> 自动抓取目标站点的色板、字体、圆角与阴影，输出 DESIGN.md 和 tokens.css，直接复用其视觉基因而不抄袭内容。",
+      "trap": "靠肉眼随便估两个相近色值，结果做出来的页面只像低配山寨版。",
+      "pairs": [
+        "claude-editorial",
+        "surface-hierarchy"
+      ],
+      "load_ref": "references/05-workflow-gate.md"
+    },
+    {
+      "id": "oklch-auto-palette",
+      "term": "OKLCH 科学配色与对比度自检 (Perceptual OKLCH Palette & WCAG Guard)",
+      "en": "OKLCH Palette & Auto-Contrast",
+      "triggers": [
+        "配一套颜色",
+        "不会配色",
+        "字看不清",
+        "对比度不够",
+        "深浅双主题配色",
+        "oklch",
+        "palette generator"
+      ],
+      "say": "运行 scripts/palette.mjs --seed <主色> 按人眼感知均匀的 OKLCH 空间生成 11 阶色板与浅/暗双主题 CSS 变量，并用 WCAG 2.2 公式强制校准文字对比度 ≥ 4.5:1。",
+      "trap": "直接把亮色主色调搬到暗黑模式里，或者浅灰字配浅白底导致阳光下完全看不清。",
+      "pairs": [
+        "optical-cjk-and-chips",
+        "dark-mode-muddy"
+      ],
+      "load_ref": "references/01-claude-aesthetic.md"
+    },
+    {
+      "id": "magnetic-and-gooey",
+      "term": "磁吸按钮与灵动岛粘液融合 (Magnetic CTA & Gooey Liquid Morph)",
+      "en": "Magnetic Button & Gooey Island",
+      "triggers": [
+        "磁吸按钮",
+        "按钮吸鼠标",
+        "灵动岛",
+        "粘液融合",
+        "炫技按钮",
+        "magnetic button",
+        "gooey morph"
+      ],
+      "say": "主按钮启用轻量磁吸（偏移系数 0.22，限幅 ±10px，移出 420ms 弹性回位，触控与减弱动效自动关闭）；双胶囊合体/分身用 SVG feGaussianBlur + feColorMatrix 实现液态粘连融合。",
+      "trap": "给页面里 20 个普通文字链接全加磁吸导致鼠标到处飘移点不准。",
+      "pairs": [
+        "cursor-pressure-tilt",
+        "ios27-liquid-glass"
+      ],
+      "load_ref": "references/10-awwwards-micro-and-components.md"
+    },
+    {
+      "id": "brand-logo-context-menu",
+      "term": "右键 Logo 弹出品牌素材彩蛋 (Right-Click Logo Brand Menu)",
+      "en": "Brand Asset Context Menu",
+      "triggers": [
+        "右键Logo",
+        "品牌彩蛋",
+        "复制SVG",
+        "官网彩蛋",
+        "logo context menu",
+        "brand assets"
+      ],
+      "say": "拦截导航栏 Logo 的 contextmenu 右键事件，弹出极简液态玻璃小菜单提供「复制 Logo SVG / 下载 Logo / 复制品牌主色」，平时零干扰、右键瞬间显大厂格调。",
+      "trap": "把品牌素材下载按钮大剌剌挂在顶栏占用宝贵导航空间。",
+      "pairs": [
+        "ios27-liquid-glass",
+        "ai-slop-look"
+      ],
+      "load_ref": "references/10-awwwards-micro-and-components.md"
+    },
+    {
+      "id": "visual-qa-and-component-craft",
+      "term": "双端防穿帮自查与 60+ 组件细节 (Visual Review Loop & Component Craft)",
+      "en": "1440px/390px Visual QA & Component Rules",
+      "triggers": [
+        "手机端撑爆",
+        "横向滚动条",
+        "数字跳动",
+        "顶栏挡住标题",
+        "空状态",
+        "表格对齐",
+        "visual review"
+      ],
+      "say": "交付前必查 1440px + 390px 零横向溢出、锚点留 scroll-margin-top、数字加 tabular-nums 防跳动、品牌名加 translate='no' 防乱译、单位/快捷键用 &nbsp; 防拆行、补全空/加载/报错四态。",
+      "trap": "只在电脑全屏看一眼就交付，手机打开右边直接多出一条白边或标题被吸顶栏切掉一半。",
+      "pairs": [
+        "bigtech-grid",
+        "ai-reflex-traps"
+      ],
+      "load_ref": "references/10-awwwards-micro-and-components.md"
+    },
+    {
+      "id": "auto-update-skill",
+      "term": "官方 GitHub 自动检测更新 (Official GitHub Auto-Updater)",
+      "en": "Auto-Update from cxc1344/taste-engine",
+      "triggers": [
+        "自动更新",
+        "检查更新",
+        "升级skill",
+        "最新版本",
+        "update skill",
+        "check update"
+      ],
+      "say": "运行 scripts/update.mjs（支持 --check 仅检测、--resync 更新后自动同步全部 12 款 AI 工具目录），自动对比官方 GitHub 仓库 cxc1344/taste-engine 的最新版本号并拉取升级。",
+      "trap": "长期停留在旧版规范，漏掉最新的液态玻璃、动效物理与反 AI 味检测规则。",
+      "pairs": [
+        "ai-reflex-traps"
+      ],
+      "load_ref": "references/05-workflow-gate.md"
     }
   ]
 }
