@@ -1216,15 +1216,7 @@
     ribbon.style.transform = `scaleX(${p})`;
   }, { passive: true });
 
-  // 3D Perspective Tilt + Specular Glare
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // Replaced by Taste Engine v3.5 tactile pressure controller
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-        card.style.setProperty('--glare', '0');
-      });
-    });
-  }
+  // 3D Cursor Pressure + Touch-Pulse handled by Taste Engine v3.5 delegated controller below
 
   // Interactive Spring-Physics Bix Pixel Particle Field (Canvas 2D)
   let triggerBixPulse = () => {};
