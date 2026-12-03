@@ -1,5 +1,5 @@
 {
-  "version": "3.5.0",
+  "version": "4.9.0",
   "note": "36 条中英大白话 → 高级审美 / 大厂排版 / 丝滑动效 / iOS 27 液态玻璃 / 3D与图表精准需求映射库",
   "entries": [
     {
@@ -1208,6 +1208,247 @@
         "ai-reflex-traps"
       ],
       "load_ref": "references/05-workflow-gate.md"
+    },
+    {
+      "id": "gpt-bold-override",
+      "term": "GPT/Codex/Dots 破格大胆模式 (GPT Bold Override)",
+      "en": "GPT / Codex Anti-Timidity Bold Mode",
+      "triggers": [
+        "GPT太土",
+        "Codex太丑",
+        "太保守",
+        "不够敢",
+        "破格一点",
+        "大胆一点",
+        "gpt taste",
+        "codex bold",
+        "dots"
+      ],
+      "say": "启用 taste-engine-gpt 专版：锁定 DESIGN_VARIANCE=8、MOTION_INTENSITY=8，先跑 scripts/deal.mjs --bold --record 强制发牌打破默认居中紫蓝模板，禁止交骨架半成品，强制落地 2 项顶级触感炫技与 12 列无缝网格。",
+      "trap": "对 GPT 只说“做得好看一点”，它只会交出最安全、毫无个性的居中三栏白框模板。",
+      "pairs": [
+        "ai-slop-look",
+        "cursor-pressure-tilt"
+      ],
+      "load_ref": "references/11-gpt-bold-and-anti-convergence.md"
+    },
+    {
+      "id": "look-ledger-anti-repeat",
+      "term": "外观账本防撞脸发牌 (Look Ledger Anti-Repetition)",
+      "en": "Look Ledger & Entropy Dealer",
+      "triggers": [
+        "每次都长一样",
+        "撞脸了",
+        "换个风格",
+        "别总是同一套",
+        "look ledger",
+        "always looks the same"
+      ],
+      "say": "通过 scripts/deal.mjs 读取 ~/.taste-engine-ledger.json 外观账本，自动避开最近 4 次交付用过的布局、明暗极性与字体组合，确保每个新项目都有独立辨识度。",
+      "trap": "连做五个网页全都是暖米白配衬线或全都是暗黑紫，审美疲劳严重。",
+      "pairs": [
+        "gpt-bold-override",
+        "four-variant-live-switcher"
+      ],
+      "load_ref": "references/11-gpt-bold-and-anti-convergence.md"
+    },
+    {
+      "id": "nothing-industrial-subtract",
+      "term": "工业极简减法与「色彩即事件」 (Subtract First & Color as Event)",
+      "en": "Industrial Warmth (Nothing Philosophy)",
+      "triggers": [
+        "Nothing风格",
+        "工业极简",
+        "太花哨了",
+        "做减法",
+        "黑白红",
+        "nothing design",
+        "industrial minimal"
+      ],
+      "say": "做减法不做加法：每个像素必须靠信息价值存在；纯单色（暖白或 OLED 黑）作为画布、暴露精密细线网格充当装饰，高饱和色只作为「事件」出现在实时状态或唯一主操作上。",
+      "trap": "把极简误解成删光所有层次变成简陋白纸，或给每个小标签都涂满五颜六色。",
+      "pairs": [
+        "hardware-pbr-material",
+        "ai-slop-look"
+      ],
+      "load_ref": "references/11-gpt-bold-and-anti-convergence.md"
+    },
+    {
+      "id": "physical-object-metaphor",
+      "term": "现实物件隐喻先行 (Real-World Object Metaphor)",
+      "en": "Physical Metaphor First (App Craft)",
+      "triggers": [
+        "App没灵魂",
+        "不像真App",
+        "产品气质",
+        "苹果设计奖",
+        "physical metaphor",
+        "app prototype"
+      ],
+      "say": "画屏之前先用一句话定死「这个功能在现实世界里长什么样」（如菜谱像带旁注栏的精装书、音效台像精密铝制旋钮面板），再把这套物理结构翻译成界面层级与触感反馈。",
+      "trap": "所有 App 不管做什么业务，打开全都是顶部搜索框 + 底部四个 Tab + 千篇一律的列表卡片。",
+      "pairs": [
+        "cross-platform-compose-swiftui",
+        "cinematic-choreography"
+      ],
+      "load_ref": "references/11-gpt-bold-and-anti-convergence.md"
+    },
+    {
+      "id": "live-style-preview-picker",
+      "term": "开工前提问 + 现场出风格预览图挑选 (Live Style Preview Picker)",
+      "en": "Pre-Build Interactive Style Preview",
+      "triggers": [
+        "帮我挑风格",
+        "先看风格预览",
+        "Claude风格看腻了",
+        "换点新风格",
+        "风格预览图",
+        "pick a style",
+        "style preview"
+      ],
+      "say": "开工前不要直接闷头套暖米白 Claude 模板：先从 16 套风格库（东方和纸、宋瓷天青、玄黑镜银、瑞士网格、孔版印刷、拟真合成器、琥珀光场等）挑出 4 套反差最大的方向，运行 scripts/preview-styles.mjs 现场生成可视化预览画廊，让用户看图点选后再全量开发。",
+      "trap": "不管用户做什么产品，AI 永远只给一套暖米白配衬线，看多了一样审美疲劳。",
+      "pairs": [
+        "look-ledger-anti-repeat",
+        "four-variant-live-switcher"
+      ],
+      "load_ref": "references/12-styles-arttype-and-motion-lab.md"
+    },
+    {
+      "id": "eastern-washi-celadon",
+      "term": "原创东方美学：京都和纸墨韵 / 宋瓷天青 (Eastern Washi & Celadon)",
+      "en": "Kyoto Washi Ink & Song Celadon Styles",
+      "triggers": [
+        "东方美学",
+        "新中式",
+        "宋瓷",
+        "天青色",
+        "和纸",
+        "水墨",
+        "书卷气",
+        "国风高级",
+        "washi",
+        "celadon"
+      ],
+      "say": "选用 kyoto-washi-ink（宣纸底 #F4F0E6 + 松烟墨 #1B1917 + 朱砂小印 #B83B2A + 竖排题签）或 song-celadon-porcelain（汝窑天青 #E7EFEA + 釉面微光宋体），绝不用大红大金龙纹等廉价伪国风。",
+      "trap": "一说中式就堆大红背景、金色发光祥云和土味毛笔字。",
+      "pairs": [
+        "optical-cjk-and-chips",
+        "live-style-preview-picker"
+      ],
+      "load_ref": "references/12-styles-arttype-and-motion-lab.md"
+    },
+    {
+      "id": "art-typography-lab",
+      "term": "10 套纯代码高级艺术字 (High-Craft Art Typography)",
+      "en": "CSS & SVG Art Typography Lab",
+      "triggers": [
+        "艺术字",
+        "标题酷一点",
+        "镂空字",
+        "描边字",
+        "扫光字",
+        "叠印字",
+        "环形字",
+        "解码字",
+        "art typography",
+        "kinetic type"
+      ],
+      "say": "按风格匹配 10 套零图片艺术字：镂空描边填充、遮罩逐行升起、可变字重波浪、孔版双色错位叠印、金属单次掠射扫光、竖排朱砂印章、等宽字符解码跳变、SVG 环形绕排、mix-blend-mode 光学反色与焦深虚实聚焦。",
+      "trap": "给标题套俗气彩虹渐变、粗黑立体字或无限闪烁霓虹描边。",
+      "pairs": [
+        "optical-cjk-and-chips",
+        "ai-slop-look"
+      ],
+      "load_ref": "references/12-styles-arttype-and-motion-lab.md"
+    },
+    {
+      "id": "tactile-hardware-and-riso",
+      "term": "拟真合成器硬件 & 孔版印刷独立志 (Tactile Synth & Risograph)",
+      "en": "Tactile Hardware & Risograph Press",
+      "triggers": [
+        "拟真按钮",
+        "实体按键",
+        "合成器风格",
+        "孔版印刷",
+        "独立杂志",
+        "复古印刷",
+        "teenage engineering",
+        "risograph"
+      ],
+      "say": "硬件风用 tactile-skeuo-hardware（哑光工程灰 #E6E6E1 + 凹凸物理键帽 + 信号橙 #FF4D00 + 按压微震）；印刷风用 risograph-zine-press（米黄纸底 #F6EFE0 + 钴蓝油墨 #17204A + 荧光橘红错位叠印）。",
+      "trap": "拟物做成 2010 年代油腻高光塑料，或复古风只加一层脏滤镜。",
+      "pairs": [
+        "cursor-pressure-tilt",
+        "art-typography-lab"
+      ],
+      "load_ref": "references/12-styles-arttype-and-motion-lab.md"
+    },
+    {
+      "id": "extended-motion-arsenal",
+      "term": "12 套进阶交互动效库 (Next-Gen Motion Arsenal)",
+      "en": "12 GPU Motion Recipes (Odometer, Sticky Deck, Draw-In)",
+      "triggers": [
+        "新动效",
+        "数字滚动",
+        "翻牌动画",
+        "手绘描边",
+        "橡皮筋回弹",
+        "涟漪点击",
+        "堆叠滚动",
+        "odometer",
+        "sticky deck"
+      ],
+      "say": "按场景选用 12 套纯 GPU 动效：滚动层叠卡、橡皮筋越界回弹、惯性拖拽投掷、1px 光学涟漪圆环、等宽数字翻牌滚动（Odometer）、3D 物理双面翻卡、SVG 路径手绘生长等，全部尊重 prefers-reduced-motion。",
+      "trap": "全页所有元素堆满五花八门的动画导致头晕掉帧，或动画不可打断。",
+      "pairs": [
+        "cinematic-choreography",
+        "cursor-pressure-tilt"
+      ],
+      "load_ref": "references/12-styles-arttype-and-motion-lab.md"
+    },
+    {
+      "id": "universal-power-mode",
+      "term": "全工具通用「强力破格模式」 (Universal Power Mode)",
+      "en": "Power / Bold Mode for Any AI Agent",
+      "triggers": [
+        "开强力模式",
+        "强力模式",
+        "拉满审美",
+        "power mode",
+        "bold mode",
+        "全工具强力"
+      ],
+      "say": "Claude、Gemini、Cursor、DSH、OpenCode、WorkBuddy、GPT/Codex 等全部 14 款工具均可随时开启强力模式（scripts/deal.mjs --power）：锁死构图破格度 8/10、动效强度 8/10、现场出 4 套风格预览并强制落地至少 2 项触感炫技；使用 GPT/Codex 模型时系统会主动建议开启。",
+      "trap": "以为只有 GPT 能开强力模式，或默认关闭导致需要炫技的个人站/作品集不够惊艳。",
+      "pairs": [
+        "gpt-bold-override",
+        "live-style-preview-picker"
+      ],
+      "load_ref": "references/11-gpt-bold-and-anti-convergence.md"
+    },
+    {
+      "id": "aqua-ice-cube-style",
+      "term": "水漾蓝冰块卡片风格 (Aqua Splash 2027 Crystal Ice UI)",
+      "en": "Pantone 2027 Aqua Splash Ice-Cube Style",
+      "triggers": [
+        "冰块卡片",
+        "冰块质感",
+        "水漾蓝",
+        "清爽感",
+        "清爽风格",
+        "Pantone 2027",
+        "Aqua Splash",
+        "ice cube",
+        "夏日清爽"
+      ],
+      "say": "采用 aqua-ice-cube（ice-cube-pool 骨架）：日光水波焦散底 + 晶莹厚切面冰块卡片（顶左 2–3px 纯白厚倒角内高光 + 底右青蓝折射内影 + 青蓝透水外影，严禁脏黑阴影），配合按压入水下沉与浮力回弹（cubic-bezier(0.34,1.56,0.64,1)）及点击 1px 水波涟漪扩散，深海青文字 #0B393E 保障高对比度。",
+      "trap": "用纯白透明方块加脏灰阴影假装冰块，或者文字用浅青色导致在亮水面上根本看不清。",
+      "pairs": [
+        "ios27-liquid-glass",
+        "cursor-pressure-tilt"
+      ],
+      "load_ref": "references/12-styles-arttype-and-motion-lab.md"
     }
   ]
 }

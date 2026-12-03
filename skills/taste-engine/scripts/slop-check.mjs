@@ -224,7 +224,7 @@ for (const file of files) {
 }
 
 const score = Math.max(0, 100 - errors * 15 - warnings * 5);
-console.log(`\nTaste Engine v3.0 3-Tier Audit — Score: ${score}/100 (FLOOR: ${errors} | REFLEX: ${warnings} | FINISH: ${infos} across ${files.length} file(s))\n`);
+console.log(`\nTaste Engine v4.0 3-Tier Audit — Score: ${score}/100 (FLOOR: ${errors} | REFLEX: ${warnings} | FINISH: ${infos} across ${files.length} file(s))\n`);
 for (const f of findings) {
   console.log(`  [${f.tier}/${f.severity}] ${f.file}:${f.line} (${f.id})`);
   console.log(`    -> ${f.message}`);
