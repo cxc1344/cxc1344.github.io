@@ -1,2003 +1,420 @@
 <!DOCTYPE html>
-<!-- taste-ignore: no-excessive-eyebrow-labels (3 separate views in single SPA file, <=2 per view) -->
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>橙C诚 · 独立开源工作室</title>
-<meta name="description" content="橙C诚的个人开源工作室：BotHive v0.7.2 安卓多 Bot 协作中枢与 Taste Engine v4.9 自主审美动效引擎。" />
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<meta name="description" content="橙C诚的个人开源工作室：BotHive v0.7.2 安卓多 Bot 协作中枢与 Taste Engine v5.0 反 AI 味审美引擎。">
+<meta name="theme-color" content="#0e0b06">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  :root {
-    --canvas: #F7F5F0;
-    --surface: #FFFFFF;
-    --surface-muted: #EFECE4;
-    --obsidian: #131312;
-    --obsidian-surface: #1C1C1A;
-    --ink: #181816;
-    --ink-2: #55524B;
-    --ink-3: #837E74;
-    --hairline: rgba(24, 24, 22, 0.10);
-    --hairline-strong: rgba(24, 24, 22, 0.18);
-    --hairline-dark: rgba(255, 255, 255, 0.10);
-    --accent: #C96442;
-    --amber: #D99B16;
-    --amber-soft: rgba(247, 185, 40, 0.16);
-    --font-serif: "Newsreader", "Iowan Old Style", "Songti SC", "Noto Serif SC", Georgia, serif;
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Inter", system-ui, sans-serif;
-    --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
-    /* iOS 27 Liquid Glass optical tokens */
-    --lg-tint: 0.5;
-    --lg-alpha: calc(0.18 + var(--lg-tint) * 0.58);
-    --lg-blur: calc(14px + var(--lg-tint) * 14px);
-    --lg-sat: calc(185% - var(--lg-tint) * 35%);
-    --lg-edge-dark: calc(0.12 + var(--lg-tint) * 0.10);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html {
-    background: var(--canvas); color: var(--ink); font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased; scroll-behavior: smooth; overflow-x: clip;
-  }
-  body { min-height: 100vh; line-height: 1.6; overflow-x: clip; display: flex; flex-direction: column; }
-  main { flex: 1; view-transition-name: page-view; }
-  .project-cards > *, .sandbox-grid > *, .preview-craft > *, .lg-layout > *, .reveal-grid > *, .closing-grid > *, .hero-split > * {
-    min-width: 0; max-width: 100%;
-  }
-
-  /* ── Top Scroll Progress Ribbon ── */
-  .scroll-ribbon {
-    position: fixed; top: 0; left: 0; height: 2.5px; width: 100%; z-index: 90;
-    background: linear-gradient(90deg, var(--accent), #E6A93C);
-    transform-origin: left center; transform: scaleX(0); pointer-events: none;
-  }
-
-  .rail { max-width: 1140px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 36px); width: 100%; }
-
-  /* ── Flagship Sticky Header ── */
-  header {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(247, 245, 240, 0.88);
-    backdrop-filter: blur(18px) saturate(145%);
-    -webkit-backdrop-filter: blur(18px) saturate(145%);
-    border-bottom: 1px solid var(--hairline);
-  }
-  .nav-inner { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .brand {
-    display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; flex-shrink: 0;
-    font-weight: 600; font-size: 15px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; cursor: pointer;
-  }
-  .brand-bee {
-    width: 28px; height: 24px; border-radius: 6px; overflow: hidden; flex-shrink: 0;
-    image-rendering: pixelated; background: #171207; display: grid; place-items: center;
-  }
-
-  .view-tabs {
-    display: inline-flex; align-items: center; background: var(--surface-muted);
-    border: 1px solid var(--hairline); border-radius: 999px; padding: 3px; gap: 2px;
-  }
-  .view-tab {
-    border: 0; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 500;
-    padding: 5px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-    transition: background-color 180ms ease, color 180ms ease, transform 220ms cubic-bezier(0.34, 1.45, 0.64, 1);
-  }
-  .view-tab:active { transform: scale(0.95); }
-  .view-tab.active { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-
-  .mobile-subbar {
-    display: none; border-top: 1px solid var(--hairline);
-    padding: 8px 16px; justify-content: center; background: rgba(247, 245, 240, 0.94);
-  }
-
-  .nav-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
-  .kbd-trigger {
-    display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 11.5px;
-    color: var(--ink-2); background: var(--surface); border: 1px solid var(--hairline-strong);
-    padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-    transition: transform 220ms cubic-bezier(0.34, 1.45, 0.64, 1), border-color 160ms ease;
-  }
-  .kbd-trigger:hover { border-color: var(--ink); color: var(--ink); }
-  .kbd-trigger:active { transform: scale(0.95); }
-
-  .lang-switch {
-    display: inline-flex; align-items: center; background: var(--surface-muted);
-    border: 1px solid var(--hairline); border-radius: 999px; padding: 3px; gap: 2px;
-  }
-  .lang-btn {
-    border: 0; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 600;
-    padding: 4px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-    transition: background-color 180ms ease, color 180ms ease, transform 220ms cubic-bezier(0.34, 1.45, 0.64, 1);
-  }
-  .lang-btn:active { transform: scale(0.95); }
-  .lang-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
-
-  .btn-primary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    background: var(--ink); color: #FAF9F6; border: 1px solid var(--ink);
-    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
-    cursor: pointer; white-space: nowrap; text-decoration: none; flex-shrink: 0;
-    transition: transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1), opacity 160ms ease;
-  }
-  .btn-primary:hover { opacity: 0.92; }
-  .btn-primary:active { transform: scale(0.96); }
-
-  .btn-secondary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    background: var(--surface); color: var(--ink); border: 1px solid var(--hairline-strong);
-    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
-    cursor: pointer; white-space: nowrap; text-decoration: none; flex-shrink: 0;
-    transition: transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1), border-color 160ms ease;
-  }
-  .btn-secondary:hover { border-color: var(--ink); }
-  .btn-secondary:active { transform: scale(0.96); }
-
-  .cmd-pill {
-    font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--ink-2);
-    background: var(--surface); border: 1px solid var(--hairline-strong);
-    padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-    transition: transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1), border-color 160ms ease, color 160ms ease;
-  }
-  .cmd-pill:hover { border-color: var(--ink); color: var(--ink); }
-  .cmd-pill:active { transform: scale(0.96); }
-
-  /* ── Strict View Isolation ── */
-  .view-page { display: none; }
-  .view-page.active { display: block; }
-
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--font-mono); font-size: 11.5px; color: var(--accent);
-    letter-spacing: 0.04em; margin-bottom: 14px;
-  }
-  .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  h1 {
-    font-family: var(--font-serif); font-weight: 500;
-    font-size: clamp(2.05rem, 4.4vw, 3.7rem); line-height: 1.08;
-    letter-spacing: -0.032em; color: var(--ink); margin-bottom: 16px;
-  }
-  .lead { font-size: clamp(14.5px, 1.4vw, 16.5px); color: var(--ink-2); max-width: 54ch; margin-bottom: 26px; }
-
-  .page-hero { padding: clamp(36px, 6vw, 72px) 0 clamp(32px, 5vw, 56px); border-bottom: 1px solid var(--hairline); }
-  .page-section { padding: clamp(38px, 6vw, 68px) 0; border-bottom: 1px solid var(--hairline); }
-  .page-section:last-of-type { border-bottom: 0; }
-  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
-  .sec-head h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.45rem, 2.6vw, 2.1rem); letter-spacing: -0.025em; }
-  .sec-head p { font-size: 14px; color: var(--ink-2); margin-top: 6px; max-width: 54ch; }
-
-  /* ── FLEX #1: Interactive Spring-Particle Bix Canvas in Hero ── */
-  .hero-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(22px, 4vw, 44px); align-items: center; margin-bottom: 34px; }
-  .particle-stage {
-    position: relative; height: 236px; border-radius: 28px; overflow: hidden;
-    background: radial-gradient(circle at 30% 25%, #2b2214 0%, #141311 65%, #0c0c0b 100%);
-    border: 1px solid rgba(255,255,255,0.10); cursor: crosshair; touch-action: none;
-    box-shadow: 0 24px 60px -26px rgba(24, 24, 22, 0.35);
-  }
-  .particle-stage canvas { width: 100%; height: 100%; display: block; }
-  .particle-hud {
-    position: absolute; left: 14px; right: 14px; bottom: 12px;
-    display: flex; justify-content: space-between; align-items: center; pointer-events: none;
-    font-family: var(--font-mono); font-size: 11px; color: rgba(255, 228, 158, 0.82);
-  }
-
-  /* ── FLEX #2: 3D Perspective Tilt Cards with Live Specular Glare ── */
-  .project-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .tilt-card {
-    position: relative; transform-style: preserve-3d; will-change: transform;
-    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
-  }
-  .tilt-card::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: radial-gradient(280px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.22), transparent 65%);
-    opacity: var(--glare, 0); transition: opacity 220ms ease;
-  }
-  .proj-card {
-    background: var(--surface); border: 1px solid var(--hairline); border-radius: 28px;
-    padding: clamp(24px, 3.5vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
-    cursor: pointer; overflow: hidden;
-  }
-  .proj-card.dark { background: var(--obsidian); color: #ECEAE4; border-color: rgba(255,255,255,0.10); }
-  .proj-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .proj-badge { font-family: var(--font-mono); font-size: 11px; padding: 3px 10px; border-radius: 999px; background: var(--amber-soft); color: #9A6B00; font-weight: 600; white-space: nowrap; }
-  .proj-card.dark .proj-badge { background: rgba(201, 100, 66, 0.22); color: #F2A88B; }
-  .proj-card h2 { font-family: var(--font-serif); font-size: clamp(1.4rem, 2.3vw, 1.85rem); letter-spacing: -0.024em; margin-top: 12px; }
-  .proj-card p { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
-  .proj-card.dark p { color: #A6A299; }
-  .proj-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
-  .proj-tag { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--canvas); border: 1px solid var(--hairline); color: var(--ink-2); }
-  .proj-card.dark .proj-tag { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.10); color: #D2CEC4; }
-  .proj-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .proj-card.dark .btn-primary { background: #FAF9F6; color: var(--ink); border-color: #FAF9F6; }
-  .proj-card.dark .btn-secondary { background: transparent; color: #ECEAE4; border-color: rgba(255,255,255,0.20); }
-
-  /* ── Shared Reusable iOS 27 Liquid Glass & Universal Dual-Axis Stack Engine ── */
-  .liquid-glass {
-    position: relative; z-index: 5; border-radius: 999px;
-    background: rgb(255 255 255 / var(--lg-alpha));
-    backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
-    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
-    border: 0.5px solid rgb(255 255 255 / calc(0.42 + var(--lg-tint) * 0.32));
-    box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.82), inset 0 -1px 1.5px rgb(15 23 42 / var(--lg-edge-dark)), 0 12px 32px -10px rgb(15 23 42 / 0.28), 0 0 0 0.5px rgb(15 23 42 / var(--lg-edge-dark));
-    color: #141619; overflow: hidden;
-    transition: transform 320ms cubic-bezier(0.34, 1.38, 0.64, 1), box-shadow 220ms ease;
-  }
-  .liquid-glass::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-    background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.48), transparent 65%);
-    opacity: var(--hover-glow, 0); transition: opacity 180ms ease;
-  }
-  .liquid-glass:hover { --hover-glow: 1; }
-  .liquid-glass:active { transform: scale(0.97); }
-  .mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; }
-
-  /* Universal Stacked Deck Stage (used for BotHive 6 Capabilities, Taste Engine 4 Metrics, AND Notification Demo!) */
-  .deck-shell {
-    background: var(--surface); border: 1px solid var(--hairline); border-radius: 28px;
-    padding: clamp(16px, 2.5vw, 24px); display: flex; flex-direction: column; gap: 16px;
-  }
-  .deck-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .deck-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .deck-stage {
-    position: relative; border-radius: 24px; padding: 18px; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .deck-stage.theme-amber {
-    min-height: 290px;
-    background: radial-gradient(circle at 18% 22%, #d99b16 0%, transparent 48%), radial-gradient(circle at 82% 80%, #2f5d62 0%, transparent 52%), linear-gradient(135deg, #161513 0%, #2a2419 100%);
-  }
-  .deck-stage.theme-terracotta {
-    min-height: 270px;
-    background: radial-gradient(circle at 22% 24%, #e39a74 0%, transparent 50%), radial-gradient(circle at 80% 78%, #4b79a1 0%, transparent 52%), linear-gradient(135deg, #1b222c 0%, #324154 100%);
-  }
-  .deck-stage.theme-ocean {
-    min-height: 268px;
-    background: radial-gradient(circle at 22% 25%, #e3a27b 0%, transparent 50%), radial-gradient(circle at 82% 75%, #4d7ea8 0%, transparent 52%), linear-gradient(135deg, #1e2631 0%, #334357 100%);
-  }
-
-  .stack-deck { position: relative; width: 100%; max-width: 680px; }
-  .stack-card {
-    position: absolute; left: 0; right: 0; top: 0; border-radius: 24px; cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    transform-origin: center top;
-    transition: transform 440ms cubic-bezier(0.34, 1.38, 0.64, 1), opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
-  }
-  .stack-card-body { min-width: 0; flex: 1; }
-  .stack-card strong { display: block; font-size: 13.5px; line-height: 1.28; color: #141619; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .stack-card span.sub { display: block; font-size: 11.8px; line-height: 1.3; color: rgba(20,22,25,0.74); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .stack-card .metric-big { font-family: var(--font-serif); font-size: 24px; line-height: 1; font-weight: 600; color: #141619; font-variant-numeric: tabular-nums; flex-shrink: 0; }
-  .primary-badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-    background: rgba(24, 24, 22, 0.13); color: #141619; flex-shrink: 0;
-  }
-
-  /* Vertical Mode (Top-Pinned + Graceful Partial Overlap when Expanded) */
-  .stack-deck.mode-vertical { height: 220px; }
-  .stack-deck.mode-vertical.tall { height: 270px; }
-  .stack-deck.mode-vertical .stack-card { height: 60px; padding: 14px 18px 8px; align-items: flex-end; }
-  .stack-deck.mode-vertical .stack-card[data-slot="0"] { z-index: 6; transform: translate3d(0, 0px, 0) scale(1); opacity: 1; align-items: center; padding: 0 18px; }
-  .stack-deck.mode-vertical .stack-card[data-slot="1"] { z-index: 5; transform: translate3d(0, 11px, 0) scale(0.95); opacity: 0.86; }
-  .stack-deck.mode-vertical .stack-card[data-slot="2"] { z-index: 4; transform: translate3d(0, 21px, 0) scale(0.90); opacity: 0.70; }
-  .stack-deck.mode-vertical .stack-card[data-slot="3"] { z-index: 3; transform: translate3d(0, 30px, 0) scale(0.85); opacity: 0.50; }
-  .stack-deck.mode-vertical .stack-card[data-slot="4"],
-  .stack-deck.mode-vertical .stack-card[data-slot="5"] { z-index: 1; transform: translate3d(0, 36px, 0) scale(0.80); opacity: 0; pointer-events: none; }
-
-  .stack-deck.mode-vertical.expanded .stack-card[data-slot="0"] { transform: translate3d(0, 0px, 0) scale(1); opacity: 1; }
-  .stack-deck.mode-vertical.expanded .stack-card[data-slot="1"] { transform: translate3d(0, 48px, 0) scale(0.985); opacity: 0.96; }
-  .stack-deck.mode-vertical.expanded .stack-card[data-slot="2"] { transform: translate3d(0, 96px, 0) scale(0.97); opacity: 0.93; }
-  .stack-deck.mode-vertical.expanded .stack-card[data-slot="3"] { transform: translate3d(0, 144px, 0) scale(0.955); opacity: 0.90; }
-  .stack-deck.mode-vertical.expanded .stack-card[data-slot="4"] { z-index: 2; transform: translate3d(0, 192px, 0) scale(0.94); opacity: 0.87; pointer-events: auto; }
-  .stack-deck.mode-vertical.expanded .stack-card[data-slot="5"] { z-index: 1; transform: translate3d(0, 240px, 0) scale(0.925); opacity: 0.84; pointer-events: auto; }
-  .stack-deck.mode-vertical.tall.expanded { height: 306px; }
-
-  /* Side / Diagonal Mode (Sketch-Accurate Partial Overlap + Click-Next Fly-Out & Fade-In!) */
-  .stack-deck.mode-horizontal { height: 242px; display: block; }
-  .stack-deck.mode-horizontal .stack-card {
-    top: 50%; left: 50%; right: auto; width: 178px; height: 122px;
-    margin-left: -89px; margin-top: -61px; border-radius: 26px; padding: 14px 16px;
-    flex-direction: column; align-items: flex-start; justify-content: space-between; transform-origin: center center;
-  }
-  .stack-deck.mode-horizontal .stack-card strong,
-  .stack-deck.mode-horizontal .stack-card span.sub { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .stack-deck.mode-horizontal .stack-card[data-slot="0"] { z-index: 6; transform: translate3d(28px, 24px, 0) scale(1) rotate(0deg); opacity: 1; }
-  .stack-deck.mode-horizontal .stack-card[data-slot="1"] { z-index: 5; transform: translate3d(2px, 8px, 0) scale(0.93) rotate(-3deg); opacity: 0.88; }
-  .stack-deck.mode-horizontal .stack-card[data-slot="2"] { z-index: 4; transform: translate3d(-24px, -8px, 0) scale(0.86) rotate(-6deg); opacity: 0.72; }
-  .stack-deck.mode-horizontal .stack-card[data-slot="3"],
-  .stack-deck.mode-horizontal .stack-card[data-slot="4"],
-  .stack-deck.mode-horizontal .stack-card[data-slot="5"] { z-index: 1; transform: translate3d(-48px, -24px, 0) scale(0.78) rotate(-9deg); opacity: 0; pointer-events: none; }
-
-  .stack-deck.mode-horizontal.expanded .stack-card[data-slot="0"] { z-index: 6; transform: translate3d(52px, 48px, 0) scale(1) rotate(0deg); opacity: 1; }
-  .stack-deck.mode-horizontal.expanded .stack-card[data-slot="1"] { z-index: 5; transform: translate3d(0px, 2px, 0) scale(0.96) rotate(-1.5deg); opacity: 0.94; }
-  .stack-deck.mode-horizontal.expanded .stack-card[data-slot="2"] { z-index: 4; transform: translate3d(-52px, -44px, 0) scale(0.91) rotate(-3deg); opacity: 0.84; }
-  .stack-deck.mode-horizontal.expanded .stack-card[data-slot="3"],
-  .stack-deck.mode-horizontal.expanded .stack-card[data-slot="4"],
-  .stack-deck.mode-horizontal.expanded .stack-card[data-slot="5"] { z-index: 1; transform: translate3d(-78px, -66px, 0) scale(0.82) rotate(-5deg); opacity: 0; pointer-events: none; }
-
-  .stack-deck.mode-horizontal .stack-card.fly-out {
-    z-index: 10 !important; transform: translate3d(210px, 82px, 0) scale(0.9) rotate(13deg) !important;
-    opacity: 0 !important; transition: transform 340ms cubic-bezier(0.32, 0, 0.67, 0), opacity 260ms ease !important; pointer-events: none;
-  }
-  .stack-deck.mode-horizontal .stack-card.emerge-start {
-    transition: none !important; transform: translate3d(-92px, -78px, 0) scale(0.74) rotate(-8deg) !important;
-    opacity: 0 !important; filter: blur(5px);
-  }
-
-  /* ── BotHive Sandbox ── */
-  .sandbox-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: stretch; }
-  .terminal-card { background: var(--obsidian); color: #ECEAE4; border-radius: 26px; border: 1px solid rgba(255,255,255,0.10); overflow: hidden; display: flex; flex-direction: column; }
-  .term-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 18px; border-bottom: 1px solid var(--hairline-dark); font-family: var(--font-mono); font-size: 11.5px; color: #9A978E; }
-  .term-dots { display: flex; gap: 6px; }
-  .term-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.18); display: block; }
-  .term-cmds { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 18px; border-bottom: 1px solid var(--hairline-dark); background: rgba(255,255,255,0.02); }
-  .term-cmd-btn { font-family: var(--font-mono); font-size: 11.5px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #ECEAE4; cursor: pointer; transition: transform 200ms cubic-bezier(0.34, 1.45, 0.64, 1), background-color 160ms ease; }
-  .term-cmd-btn:hover { background: rgba(255,255,255,0.14); }
-  .term-cmd-btn:active { transform: scale(0.95); }
-  .term-cmd-btn.danger { border-color: rgba(232, 106, 84, 0.45); color: #F5A394; }
-  .term-out { padding: 18px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; min-height: 176px; flex: 1; }
-  .term-guard { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(232, 106, 84, 0.14); border: 1px solid rgba(232, 106, 84, 0.40); color: #FFD5CE; font-family: var(--font-sans); font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .bix-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 26px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-  .bix-stage { background: #171207; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 148px; }
-  .bix-stage svg { width: 84px; height: 70px; image-rendering: pixelated; }
-  .bix-caption { font-family: var(--font-mono); font-size: 11.5px; color: #FFD866; }
-
-  /* ── Compare / Glass Lab / Skeleton / Decoder ── */
-  .seg-control { display: inline-flex; background: var(--surface-muted); padding: 4px; border-radius: 999px; border: 1px solid var(--hairline); gap: 2px; }
-  .seg-btn { border: 0; background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 500; padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background-color 180ms ease, color 180ms ease, transform 220ms cubic-bezier(0.34, 1.45, 0.64, 1); }
-  .seg-btn:active { transform: scale(0.96); }
-  .seg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .compare-stage { border: 1px solid var(--hairline); border-radius: 26px; overflow: hidden; view-transition-name: compare-card; }
-  .preview-slop { background: radial-gradient(circle at 20% 20%, #3b1d7a 0%, #0f172a 55%, #090d1a 100%); color: #f8fafc; padding: clamp(24px, 4vw, 40px) clamp(18px, 4vw, 34px); text-align: center; }
-  .slop-pill { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 12px; background: rgba(168, 85, 247, 0.22); border: 1px solid rgba(192, 132, 252, 0.5); color: #e9d5ff; margin-bottom: 12px; }
-  .slop-title { font-size: clamp(20px, 3vw, 28px); font-weight: 800; margin-bottom: 8px; color: #d8b4fe; }
-  .slop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
-  .slop-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(168,85,247,0.35); border-radius: 14px; padding: 14px; text-align: left; box-shadow: 0 0 22px rgba(139, 92, 246, 0.25); }
-  .slop-box h4 { font-size: 13px; margin-bottom: 4px; color: #e9d5ff; }
-  .slop-box p { font-size: 12px; color: #cbd5e1; }
-  .preview-craft { background: var(--surface); color: var(--ink); padding: clamp(22px, 4vw, 38px); display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(20px, 4vw, 36px); align-items: center; }
-  .craft-tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); margin-bottom: 10px; }
-  .craft-title { font-family: var(--font-serif); font-size: clamp(22px, 3vw, 30px); line-height: 1.12; letter-spacing: -0.028em; margin-bottom: 10px; }
-  .craft-desc { font-size: 14px; color: var(--ink-2); max-width: 44ch; }
-  .craft-metric-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 18px; padding: 14px 18px; }
-  .craft-metric-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--hairline); font-size: 13px; gap: 8px; }
-  .craft-metric-row:last-child { border-bottom: 0; }
-
-  .lg-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: stretch; }
-  .lg-stage { position: relative; min-height: 350px; border-radius: 28px; overflow: hidden; border: 1px solid var(--hairline); background: radial-gradient(circle at 18% 25%, #e8a87c 0%, transparent 48%), radial-gradient(circle at 82% 28%, #5b8fb9 0%, transparent 50%), radial-gradient(circle at 52% 85%, #2c5e4f 0%, transparent 55%), linear-gradient(135deg, #1b2430 0%, #2d3a4b 45%, #c96442 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
-  .lg-backdrop-content { position: absolute; inset: 0; padding: 72px 18px 76px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; color: rgba(255,255,255,0.92); }
-  .lg-photo-tile { border-radius: 22px; padding: 12px 14px; min-height: 76px; background: rgba(15, 20, 28, 0.36); border: 1px solid rgba(255,255,255,0.16); display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
-  .lg-photo-tile.bright { background: rgba(255, 248, 238, 0.86); color: #181816; }
-  .lg-photo-tile strong { font-size: 13px; line-height: 1.25; }
-  .lg-photo-tile span { font-size: 11px; line-height: 1.3; opacity: 0.78; }
-  .lg-stage.reduced-transparency .liquid-glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: #F4F4F6; border: 1px solid rgba(0,0,0,0.18); }
-  .lg-topbar { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; font-size: 12.5px; font-weight: 600; gap: 8px; }
-  .lg-scroll-edge { position: absolute; top: 0; left: 0; right: 0; height: 84px; pointer-events: none; z-index: 3; background: linear-gradient(to bottom, rgba(15, 20, 28, 0.44), transparent); opacity: 0; transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .lg-scroll-edge.scrolled { opacity: 1; }
-  .lg-bottom-bar { display: flex; justify-content: center; align-items: center; gap: 8px; z-index: 5; }
-  .lg-dock { display: inline-flex; align-items: center; gap: 2px; padding: 4px; height: 40px; }
-  .lg-dock-btn { border: 0; background: transparent; color: #141619; font-size: 12px; font-weight: 600; padding: 0 11px; height: 32px; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; transition: background-color 180ms ease, transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1); }
-  .lg-dock-btn:active { transform: scale(0.95); }
-  .lg-dock-btn.active { background: rgba(24, 24, 22, 0.11); }
-  .lg-morph-pill { display: inline-flex; align-items: center; padding: 4px; height: 40px; flex-shrink: 0; }
-  .lg-morph-pill.expanded { transform: scale(1.03); }
-  .lg-morph-input { border: 0; background: transparent; color: #141619; font-size: 12px; outline: none; max-width: 0; opacity: 0; padding: 0; transition: max-width 420ms cubic-bezier(0.34, 1.38, 0.64, 1), opacity 220ms ease, padding 300ms cubic-bezier(0.34, 1.38, 0.64, 1); /* taste-ignore: elastic morph demo */ }
-  .lg-morph-pill.expanded .lg-morph-input { max-width: 108px; opacity: 1; padding: 0 8px 0 2px; }
-  .lg-controls { background: var(--surface); border: 1px solid var(--hairline); border-radius: 26px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-  .ctrl-group label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; margin-bottom: 8px; gap: 8px; }
-  .ctrl-group input[type="range"] { width: 100%; accent-color: var(--accent); }
-  .ctrl-note { font-size: 12.5px; color: var(--ink-2); }
-  .toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; padding-top: 12px; border-top: 1px solid var(--hairline); gap: 12px; }
-
-  .reveal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
-  .skel-box { border: 1px solid var(--hairline); border-radius: 26px; padding: 20px; background: var(--surface); display: flex; flex-direction: column; gap: 16px; }
-  .box-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .box-title { font-size: 14.5px; font-weight: 600; color: var(--ink); }
-  .skel-frame { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--surface-muted); border: 1px solid var(--hairline); flex: 1; }
-  .skel-layer { position: absolute; inset: 0; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; background: var(--surface-muted); transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .skel-bar { height: 12px; border-radius: 6px; background: rgba(24,24,22,0.09); animation: quietPulse 1.6s ease-in-out infinite; }
-  .skel-bar.short { width: 48%; }
-  .skel-bar.med { width: 76%; }
-  @keyframes quietPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.92; } }
-  .real-media-layer { position: absolute; inset: 0; padding: 20px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; background: radial-gradient(circle at 20% 20%, #d9825b 0%, transparent 50%), radial-gradient(circle at 80% 80%, #2f5d62 0%, transparent 55%), linear-gradient(135deg, #1b222c 0%, #3a4654 100%); opacity: 0; filter: blur(8px); transform: scale(1.02); transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 340ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .skel-frame.loaded .skel-layer { opacity: 0; pointer-events: none; }
-  .skel-frame.loaded .real-media-layer { opacity: 1; filter: blur(0); transform: scale(1); }
-
-  .decoder-box { background: var(--surface); border: 1px solid var(--hairline); border-radius: 26px; padding: clamp(18px, 3vw, 26px); }
-  .decoder-input { width: 100%; font-size: 14.5px; padding: 13px 16px; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--hairline-strong); background: var(--canvas); color: var(--ink); outline: none; }
-  .decoder-input:focus { border-color: var(--accent); }
-  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .sample-chip { font-size: 12.5px; padding: 6px 12px; border-radius: 999px; cursor: pointer; border: 1px solid var(--hairline); background: var(--canvas); color: var(--ink-2); transition: border-color 150ms ease, color 150ms ease, transform 220ms cubic-bezier(0.34, 1.45, 0.64, 1); }
-  .sample-chip:hover { border-color: var(--ink); color: var(--ink); }
-  .sample-chip:active { transform: scale(0.96); }
-  .decoder-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .term-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 18px; padding: 16px; }
-  .term-card h4 { font-size: 14px; margin-bottom: 6px; }
-  .term-ref { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-bottom: 5px; display: block; }
-  .term-say { font-size: 13px; color: var(--ink); margin-bottom: 8px; }
-  .term-trap { font-size: 12px; color: var(--ink-2); padding-top: 8px; border-top: 1px solid var(--hairline); }
-
-  /* ── FLEX #3: Liquid Glass ⌘K Command Palette Modal ── */
-  .cmdk-backdrop {
-    position: fixed; inset: 0; z-index: 100; background: rgba(18, 18, 16, 0.42);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    display: flex; align-items: flex-start; justify-content: center; padding: 14vh 16px 16px;
-    opacity: 0; pointer-events: none; transition: opacity 220ms ease;
-  }
-  .cmdk-backdrop.open { opacity: 1; pointer-events: auto; }
-  .cmdk-modal {
-    width: 100%; max-width: 520px; border-radius: 26px; overflow: hidden;
-    background: rgba(250, 249, 246, 0.88); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%);
-    border: 1px solid rgba(255,255,255,0.75);
-    box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.9), 0 28px 70px -16px rgba(15, 20, 28, 0.38);
-    transform: translateY(-10px) scale(0.95);
-    transition: transform 340ms cubic-bezier(0.34, 1.38, 0.64, 1);
-  }
-  .cmdk-backdrop.open .cmdk-modal { transform: translateY(0) scale(1); }
-  .cmdk-input {
-    width: 100%; border: 0; border-bottom: 1px solid var(--hairline); background: transparent;
-    padding: 16px 20px; font-size: 15px; color: var(--ink); outline: none;
-  }
-  .cmdk-list { padding: 8px; max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
-  .cmdk-item {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 11px 14px; border-radius: 14px; border: 0; background: transparent; cursor: pointer;
-    text-align: left; font-size: 13.5px; color: var(--ink);
-    transition: background-color 140ms ease, transform 180ms cubic-bezier(0.34, 1.45, 0.64, 1);
-  }
-  .cmdk-item:hover { background: rgba(24, 24, 22, 0.07); }
-  .cmdk-item:active { transform: scale(0.98); }
-  .cmdk-hint { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
-
-  /* ── Shared Clean Footer ── */
-  .closing-band { background: var(--obsidian); color: #ECEAE4; padding: clamp(40px, 6vw, 68px) 0 clamp(28px, 4vw, 44px); overflow-x: clip; }
-  .closing-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(22px, 4vw, 48px); align-items: center; padding-bottom: 34px; border-bottom: 1px solid var(--hairline-dark); }
-  .closing-band h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.45rem, 2.8vw, 2.15rem); line-height: 1.15; color: #FFFFFF; margin-bottom: 10px; }
-  .closing-sub { color: #A29E95; font-size: 14px; max-width: 48ch; margin-bottom: 18px; }
-  .install-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; max-width: 100%; overflow: hidden; background: var(--obsidian-surface); border: 1px solid var(--hairline-dark); border-radius: 16px; padding: 12px 14px; font-family: var(--font-mono); font-size: 12px; color: #FFFFFF; }
-  .install-box code { min-width: 0; flex: 1; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  .install-box code::-webkit-scrollbar { display: none; }
-  .link-deck { display: flex; flex-direction: column; gap: 10px; width: 100%; }
-  .link-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; width: 100%; text-decoration: none; color: inherit; background: var(--obsidian-surface); border: 1px solid var(--hairline-dark); transition: border-color 180ms ease, transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1); }
-  .link-row:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-1px); }
-  .link-row strong { display: block; font-size: 13.5px; color: #FFFFFF; }
-  .link-row span { display: block; font-size: 12px; color: #A29E95; }
-  .link-arrow { font-family: var(--font-mono); font-size: 14px; color: var(--accent); flex-shrink: 0; }
-  footer { padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: #8A867E; }
-
-  ::view-transition-old(page-view), ::view-transition-new(page-view),
-  ::view-transition-old(compare-card), ::view-transition-new(compare-card) { animation-duration: 240ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 1ms !important; }
-    * { transition-duration: 1ms !important; animation-duration: 1ms !important; }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    header, .liquid-glass, .cmdk-modal { backdrop-filter: none; -webkit-backdrop-filter: none; background: #F7F5F0; }
-  }
-
-  @media (max-width: 900px) {
-    .hero-split, .project-cards, .sandbox-grid, .preview-craft, .lg-layout, .reveal-grid, .closing-grid { grid-template-columns: 1fr; }
-    .desktop-tabs { display: none; }
-    .mobile-subbar { display: flex; }
-  }
-  @media (max-width: 560px) {
-    .slop-grid { grid-template-columns: 1fr; }
-    .install-box { flex-direction: column; align-items: stretch; gap: 10px; }
-    .install-box code { white-space: pre-wrap; word-break: break-all; }
-  }
-
-  /* ── Taste Engine v4.9: Progressive Top Blur + Cursor Pressure Depression + Mobile Touch-Pulse Border Glow ── */
-  .progressive-blur-top {
-    position: fixed; top: 58px; left: 0; right: 0; height: 42px;
-    pointer-events: none; z-index: 44;
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
-  }
-  .tactile-press {
-    position: relative;
-    transform-style: preserve-3d;
-    transform: perspective(920px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px)) scale(var(--sc, 1));
-    transition: transform 360ms cubic-bezier(0.34, 1.38, 0.64, 1), border-color 180ms ease;
-    will-change: transform;
-  }
-  .tactile-press.is-pointer-active,
-  .tactile-press.is-pressing {
-    transition: transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease;
-  }
-  .tactile-press::before,
-  .tactile-press::after {
-    content: ""; position: absolute; inset: 0; z-index: 3;
-    border-radius: inherit; pointer-events: none;
-    opacity: 0; transition: opacity 380ms cubic-bezier(0.2, 0.7, 0.1, 1);
-  }
-  /* Light warm-paper surface glow */
-  .tactile-press::before {
-    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 100, 66, 0.08), transparent 62%);
-  }
-  .tactile-press::after {
-    padding: 1.5px;
-    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 100, 66, 0.48), transparent 62%);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-  }
-  /* Dark obsidian surface glow */
-  .tactile-press.dark::before,
-  .bix-card.tactile-press::before {
-    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.10), transparent 62%);
-  }
-  .tactile-press.dark::after,
-  .bix-card.tactile-press::after {
-    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.46), transparent 62%);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .tactile-press.is-pointer-active::before,
-    .tactile-press.is-pointer-active::after {
-      opacity: 1; transition-duration: 180ms;
-    }
-  }
-  /* Cross-device tap/click bright light pulse (Mobile & Desktop pointerdown) */
-  .tactile-press.is-touch-pulse::before {
-    opacity: 1; transition-duration: 85ms;
-    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 100, 66, 0.16), transparent 64%);
-  }
-  .tactile-press.is-touch-pulse::after {
-    opacity: 1; transition-duration: 85ms;
-    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 100, 66, 0.72), transparent 64%);
-  }
-  .tactile-press.dark.is-touch-pulse::before,
-  .bix-card.tactile-press.is-touch-pulse::before {
-    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 64%);
-  }
-  .tactile-press.dark.is-touch-pulse::after,
-  .bix-card.tactile-press.is-touch-pulse::after {
-    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.68), transparent 64%);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tactile-press { transform: none !important; }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    .progressive-blur-top { display: none; }
-  }
-
-
-  /* ── Taste Engine v4.9: Magnetic CTA + Right-Click Logo Brand Menu + Component Craft ── */
-  .page-section { scroll-margin-top: 84px; }
-  .metric-big, .mono-num { font-variant-numeric: tabular-nums; }
-  .magnetic-cta {
-    will-change: transform;
-    transition: transform 420ms cubic-bezier(0.34, 1.48, 0.64, 1), background-color 180ms ease, box-shadow 220ms ease;
-  }
-  .magnetic-cta.is-magnetized {
-    transition: transform 80ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 180ms ease;
-  }
-  .brand-ctx-menu {
-    position: fixed; z-index: 120; min-width: 210px; padding: 6px;
-    border-radius: 16px;
-    background: rgba(247, 245, 240, 0.84);
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
-    border: 1px solid rgba(24, 24, 22, 0.14);
-    box-shadow: 0 2px 6px rgba(24,24,22,0.06), 0 16px 38px rgba(24,24,22,0.16), inset 0 1px 0 rgba(255,255,255,0.75);
-    opacity: 0; transform: scale(0.92) translateY(-4px); pointer-events: none;
-    transition: opacity 160ms ease, transform 240ms cubic-bezier(0.34, 1.38, 0.64, 1);
-  }
-  .brand-ctx-menu.open { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
-  .brand-ctx-title {
-    font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-3);
-    padding: 6px 10px 4px; text-transform: uppercase;
-  }
-  .brand-ctx-item {
-    width: 100%; border: 0; background: transparent; color: var(--ink);
-    font-size: 13px; font-weight: 500; text-align: left;
-    padding: 8px 10px; border-radius: 10px; cursor: pointer;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    transition: background-color 140ms ease;
-  }
-  .brand-ctx-item:hover { background: rgba(24, 24, 22, 0.07); }
-  .brand-ctx-item code { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
-  @media (prefers-reduced-motion: reduce) {
-    .magnetic-cta { transform: none !important; }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    .brand-ctx-menu { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  }
-
-
-  /* ── Personal Site v7 · Taste Engine v4.9 Multi-World Morph (Aqua Ice 2027 · Obsidian · Washi · Paper) ── */
-  .aqua-caustics {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0;
-    background:
-      radial-gradient(560px 360px at 16% 10%, rgba(255,255,255,0.72), transparent 64%),
-      radial-gradient(480px 300px at 84% 22%, rgba(255,255,255,0.48), transparent 62%),
-      radial-gradient(640px 420px at 66% 84%, rgba(226,252,252,0.46), transparent 66%);
-    transition: opacity 420ms ease;
-  }
-  html[data-world="aqua"] {
-    --canvas: #A8DDE0;
-    --surface: rgba(255, 255, 255, 0.56);
-    --surface-muted: rgba(255, 255, 255, 0.42);
-    --ink: #0B393E;
-    --ink-2: #245D64;
-    --ink-3: #3C7880;
-    --hairline: rgba(11, 57, 62, 0.14);
-    --hairline-strong: rgba(255, 255, 255, 0.86);
-    --accent: #137A83;
-    background: linear-gradient(155deg, #E8FAFA 0%, #92D3D5 52%, #55AEB4 100%) fixed;
-  }
-  html[data-world="aqua"] body { background: transparent; }
-  html[data-world="aqua"] .aqua-caustics { opacity: 1; }
-  html[data-world="aqua"] header {
-    background: rgba(232, 250, 250, 0.68);
-    border-bottom: 1.5px solid rgba(255, 255, 255, 0.82);
-  }
-  html[data-world="aqua"] .tactile-press:not(.dark):not(.bix-card) {
-    background: linear-gradient(145deg, rgba(255,255,255,0.74) 0%, rgba(218,248,248,0.42) 60%, rgba(162,226,228,0.34) 100%);
-    backdrop-filter: blur(16px) saturate(165%) brightness(1.05);
-    -webkit-backdrop-filter: blur(16px) saturate(165%) brightness(1.05);
-    border: 1.5px solid rgba(255, 255, 255, 0.88);
-    box-shadow:
-      inset 3px 4px 8px rgba(255,255,255,0.95),
-      inset -4px -5px 12px rgba(30,124,132,0.26),
-      0 18px 34px -10px rgba(11,76,84,0.22);
-    transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 180ms ease;
-  }
-  html[data-world="aqua"] .tactile-press::after {
-    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.96), transparent 62%);
-  }
-
-  html[data-world="obsidian"] {
-    --canvas: #08090B;
-    --surface: #131519;
-    --surface-muted: #1B1E24;
-    --ink: #F2F3F5;
-    --ink-2: #A5ABB6;
-    --ink-3: #7A808C;
-    --hairline: rgba(255, 255, 255, 0.11);
-    --hairline-strong: rgba(255, 255, 255, 0.22);
-    --accent: #C9CDD4;
-    background: #08090B;
-  }
-  html[data-world="obsidian"] header {
-    background: rgba(8, 9, 11, 0.84);
-    border-bottom-color: rgba(255, 255, 255, 0.10);
-  }
-  html[data-world="obsidian"] .tactile-press::before {
-    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.09), transparent 62%);
-  }
-  html[data-world="obsidian"] .tactile-press::after {
-    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.44), transparent 62%);
-  }
-
-  html[data-world="washi"] {
-    --canvas: #F4F0E6;
-    --surface: #FAF7F0;
-    --surface-muted: #ECE6D8;
-    --ink: #1B1917;
-    --ink-2: #5D564D;
-    --ink-3: #837A6E;
-    --accent: #B83B2A;
-    background: #F4F0E6;
-  }
-  html[data-world="washi"] header { background: rgba(244, 240, 230, 0.90); }
-
-  /* Floating World-Style Switcher Dock */
-  .world-dock {
-    position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-    z-index: 85; display: inline-flex; align-items: center; gap: 4px; padding: 5px;
-    border-radius: 999px;
-    background: rgba(24, 24, 22, 0.78);
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    max-width: calc(100vw - 24px); overflow-x: auto;
-  }
-  .world-btn {
-    border: 0; background: transparent; color: rgba(245,245,247,0.78);
-    font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
-    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
-    transition: background-color 180ms ease, color 180ms ease, transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1);
-  }
-  .world-btn:active { transform: scale(0.94); }
-  .world-btn.active { background: #F7F5F0; color: #141413; font-weight: 600; }
-  .world-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.18); }
-
-  /* Concentric 1px Optical Tap Ripple */
-  .tap-ripple {
-    position: absolute; border-radius: 50%; pointer-events: none; z-index: 6;
-    width: 24px; height: 24px; margin: -12px 0 0 -12px;
-    border: 1.5px solid rgba(201, 100, 66, 0.68);
-    animation: tapRippleOut 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  html[data-world="aqua"] .tap-ripple,
-  html[data-world="obsidian"] .tap-ripple,
-  .dark .tap-ripple { border-color: rgba(255, 255, 255, 0.92); }
-  @keyframes tapRippleOut {
-    from { transform: scale(0.35); opacity: 0.92; }
-    to { transform: scale(9.5); opacity: 0; }
-  }
-
-  /* Live 6-Architecture Interactive Showcase Grid in #taste */
-  .arch-showcase-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px;
-  }
-  .arch-mini-card {
-    border-radius: 18px; border: 1px solid var(--hairline); background: var(--surface);
-    padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    cursor: pointer; min-width: 0;
-  }
-  .arch-mini-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-family: var(--font-mono); color: var(--ink-3); }
-  .arch-mini-card h3 { font-size: 16px; letter-spacing: -0.015em; }
-  .arch-mini-card p { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
-  .arch-mini-chip {
-    width: fit-content; font-size: 11px; padding: 3px 9px; border-radius: 999px;
-    background: var(--surface-muted); color: var(--ink); font-weight: 500;
-  }
-  @media (max-width: 820px) { .arch-showcase-grid { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .tap-ripple { animation: none; display: none; } }
-  @media (prefers-reduced-transparency: reduce) {
-    .world-dock, html[data-world="aqua"] .tactile-press:not(.dark):not(.bix-card) {
-      backdrop-filter: none; -webkit-backdrop-filter: none;
-    }
-  }
-
+/* Hive Ledger — one world: obsidian + amber, built from the same square pixel as the mascot. Chapter 02 flips to paper. */
+:root{--bg:#0e0b06;--bg2:#16120a;--ink:#f6efdc;--mut:#a79d86;--line:rgb(246 239 220 / .16);--amber:#f7b928;--amber2:#ffd866;--cyan:#bee8ea;--paper:#f3ecda;--pink:#16120a;--red:#ff6a4d;--ok:#8fd69a;
+  --sans:"Geist","Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--disp:"Instrument Serif","Noto Serif SC","Songti SC",serif;--mono:"JetBrains Mono","Noto Sans SC",ui-monospace,monospace;--pix:"Silkscreen","Noto Sans SC",monospace;
+  --rail:64px;--e:cubic-bezier(.2,.9,.2,1);
+  --notch:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;scroll-padding-top:20px}
+body{font:400 16px/1.6 var(--sans);min-height:100svh;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgb(246 239 220 / .035) 1px,transparent 1px),linear-gradient(90deg,rgb(246 239 220 / .035) 1px,transparent 1px);background-size:32px 32px}
+::selection{background:var(--amber);color:#000}
+:focus-visible{outline:2px solid var(--amber2);outline-offset:3px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.pix{font-family:var(--pix);letter-spacing:.06em;text-transform:uppercase}
+/* rail */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:20;border-right:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0}
+.rail .logo{width:34px;height:29px;display:block;image-rendering:pixelated}
+.rail nav{display:flex;flex-direction:column;gap:26px}
+.rail nav a{writing-mode:vertical-rl;rotate:180deg;font:400 12px var(--pix);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:2px 0 2px 14px;position:relative;transition:color .25s}
+.rail nav a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--line);transition:background .25s,scale .25s}
+.rail nav a:hover{color:var(--ink)}.rail nav a.on{color:var(--amber)}.rail nav a.on::before{background:var(--amber);scale:1.5}
+.rail .prog{width:4px;height:84px;background:var(--line);position:relative}.rail .prog i{position:absolute;inset:0;background:var(--amber);transform-origin:50% 100%;scale:1 var(--p,0)}
+.tools{position:fixed;right:clamp(12px,2vw,28px);top:16px;z-index:20;display:flex;gap:8px;align-items:center}
+.tools>*{font:500 12px var(--mono);padding:8px 12px;background:rgb(14 11 6 / .78);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px var(--line);clip-path:var(--notch);border:0;color:var(--ink);transition:background .2s,color .2s}
+.tools>*:hover{background:var(--amber);color:#000}
+.tools .lang button{border:0;background:none;padding:0 4px;font:inherit;color:var(--mut)}.tools .lang button[aria-pressed=true]{color:var(--amber)}.tools .lang:hover button{color:#000}.tools .lang:hover button[aria-pressed=true]{text-decoration:underline}
+main{margin-left:var(--rail)}
+section{position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+.eyebrow{font:400 12px var(--pix);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eyebrow::before{content:"";width:10px;height:10px;background:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;font:700 15px var(--sans);clip-path:var(--notch);border:0;background:var(--amber);color:#000;transition:background .2s,translate .3s var(--e)}
+.btn:hover{background:var(--amber2);translate:0 -3px}.btn:active{translate:0 2px}
+.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.btn.o:hover{background:var(--ink);color:#000;box-shadow:none}
+.rv{transition:opacity .9s var(--e),translate .9s var(--e)}.js .rv:not(.on){opacity:0;translate:0 28px}
+/* HERO */
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+#bee{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .top{position:relative;z-index:2;padding:clamp(76px,13vh,150px) clamp(18px,4vw,56px) 0;pointer-events:none}
+.hero h1{font:800 clamp(44px,6.4vw,120px)/1 var(--sans);letter-spacing:-.045em;margin-top:22px;max-width:min(9.5em,48vw);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--amber);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.09em;background:currentColor;clip-path:polygon(0 0,5% 0,5% 100%,0 100%,0 0,10% 0,10% 100%,15% 100%,15% 0,100% 0,100% 100%,0 100%)}
+.hero .lead{max-width:min(44ch,44vw);color:var(--mut);margin-top:26px;font-size:clamp(15px,1.3vw,18px)}
+.hint{position:absolute;right:clamp(18px,4vw,56px);bottom:clamp(150px,22vh,230px);z-index:2;font:400 11px var(--pix);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;gap:10px;align-items:center;pointer-events:none}
+.hint i{width:8px;height:8px;background:var(--amber);animation:blink 1.2s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.doors{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.door{position:relative;padding:clamp(20px,3vw,36px) clamp(18px,4vw,56px);display:grid;gap:6px;overflow:hidden;isolation:isolate;transition:color .25s}
+.door+.door{border-left:1px solid var(--line)}
+.door::before{content:"";position:absolute;inset:0;background:var(--amber);z-index:-1;clip-path:inset(100% 0 0 0);transition:clip-path .45s steps(6)}
+.door:nth-child(2)::before{background:var(--paper)}
+.door:hover::before{clip-path:inset(0)}.door:hover{color:#000}
+.door b{font:400 12px var(--pix);letter-spacing:.14em;color:var(--amber);transition:color .25s}.door:hover b{color:#000}
+.door h2{font:800 clamp(28px,3.6vw,54px)/1 var(--sans);letter-spacing:-.035em;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.door h2 i{font-style:normal;font-family:var(--mono);font-weight:400;transition:translate .3s var(--e)}.door:hover h2 i{translate:6px 6px}
+.door p{font-size:14px;color:var(--mut);transition:color .25s}.door:hover p{color:#000}
+.tape{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);background:var(--bg2);padding:10px 0;font:400 12px var(--pix);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.tape div{display:inline-block;animation:run 38s linear infinite}.tape span{margin:0 22px;color:var(--mut)}.tape b{font-weight:400}
+@keyframes run{to{translate:-50% 0}}
+/* BOTHIVE */
+.bh{padding:clamp(70px,11vw,160px) 0 clamp(60px,8vw,120px)}
+.bh h2.big{font:800 clamp(40px,6.6vw,112px)/1 var(--sans);letter-spacing:-.045em;margin:20px 0 28px;max-width:11em;text-wrap:balance}
+.bh h2.big em{font-style:normal;font-family:var(--disp);font-weight:400;color:var(--amber);letter-spacing:-.02em}
+.bh .sub{max-width:54ch;color:var(--mut);font-size:clamp(16px,1.4vw,19px)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(30px,6vw,110px);margin-top:clamp(60px,9vw,130px);align-items:start}
+.caps{display:grid}
+.cap{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:28px 0;min-height:52svh;align-content:center;border-top:1px solid var(--line);text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;color:var(--mut);transition:color .4s;width:100%}
+.cap:last-child{border-bottom:1px solid var(--line)}
+.cap .n{font:400 13px var(--pix);color:var(--line);transition:color .4s;padding-top:10px}
+.cap h3{font:800 clamp(26px,3.4vw,50px)/1.05 var(--sans);letter-spacing:-.035em;color:inherit}
+.cap p{margin-top:12px;max-width:42ch;font-size:16px}
+.cap.on{color:var(--ink)}.cap.on .n{color:var(--amber)}
+.phone-col{position:sticky;top:calc(50svh - 330px);height:660px}
+.phone{width:310px;height:640px;margin:0 auto;border-radius:46px;background:#1a150b;padding:10px;box-shadow:0 0 0 2px #2c2412,0 40px 80px -30px #000,0 0 0 8px rgb(247 185 40 / .06);position:relative}
+.phone::before{content:"";position:absolute;left:50%;top:18px;width:84px;height:22px;translate:-50% 0;background:#000;border-radius:99px;z-index:5}
+.screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#0b0905}
+.scr{position:absolute;inset:0;padding:58px 16px 18px;display:flex;flex-direction:column;gap:10px;opacity:0;translate:0 24px;transition:opacity .5s var(--e),translate .5s var(--e);pointer-events:none;font-size:13px}
+.phone[data-step="1"] .scr[data-s="1"],.phone[data-step="2"] .scr[data-s="2"],.phone[data-step="3"] .scr[data-s="3"],.phone[data-step="4"] .scr[data-s="4"],.phone[data-step="5"] .scr[data-s="5"],.phone[data-step="6"] .scr[data-s="6"]{opacity:1;translate:0 0}
+.scr h4{font:400 11px var(--pix);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.bub{padding:10px 12px;background:#1d180d;box-shadow:inset 0 0 0 1px var(--line);clip-path:var(--notch);line-height:1.45}
+.bub.me{background:var(--amber);color:#000;align-self:flex-end;max-width:84%}
+.chip{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;background:#14100a;box-shadow:inset 0 0 0 1px var(--line);clip-path:var(--notch);font:500 12px var(--mono)}
+.chip i{font-style:normal}.ok{color:var(--ok)}.wait{color:var(--amber)}.bad{color:var(--red)}
+.phone .scr .it{opacity:0;translate:0 10px}
+.phone[data-step="1"] .scr[data-s="1"] .it,.phone[data-step="2"] .scr[data-s="2"] .it,.phone[data-step="3"] .scr[data-s="3"] .it,.phone[data-step="4"] .scr[data-s="4"] .it,.phone[data-step="5"] .scr[data-s="5"] .it,.phone[data-step="6"] .scr[data-s="6"] .it{animation:itin .5s var(--e) both;animation-delay:calc(var(--i) * 260ms + 250ms)}
+@keyframes itin{to{opacity:1;translate:0 0}}
+.term{font:400 12px/1.7 var(--mono);color:#cfe8d3;background:#050403;padding:12px;box-shadow:inset 0 0 0 1px var(--line);flex:1}.term u{text-decoration:none;color:var(--ok)}.term s{text-decoration:none;color:var(--mut)}
+.browser{background:#f4efe3;color:#111;flex:1;display:flex;flex-direction:column;gap:9px;padding:12px;clip-path:var(--notch)}.browser .url{font:500 11px var(--mono);background:#e5ddc9;padding:6px 8px}
+.browser .f{height:30px;background:#fff;box-shadow:inset 0 0 0 1px #cfc6b0}.browser .go{height:34px;background:#111;color:#fff;display:grid;place-items:center;font-weight:700}
+.take{position:relative;padding:12px;background:var(--amber);color:#000;font-weight:800;text-align:center;clip-path:var(--notch);animation:pulse 1.4s steps(2) infinite}@keyframes pulse{50%{background:var(--amber2)}}
+.appr{background:#2a120d;box-shadow:inset 0 0 0 2px var(--red);padding:14px;display:grid;gap:10px;clip-path:var(--notch)}.appr code{font:600 13px var(--mono);color:#ffd5ce;background:#000;padding:8px}
+.appr div{display:flex;gap:8px}.appr span{flex:1;text-align:center;padding:9px;font-weight:800;font-size:12px}.appr span:first-child{background:var(--red);color:#000}.appr span:last-child{box-shadow:inset 0 0 0 1px var(--line)}
+.glassscr{position:absolute;inset:0;background:var(--b1)}.glassscr i{position:absolute;left:0;right:0;display:block}
+.pillg{position:absolute;left:18px;right:18px;bottom:96px;padding:18px;border-radius:30px;background:rgb(255 255 255 / .1);backdrop-filter:blur(8px) saturate(1.4);box-shadow:inset 1.5px 1.5px 0 rgb(255 255 255 / .7),inset -1px -1px 0 rgb(255 255 255 / .25),0 14px 30px -12px rgb(0 0 0 / .6);font-weight:600}
+.pillg small{display:block;font-weight:400;opacity:.8;margin-top:4px}
+.scr[data-s="6"]{padding:0}
+/* TRY IT */
+.try{padding:0 0 clamp(70px,10vw,140px)}
+.try h3{font:800 clamp(28px,4vw,60px)/1.05 var(--sans);letter-spacing:-.04em;margin:14px 0 26px}
+.win{background:#050403;box-shadow:inset 0 0 0 1px var(--line);clip-path:var(--notch)}
+.win .bar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font:400 11px var(--pix);letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.win .bar i{width:10px;height:10px;background:var(--line)}.win .bar i:first-child{background:var(--red)}.win .bar i:nth-child(2){background:var(--amber)}.win .bar i:nth-child(3){background:var(--ok)}.win .bar span{margin-left:10px}
+.cmds{display:flex;gap:10px;flex-wrap:wrap;padding:16px}
+.cmds button{font:500 13px var(--mono);padding:8px 14px;background:none;box-shadow:inset 0 0 0 1px var(--line);clip-path:var(--notch);border:0;transition:background .2s,color .2s}
+.cmds button:hover,.cmds button[aria-pressed=true]{background:var(--amber);color:#000}.cmds button.d{color:var(--red)}.cmds button.d:hover,.cmds button.d[aria-pressed=true]{background:var(--red);color:#000}
+#out{padding:6px 18px 24px;font:400 14px/1.8 var(--mono);min-height:150px;color:#cfe8d3}#out .p{color:var(--ok)}#out .m{color:var(--mut)}#out .r{color:var(--red)}
+#out .g{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:12px 14px;background:#2a120d;box-shadow:inset 0 0 0 2px var(--red);color:#ffd5ce}
+#out .g button{font:700 12px var(--mono);padding:7px 14px;background:var(--red);color:#000;border:0;clip-path:var(--notch)}
+/* TASTE */
+.te{background:var(--paper);color:var(--pink);padding:clamp(80px,12vw,170px) 0 clamp(70px,10vw,140px);position:relative;margin-top:60px}
+.stair{position:absolute;left:0;right:0;top:-48px;height:48px;display:flex;align-items:flex-end}.stair i{flex:1;background:var(--paper);display:block}
+.te .eyebrow{color:#7a4b00}.te .eyebrow::before{background:#16120a}
+.te h2.big{font:400 clamp(52px,9.6vw,170px)/.92 var(--disp);letter-spacing:-.035em;margin:22px 0 26px;max-width:9em}
+.te h2.big em{font-style:italic}
+.te .sub{max-width:56ch;font-size:clamp(16px,1.4vw,19px);color:#4a4331}
+.cmd{display:flex;align-items:stretch;margin-top:30px;max-width:780px;background:var(--pink);color:var(--paper);clip-path:var(--notch)}
+.cmd code{flex:1;padding:16px 18px;font:500 13px/1.5 var(--mono);overflow-x:auto;white-space:nowrap}
+.cmd button{border:0;background:var(--amber);color:#000;font:700 13px var(--mono);padding:0 22px;transition:background .2s}.cmd button:hover{background:var(--amber2)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(50px,8vw,100px);border-top:2px solid var(--pink)}
+.metrics div{padding:22px 20px 0 0;border-right:1px solid rgb(22 18 10 / .25);padding-left:20px}.metrics div:first-child{padding-left:0}.metrics div:last-child{border:0}
+.metrics b{font:400 clamp(60px,9vw,150px)/.9 var(--disp);letter-spacing:-.04em;display:block}
+.metrics span{font:400 12px var(--pix);letter-spacing:.12em;text-transform:uppercase;color:#4a4331;display:block;margin-top:8px;line-height:1.5}
+.wallhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:clamp(70px,10vw,140px) 0 26px;flex-wrap:wrap}
+.wallhead h3{font:800 clamp(30px,4.6vw,72px)/1 var(--sans);letter-spacing:-.045em;max-width:12em}
+.wallhead p{font:400 12px var(--pix);letter-spacing:.12em;text-transform:uppercase;color:#4a4331}
+.wall{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px clamp(18px,4vw,56px) 28px;margin:0 calc(-1 * clamp(18px,4vw,56px));cursor:grab;scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
+.wall.drag{cursor:grabbing;scroll-snap-type:none}
+.shot{flex:0 0 min(78vw,520px);scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;color:inherit}
+.shot .im{aspect-ratio:8/5;overflow:hidden;background:#111;box-shadow:0 0 0 2px var(--pink);clip-path:var(--notch);position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .8s var(--e);pointer-events:none;-webkit-user-drag:none}
+.shot:hover img{scale:1.06}
+.shot .im::after{content:"+";position:absolute;right:10px;bottom:10px;width:34px;height:34px;display:grid;place-items:center;background:var(--amber);color:#000;font:700 20px var(--mono);translate:0 50px;transition:translate .35s var(--e)}
+.shot:hover .im::after{translate:0 0}
+.shot b{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font:800 20px var(--sans);letter-spacing:-.02em}.shot b i{font:400 11px var(--pix);letter-spacing:.1em;color:#7a4b00;font-style:normal;align-self:center;text-transform:uppercase}
+.shot span{display:block;font-size:14px;color:#4a4331;margin-top:2px}
+.flow{margin-top:clamp(70px,10vw,140px)}
+.flow h3,.dec h3{font:800 clamp(30px,4.6vw,72px)/1 var(--sans);letter-spacing:-.045em;margin-bottom:30px;max-width:13em}
+.step{display:grid;grid-template-columns:70px minmax(160px,.7fr) 1.3fr;gap:18px;padding:22px 0;border-top:2px solid var(--pink);align-items:baseline;transition:background .3s,padding .3s var(--e)}
+.step:last-child{border-bottom:2px solid var(--pink)}.step:hover{background:rgb(247 185 40 / .28);padding-left:14px}
+.step b{font:400 13px var(--pix);color:#7a4b00}.step h4{font:800 clamp(20px,2.2vw,32px)/1.1 var(--sans);letter-spacing:-.03em}.step p{color:#4a4331;max-width:56ch}.step code{font:500 12.5px var(--mono);background:var(--pink);color:var(--paper);padding:2px 7px}
+.dec{margin-top:clamp(70px,10vw,140px)}
+.decbox{background:var(--pink);color:var(--paper);padding:clamp(18px,3vw,32px);clip-path:var(--notch)}
+.decbox input{width:100%;font:500 16px var(--sans);padding:14px 16px;background:#0b0905;color:var(--paper);border:0;box-shadow:inset 0 0 0 1px rgb(243 236 218 / .3);margin-bottom:14px}
+.decbox input:focus{outline:2px solid var(--amber)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chips button{font:500 12.5px var(--mono);padding:7px 12px;background:none;border:0;box-shadow:inset 0 0 0 1px rgb(243 236 218 / .3);color:var(--paper);clip-path:var(--notch);transition:background .2s,color .2s}.chips button:hover{background:var(--amber);color:#000}
+.dout{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.dout div{padding:16px;box-shadow:inset 0 0 0 1px rgb(243 236 218 / .25)}.dout small{font:400 11px var(--pix);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:6px}.dout .bad small{color:var(--red)}.dout em{font-style:normal;font:400 12px var(--mono);color:#a79d86;display:block;margin-top:8px}
+/* GET */
+.get{padding:clamp(90px,13vw,190px) 0 40px}
+.get h2{font:800 clamp(44px,8vw,140px)/.98 var(--sans);letter-spacing:-.05em;max-width:9em;margin:20px 0 26px;text-wrap:balance}
+.get h2 em{font-style:normal;color:var(--amber)}
+.get .cmd{background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(50px,8vw,100px);border-top:1px solid var(--line)}
+.links a{padding:26px 24px 26px 0;display:grid;gap:6px;border-right:1px solid var(--line);padding-left:24px;position:relative;overflow:hidden;isolation:isolate;transition:color .25s}.links a:first-child{padding-left:0}.links a:last-child{border:0}
+.links a::before{content:"";position:absolute;inset:0;background:var(--amber);z-index:-1;clip-path:inset(100% 0 0 0);transition:clip-path .45s steps(6)}.links a:hover::before{clip-path:inset(0)}.links a:hover{color:#000}
+.links strong{font:800 clamp(18px,1.8vw,26px)/1.2 var(--sans);letter-spacing:-.02em;display:flex;justify-content:space-between;gap:10px}.links span{font-size:14px;color:var(--mut);transition:color .25s}.links a:hover span{color:#000}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px clamp(18px,4vw,56px);margin-top:60px;border-top:1px solid var(--line);font:400 11px var(--pix);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+/* dialogs */
+dialog{border:0;background:none;color:var(--ink);padding:0;max-width:none;max-height:none}
+dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
+#pal{margin:12vh auto auto;width:min(620px,calc(100% - 28px));background:var(--bg2);box-shadow:inset 0 0 0 1px var(--amber);clip-path:var(--notch)}
+#pal input{width:100%;font:500 16px var(--mono);padding:18px 20px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);outline:none}
+#pal ul{list-style:none;padding:8px;max-height:50vh;overflow:auto}#pal li{padding:11px 14px;display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-size:15px}#pal li kbd{font:400 11px var(--pix);color:var(--mut)}
+#pal li[aria-selected=true]{background:var(--amber);color:#000}#pal li[aria-selected=true] kbd{color:#000}
+#lb{margin:auto;width:min(1100px,calc(100% - 24px))}
+#lb .box{background:var(--paper);color:var(--pink);clip-path:var(--notch);display:grid;grid-template-columns:1.55fr 1fr}
+#lb img{width:100%;height:100%;object-fit:cover;display:block;min-height:260px}
+#lb .t{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:12px}#lb h3{font:400 clamp(34px,4vw,60px)/1 var(--disp);letter-spacing:-.03em}#lb .en{font:400 12px var(--pix);letter-spacing:.12em;color:#7a4b00;text-transform:uppercase}
+#lb p{color:#3d3727}#lb .sg{display:flex;gap:6px;flex-wrap:wrap}#lb .sg i{font:500 12px var(--mono);font-style:normal;background:var(--pink);color:var(--paper);padding:3px 8px}
+#lb .x{margin-top:auto;align-self:flex-start;background:var(--pink);color:var(--paper);border:0;padding:10px 20px;font:700 13px var(--mono);clip-path:var(--notch)}
+/* responsive: re-architected, not shrunk */
+@media (max-width:860px){
+  :root{--rail:0px}
+  .rail{top:auto;bottom:0;left:0;right:0;width:auto;height:52px;flex-direction:row;border-right:0;border-top:1px solid var(--line);padding:0 14px}
+  .rail .logo{width:28px;height:24px}.rail nav{flex-direction:row;gap:16px}.rail nav a{writing-mode:horizontal-tb;rotate:none;padding:2px 0 2px 12px;font-size:10px;letter-spacing:.08em}.rail .prog{width:60px;height:4px}.rail .prog i{transform-origin:0 50%;scale:var(--p,0) 1}
+  .tools{position:absolute;top:10px;right:10px}.tools>*{padding:10px 12px}.tools .lang button{padding:4px 6px}.tools .kb{display:none}
+  main{padding-bottom:52px}
+  .hero h1{font-size:clamp(40px,12.4vw,80px);max-width:none}.hero .lead{max-width:none}.hero .top{padding-top:clamp(240px,40vh,340px)}.hint{display:none}
+  .doors{grid-template-columns:1fr}.door+.door{border-left:0;border-top:1px solid var(--line)}
+  .story{grid-template-columns:1fr;gap:20px}.phone-col{position:relative;top:0;height:auto;order:-1;padding:6px 0}.phone{width:min(300px,86vw);height:min(620px,150vw)}
+  .cap{min-height:0;padding:18px 0;grid-template-columns:40px 1fr}.cap h3{font-size:24px}.cap p{font-size:15px;display:none}.cap.on p{display:block}
+  .metrics{grid-template-columns:1fr 1fr}.metrics div{padding-left:0;border-right:0;border-bottom:1px solid rgb(22 18 10 / .25);padding-bottom:16px}
+  .step{grid-template-columns:44px 1fr;gap:6px 12px}.step p{grid-column:2}
+  .links{grid-template-columns:1fr}.links a{border-right:0;border-bottom:1px solid var(--line);padding:20px 0}
+  #lb .box{grid-template-columns:1fr}
+  .te h2.big{font-size:clamp(52px,17vw,110px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.js .rv:not(.on){opacity:1;translate:0 0}.tape div{animation:none}}
 </style>
 </head>
 <body>
-<div class="aqua-caustics" aria-hidden="true"></div>
-
-<div class="scroll-ribbon" id="scrollRibbon"></div>
-
-<header>
-  <div class="rail nav-inner">
-    <a class="brand" data-go="overview">
-      <span class="brand-bee" aria-hidden="true">
-        <svg viewBox="28 26 52 44" width="24" height="20" shape-rendering="crispEdges">
-          <rect x="46" y="44" width="16" height="4" fill="#F7B928"/><rect x="42" y="48" width="24" height="8" fill="#F7B928"/>
-          <rect x="46" y="56" width="16" height="4" fill="#F7B928"/><rect x="50" y="60" width="8" height="4" fill="#F7B928"/>
-          <rect x="42" y="48" width="24" height="4" fill="#27231D"/><rect x="46" y="56" width="16" height="4" fill="#27231D"/>
-          <rect x="34" y="40" width="12" height="4" fill="#BEE8EA"/><rect x="62" y="40" width="12" height="4" fill="#BEE8EA"/>
-          <rect x="47" y="32" width="4" height="4" fill="#FFD866"/><rect x="57" y="32" width="4" height="4" fill="#FFD866"/>
-        </svg>
-      </span>
-      <span data-i18n="brand_name">橙C诚</span>
-    </a>
-
-    <nav class="view-tabs desktop-tabs" aria-label="Product switcher">
-      <button class="view-tab active" data-view="overview" data-i18n="tab_overview">工作室总览</button>
-      <button class="view-tab" data-view="bothive">BotHive</button>
-      <button class="view-tab" data-view="taste">Taste Engine</button>
-    </nav>
-
-    <div class="nav-actions">
-      <button class="kbd-trigger" id="openCmdk" title="Command Palette">⌘K</button>
-      <div class="lang-switch" role="group" aria-label="Language switch">
-        <button class="lang-btn active" data-lang="zh">中文</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-      </div>
-      <a class="btn-primary" href="https://github.com/cxc1344" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-
-  <div class="mobile-subbar">
-    <nav class="view-tabs" aria-label="Mobile product switcher">
-      <button class="view-tab active" data-view="overview" data-i18n="tab_overview">总览</button>
-      <button class="view-tab" data-view="bothive">BotHive</button>
-      <button class="view-tab" data-view="taste">Taste Engine</button>
-    </nav>
-  </div>
-</header>
-<div class="progressive-blur-top" aria-hidden="true"></div>
+<nav class="rail" aria-label="章节">
+  <a href="#top" aria-label="橙C诚 首页"><img class="logo" src="assets/bothive-logo.svg" alt=""></a>
+  <nav>
+    <a href="#top" data-sec="top" data-zh="00 工作室" data-en="00 Studio">00 工作室</a>
+    <a href="#bothive" data-sec="bothive">01 BotHive</a>
+    <a href="#taste" data-sec="taste">02 Taste Engine</a>
+    <a href="#get" data-sec="get" data-zh="03 获取" data-en="03 Get">03 获取</a>
+  </nav>
+  <div class="prog" aria-hidden="true"><i></i></div>
+</nav>
+<div class="tools">
+  <button class="kb" id="openPal" type="button" aria-label="命令面板">⌘K</button>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中</button>/<button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <a href="https://github.com/cxc1344" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
 
 <main>
-  <!-- VIEW 1: STUDIO OVERVIEW -->
-  <div class="view-page active" id="view-overview">
-    <div class="page-hero" style="border-bottom:0;">
-      <div class="rail">
-        <div class="hero-split">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="ov_eyebrow">独立开源工作室 · 移动端智能体与设计工程</span></div>
-            <h1 data-i18n="ov_title">两个独立开源项目，各自专注一件事。</h1>
-            <p class="lead" data-i18n="ov_lead">
-              这里是橙C诚的开源主页。划过右侧像素蜂粒子场体验弹簧物理，按 ⌘K 呼出液态玻璃命令台，或点击下方 3D 视差卡片进入各自专属页面。
-            </p>
-          </div>
-          <div class="particle-stage" id="bixParticleStage">
-            <canvas id="bixCanvas"></canvas>
-            <div class="particle-hud">
-              <span>BIX · SPRING PARTICLE FIELD</span>
-              <span data-i18n="bix_hint">划过打散 · 点击脉冲</span>
-            </div>
-          </div>
-        </div>
+<section class="hero" id="top">
+  <canvas id="bee" aria-label="由像素组成的蜜蜂 Bix，划过会散开，点击产生脉冲" role="img"></canvas>
+  <div class="top">
+    <div class="eyebrow"><span data-zh="独立开源工作室 · 移动端智能体与设计工程" data-en="Indie open-source studio · mobile agents & design engineering">独立开源工作室 · 移动端智能体与设计工程</span></div>
+    <h1 data-zh="两个开源项目，<br>一只<em>像素蜂</em>。" data-en="Two open-source tools.<br>One <em>pixel bee</em>.">两个开源项目，<br>一只<em>像素蜂</em>。</h1>
+    <p class="lead" data-zh="这里是橙C诚的开源主页：BotHive 把 AI 团队装进安卓手机，Taste Engine 教编程助手做出有审美的界面。" data-en="Home of two projects by 橙C诚: BotHive puts an AI team in your Android phone; Taste Engine teaches coding agents real taste.">这里是橙C诚的开源主页：BotHive 把 AI 团队装进安卓手机，Taste Engine 教编程助手做出有审美的界面。</p>
+  </div>
+  <div class="hint"><i></i><span data-zh="划过打散 · 点击脉冲" data-en="move to scatter · click to pulse">划过打散 · 点击脉冲</span></div>
+  <div class="doors">
+    <a class="door" href="#bothive"><b>01 · Android · GPL-2.0 · v0.7.2</b><h2>BotHive <i>↓</i></h2><p data-zh="个人智能体中枢 — 多 Bot 协作、本地 Ubuntu 沙箱、AI 独立浏览器" data-en="Personal agent hub — multi-bot teams, on-device Ubuntu sandbox, AI browser">个人智能体中枢 — 多 Bot 协作、本地 Ubuntu 沙箱、AI 独立浏览器</p></a>
+    <a class="door" href="#taste"><b>02 · Agent Skill · MIT · v5.0</b><h2>Taste Engine <i>↓</i></h2><p data-zh="自主审美引擎 — 15 个真正不同的风格世界，专治 AI 模板味" data-en="Autonomous taste engine — 15 genuinely different style worlds, built against AI-template look">自主审美引擎 — 15 个真正不同的风格世界，专治 AI 模板味</p></a>
+  </div>
+</section>
+<div class="tape" aria-hidden="true"><div><span>ANDROID 8.0+</span><b>GPL-2.0</b><span>·</span><b>MIT</b><span>·</span>KOTLIN<span>·</span>JETPACK COMPOSE<span>·</span>AGSL<span>·</span><b>0 SUBSCRIPTIONS</b><span>·</span><b>0 CLOUD LOCK-IN</b><span>·</span>15 STYLE WORLDS<span>·</span>UBUNTU 24.04<span>·</span><span>ANDROID 8.0+</span><b>GPL-2.0</b><span>·</span><b>MIT</b><span>·</span>KOTLIN<span>·</span>JETPACK COMPOSE<span>·</span>AGSL<span>·</span><b>0 SUBSCRIPTIONS</b><span>·</span><b>0 CLOUD LOCK-IN</b><span>·</span>15 STYLE WORLDS<span>·</span>UBUNTU 24.04</div></div>
 
-        <div class="project-cards">
-          <article class="proj-card tilt-card" data-go="bothive" data-tilt>
-            <div>
-              <div class="proj-top">
-                <span class="proj-badge">Android · GPL-2.0 · v0.7.2</span>
-                <span class="mono-num" style="font-size:12px;color:var(--ink-3);">01</span>
-              </div>
-              <h2 data-i18n="p1_title">BotHive — 个人智能体中枢</h2>
-              <p data-i18n="p1_desc">安卓多 Bot 协作应用。自带密钥、总经理流水线派活、免 Root 本地 Ubuntu 24.04 真沙箱、独立 AI 浏览器与物理级液态玻璃界面。</p>
-              <div class="proj-meta">
-                <span class="proj-tag" data-i18n="p1_tag1">安卓多智能体</span>
-                <span class="proj-tag" data-i18n="p1_tag2">Ubuntu 24.04 沙箱</span>
-                <span class="proj-tag" data-i18n="p1_tag3">吉祥物 Bix</span>
-              </div>
-            </div>
-            <div class="proj-actions">
-              <button class="btn-primary" data-go="bothive" data-i18n="enter_bh">进入 BotHive 专页 →</button>
-              <a class="btn-secondary" href="https://github.com/cxc1344/BotHive/releases" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-i18n="p1_dl">下载 APK</a>
-            </div>
-          </article>
+<!-- 01 BOTHIVE -->
+<section class="bh" id="bothive"><div class="wrap">
+  <div class="eyebrow rv">01 / BotHive · v0.7.2 · Android 8.0+ · GPL-2.0</div>
+  <h2 class="big rv" data-zh="把一整支 <em>AI 团队</em>，装进你的口袋。" data-en="Put a whole <em>AI team</em> in your pocket.">把一整支 <em>AI 团队</em>，装进你的口袋。</h2>
+  <p class="sub rv" data-zh="不是套壳聊天框，而是真能在安卓手机本地跑 Linux 代码、控浏览器、记可溯源档案、守安全护栏的随身个人智能体中枢。" data-en="Not a chat wrapper: an on-device hub that really runs Linux code, drives a browser, keeps traceable memory and enforces guardrails — on your Android phone.">不是套壳聊天框，而是真能在安卓手机本地跑 Linux 代码、控浏览器、记可溯源档案、守安全护栏的随身个人智能体中枢。</p>
+  <div class="cta rv"><a class="btn" href="https://github.com/cxc1344/BotHive/releases" target="_blank" rel="noopener" data-zh="下载最新安卓 APK ↓" data-en="Download the Android APK ↓">下载最新安卓 APK ↓</a><a class="btn o" href="https://github.com/cxc1344/BotHive" target="_blank" rel="noopener" data-zh="查看 GitHub 源码 ↗" data-en="View source on GitHub ↗">查看 GitHub 源码 ↗</a></div>
 
-          <article class="proj-card dark tilt-card" data-go="taste" data-tilt>
-            <div>
-              <div class="proj-top">
-                <span class="proj-badge">Agent Skill · MIT · v4.9</span>
-                <span class="mono-num" style="font-size:12px;color:#8A867E;">02</span>
-              </div>
-              <h2 data-i18n="p2_title">Taste Engine — 自主审美与动效引擎</h2>
-              <p data-i18n="p2_desc">面向 Claude Code、Cursor、Codex 与 Antigravity 的反 AI 味技能套件。大白话转译、大厂排版蓝图、弹性转场与苹果 iOS 27 液态玻璃规范。</p>
-              <div class="proj-meta">
-                <span class="proj-tag" data-i18n="p2_tag1">69 条大白话规则</span>
-                <span class="proj-tag" data-i18n="p2_tag2">iOS 27 液态玻璃</span>
-                <span class="proj-tag" data-i18n="p2_tag3">自动审计门禁</span>
-              </div>
-            </div>
-            <div class="proj-actions">
-              <button class="btn-primary" data-go="taste" data-i18n="enter_te">进入 Taste Engine 专页 →</button>
-              <button class="btn-secondary" id="ovCopySkill" onclick="event.stopPropagation()" data-i18n="copy_cmd_short">复制安装命令</button>
-            </div>
-          </article>
-        </div>
-      </div>
+  <div class="story">
+    <div class="caps" id="caps">
+      <button class="cap on" data-step="1" type="button"><span class="n">01</span><span><h3 data-zh="总经理协作流水线" data-en="A general-manager pipeline">总经理协作流水线</h3><p data-zh="多 Bot 自动立项、派活、审查返工，还能蜂巢群发广播。你只说目标，团队自己分工。" data-en="Bots plan, assign, review and rework on their own — plus hive-wide broadcasts. You state the goal; the team divides the work.">多 Bot 自动立项、派活、审查返工，还能蜂巢群发广播。你只说目标，团队自己分工。</p></span></button>
+      <button class="cap" data-step="2" type="button"><span class="n">02</span><span><h3 data-zh="独立 Ubuntu 24.04 真沙箱" data-en="A real Ubuntu 24.04 sandbox">独立 Ubuntu 24.04 真沙箱</h3><p data-zh="免 Root 在本地跑完整 Linux，写脚本、装依赖，与主系统完全隔离。" data-en="No root needed: a full Linux userland on-device to script and install, fully isolated from the host.">免 Root 在本地跑完整 Linux，写脚本、装依赖，与主系统完全隔离。</p></span></button>
+      <button class="cap" data-step="3" type="button"><span class="n">03</span><span><h3 data-zh="AI 独立浏览器 · 一键接管" data-en="An AI browser you can take over">AI 独立浏览器 · 一键接管</h3><p data-zh="实时观看 AI 的操作画面，遇到登录或敏感步骤，一键接管。" data-en="Watch the AI work live; take over for logins or sensitive steps with one tap.">实时观看 AI 的操作画面，遇到登录或敏感步骤，一键接管。</p></span></button>
+      <button class="cap" data-step="4" type="button"><span class="n">04</span><span><h3 data-zh="命令批准卡与隐私围栏" data-en="Approval cards & privacy fences">命令批准卡与隐私围栏</h3><p data-zh="高危 Shell 命令先拦截、再由你批准；密钥与通知只留在本地。" data-en="Risky shell commands are intercepted until you approve; keys and notifications never leave the device.">高危 Shell 命令先拦截、再由你批准；密钥与通知只留在本地。</p></span></button>
+      <button class="cap" data-step="5" type="button"><span class="n">05</span><span><h3 data-zh="可溯源记忆档案舱 · MCP" data-en="Traceable memory vault & MCP">可溯源记忆档案舱 · MCP</h3><p data-zh="长期记忆可查、可改、可溯源；支持远程 MCP 与网页作品运行。" data-en="Long-term memory you can inspect, edit and trace; remote MCP and web-app runtime supported.">长期记忆可查、可改、可溯源；支持远程 MCP 与网页作品运行。</p></span></button>
+      <button class="cap" data-step="6" type="button"><span class="n">06</span><span><h3 data-zh="v0.7.2 物理级液态玻璃" data-en="v0.7.2 physical liquid glass">v0.7.2 物理级液态玻璃</h3><p data-zh="16-Tap Vogel 散景 + TIR 全内反射重构，界面更通透也更流畅。" data-en="16-tap Vogel bokeh + total-internal-reflection rebuild: clearer glass, smoother frames.">16-Tap Vogel 散景 + TIR 全内反射重构，界面更通透也更流畅。</p></span></button>
     </div>
+    <div class="phone-col"><div class="phone" id="phone" data-step="1" aria-hidden="true"><div class="screen">
+      <div class="scr" data-s="1"><h4>总经理 · 蜂巢 / GM · Hive</h4><div class="bub me it" style="--i:0">做一个产品落地页。</div><div class="bub it" style="--i:1">立项完成，已派活 ↓</div><div class="chip it" style="--i:2"><span>设计 Bot</span><i class="ok">✓ Hero 完成</i></div><div class="chip it" style="--i:3"><span>代码 Bot</span><i class="wait">… 构建中</i></div><div class="chip it" style="--i:4"><span>测试 Bot</span><i class="bad">✗ 返工 2 处</i></div><div class="bub it" style="--i:5">已审查：1 处重叠，退回修改。</div></div>
+      <div class="scr" data-s="2"><h4>Ubuntu 24.04 · sandbox</h4><div class="term it" style="--i:0"><u>bee@ubuntu</u>:~$ whoami<br>bot<br><u>bee@ubuntu</u>:~$ python3 -V<br>Python 3.12.3<br><u>bee@ubuntu</u>:~$ pip install requests<br><s>Collecting requests ... done</s><br><u>bee@ubuntu</u>:~$ python3 run.py<br>✓ 42 files · 0 errors<br><u>bee@ubuntu</u>:~$ <b>▌</b></div></div>
+      <div class="scr" data-s="3"><h4>AI Browser · LIVE</h4><div class="browser it" style="--i:0"><div class="url">https://accounts.example.com/login</div><div class="f"></div><div class="f"></div><div class="go">登录 / Sign in</div></div><div class="take it" style="--i:2">⏸ 需要登录 — 点我接管 / TAKE OVER</div></div>
+      <div class="scr" data-s="4"><h4>Guardrail</h4><div class="appr it" style="--i:0"><b>高危命令待批准 / Approval needed</b><code>rm -rf /workspace</code><div><span>拒绝 / Block</span><span>批准 / Allow</span></div></div><div class="bub it" style="--i:2">密钥与通知严守本地。</div></div>
+      <div class="scr" data-s="5"><h4>Memory vault</h4><div class="chip it" style="--i:0"><span>偏好：简洁回复</span><i class="m">对话 #212</i></div><div class="chip it" style="--i:1"><span>项目：落地页 v2</span><i>文件 · 3 天前</i></div><div class="chip it" style="--i:2"><span>MCP: calendar</span><i class="ok">已连接</i></div><div class="bub it" style="--i:3">每条记忆都能查到来源，并可一键修改或删除。</div></div>
+      <div class="scr" data-s="6"><div class="glassscr" style="--b1:#2b2a5e"><i style="top:18%;height:16%;background:#4b3a7a"></i><i style="top:34%;height:14%;background:#8a4b86"></i><i style="top:48%;height:14%;background:#d0597a"></i><i style="top:62%;height:12%;background:#f08a62"></i><i style="top:74%;height:26%;background:#f7b774"></i></div><div class="pillg">v0.7.2 · 16-Tap Vogel<small>TIR 全内反射 · AGSL</small></div></div>
+    </div></div></div>
+  </div>
+</div></section>
+
+<section class="try"><div class="wrap">
+  <div class="eyebrow rv" data-zh="试试沙箱" data-en="Try the sandbox">试试沙箱</div>
+  <h3 class="rv" data-zh="肚子里真有一台 Ubuntu 24.04。" data-en="There is a real Ubuntu 24.04 inside.">肚子里真有一台 Ubuntu 24.04。</h3>
+  <div class="win rv"><div class="bar"><i></i><i></i><i></i><span data-zh="BotHive · 本地 Ubuntu 24.04 沙箱演示" data-en="BotHive · on-device Ubuntu 24.04 sandbox demo">BotHive · 本地 Ubuntu 24.04 沙箱演示</span></div>
+    <div class="cmds" role="group" aria-label="命令"><button type="button" data-c="whoami" aria-pressed="true">whoami</button><button type="button" data-c="ls">ls -la</button><button type="button" data-c="apt">apt install python3</button><button type="button" data-c="rm" class="d">rm -rf /workspace</button></div>
+    <div id="out" aria-live="polite"></div></div>
+</div></section>
+
+<!-- 02 TASTE ENGINE -->
+<section class="te" id="taste"><div class="stair" aria-hidden="true" id="stair"></div><div class="wrap">
+  <div class="eyebrow rv">02 / Taste Engine · v5.0 · Agent Skill · MIT</div>
+  <h2 class="big rv" data-zh="彻底告别 <em>AI 模板味</em>。" data-en="Goodbye, <em>AI-template</em> look.">彻底告别 <em>AI 模板味</em>。</h2>
+  <p class="sub rv" data-zh="面向 Claude Code、Cursor、Codex、Antigravity 的审美技能：15 个真正不同的风格世界、可运行的样板页、防照抄门禁，以及结束前必须在真浏览器里同时过手机与电脑的预览。" data-en="A taste skill for Claude Code, Cursor, Codex & Antigravity: 15 genuinely different style worlds, runnable specimens, an anti-copy gate, and a mandatory real-browser preview on phone and desktop before it can finish.">面向 Claude Code、Cursor、Codex、Antigravity 的审美技能：15 个真正不同的风格世界、可运行的样板页、防照抄门禁，以及结束前必须在真浏览器里同时过手机与电脑的预览。</p>
+  <div class="cmd rv"><code id="cmdTxt">npx skills add https://github.com/cxc1344/taste-engine --skill "taste-engine"</code><button type="button" id="copyBtn" data-zh="复制命令" data-en="Copy">复制命令</button></div>
+  <div class="metrics rv"><div><b>15</b><span data-zh="个风格世界<br>不是换色换字" data-en="style worlds<br>not recolours">个风格世界<br>不是换色换字</span></div><div><b>72</b><span data-zh="条大白话<br>转译成工程规范" data-en="plain-talk rules<br>→ engineering specs">条大白话<br>转译成工程规范</span></div><div><b>6</b><span data-zh="条铁律<br>含原创性与双端预览" data-en="laws incl.<br>originality & dual preview">条铁律<br>含原创性与双端预览</span></div><div><b>0</b><span data-zh="外部字体依赖<br>断网也不会白屏" data-en="remote font deps<br>offline-safe">外部字体依赖<br>断网也不会白屏</span></div></div>
+
+  <div class="wallhead rv"><h3 data-zh="十五个世界，没有一个是同一套模板。" data-en="Fifteen worlds. Not one shares a template.">十五个世界，没有一个是同一套模板。</h3><p data-zh="← 拖动 / 滚动 · 点击放大 →" data-en="← drag / scroll · click to enlarge →">← 拖动 / 滚动 · 点击放大 →</p></div>
+  <div class="wall" id="wall" tabindex="0" aria-label="风格样板截图"></div>
+
+  <div class="flow"><h3 class="rv" data-zh="它是怎么逼 AI 做出好看页面的" data-en="How it forces an agent to make something beautiful">它是怎么逼 AI 做出好看页面的</h3>
+    <div class="step rv"><b>01</b><h4 data-zh="发牌" data-en="Deal">发牌</h4><p data-zh="按需求挑选互相差异最大的风格；说“炫技 / 强力”只发高能风格。<code>deal.mjs</code>" data-en="Picks styles that are far apart; say “showpiece” and only loud styles are dealt. <code>deal.mjs</code>">按需求挑选互相差异最大的风格；说“炫技 / 强力”只发高能风格。<code>deal.mjs</code></p></div>
+    <div class="step rv"><b>02</b><h4 data-zh="先写一句概念" data-en="One-line concept">先写一句概念</h4><p data-zh="“这页是给谁做的什么，签名时刻是什么”——不允许描述任何样板。" data-en="“This page is ___ for ___; its signature moment is ___” — no specimen allowed in the sentence.">“这页是给谁做的什么，签名时刻是什么”——不允许描述任何样板。</p></div>
+    <div class="step rv"><b>03</b><h4 data-zh="样板只是水准线" data-en="Specimens are a bar, not a template">样板只是水准线</h4><p data-zh="照着改字不算数：<code>diverge.mjs</code> 比对结构、样式表、类名和文案，换色换字也逃不掉。" data-en="Re-wording doesn't count: <code>diverge.mjs</code> compares structure, stylesheet, class names and copy — recolouring can't hide it.">照着改字不算数：<code>diverge.mjs</code> 比对结构、样式表、类名和文案，换色换字也逃不掉。</p></div>
+    <div class="step rv"><b>04</b><h4 data-zh="手机 + 电脑真浏览器预览" data-en="Real-browser preview, phone + desktop">手机 + 电脑真浏览器预览</h4><p data-zh="<code>qa.mjs</code> 断网渲染、检测重叠/裁切/空白页；没预览或预览后改过，结束钩子不放行。" data-en="<code>qa.mjs</code> renders offline and catches overlap, clipping and blank pages; no preview (or edited since) and the Stop hook blocks.">qa.mjs 断网渲染、检测重叠/裁切/空白页；没预览或预览后改过，结束钩子不放行。</p></div>
+    <div class="step rv"><b>05</b><h4 data-zh="三道门禁" data-en="Three gates">三道门禁</h4><p data-zh="<code>style-check</code> 风格结构 · <code>diverge</code> 原创性 · <code>slop-check</code> 反 AI 味（含极光渐变圆斑）。" data-en="<code>style-check</code> style structure · <code>diverge</code> originality · <code>slop-check</code> anti-slop (incl. aurora gradient blobs).">style-check 风格结构 · diverge 原创性 · slop-check 反 AI 味（含极光渐变圆斑）。</p></div>
   </div>
 
-  <!-- VIEW 2: BOTHIVE DEDICATED PRODUCT PAGE -->
-  <div class="view-page" id="view-bothive">
-    <div class="page-hero">
-      <div class="rail">
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span>BotHive v0.7.2 · Android 8.0+ · GPL-2.0</span></div>
-        <h1 data-i18n="bh_title">把一整支 AI 团队，装进你的口袋。</h1>
-        <p class="lead" data-i18n="bh_sub">不是套壳聊天框，而是真能在安卓手机本地跑 Linux 代码、控浏览器、记可溯源档案、守安全护栏的随身个人智能体中枢。</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn-primary" href="https://github.com/cxc1344/BotHive/releases" target="_blank" rel="noopener" data-i18n="bh_dl">下载最新安卓 APK</a>
-          <a class="btn-secondary" href="https://github.com/cxc1344/BotHive" target="_blank" rel="noopener" data-i18n="bh_repo">查看 GitHub 源码</a>
-        </div>
-      </div>
-    </div>
+  <div class="dec"><h3 class="rv" data-zh="大白话实时解码器" data-en="Plain-talk decoder">大白话实时解码器</h3>
+    <div class="decbox rv"><input id="dIn" value="太丑了，一股 AI 味，像模板" aria-label="输入大白话"><div class="chips" id="dChips"></div><div class="dout" id="dOut"></div></div></div>
+</div></section>
 
-    <!-- BotHive 6 Capabilities as Interactive Dual-Axis Liquid Glass Stacked Deck! -->
-    <div class="page-section">
-      <div class="rail">
-        <div class="sec-head">
-          <div>
-            <h2 data-i18n="bh_feat_t">核心架构能力（液态玻璃堆叠卡组）</h2>
-            <p data-i18n="bh_feat_s">点击卡组弹性展开或切到「侧面堆叠」点后卡飞走循环，一览 BotHive 六大硬核能力。</p>
-          </div>
-        </div>
-        <div class="deck-shell" data-deck-shell="bothive">
-          <div class="deck-toolbar">
-            <span class="box-title" data-i18n="bh_deck_lbl">BotHive · 6 项核心模块</span>
-            <div class="deck-controls">
-              <button class="cmd-pill" data-deck-axis data-i18n="stack_axis_h">模式：侧面堆叠</button>
-              <button class="cmd-pill" data-deck-toggle data-i18n="stack_toggle">展开 / 收起</button>
-              <button class="cmd-pill" data-deck-next data-i18n="stack_next">下一张 →</button>
-            </div>
-          </div>
-          <div class="deck-stage theme-amber">
-            <div class="stack-deck mode-horizontal tall expanded" data-deck>
-              <div class="liquid-glass stack-card" data-slot="0" data-glass>
-                <div class="stack-card-body"><strong data-i18n="bh1_t">总经理协作流水线</strong><span class="sub" data-i18n="bh1_d">多 Bot 自动立项派活、审查返工与蜂巢群发广播</span></div>
-                <span class="primary-badge" data-i18n="badge_main">主</span>
-              </div>
-              <div class="liquid-glass stack-card" data-slot="1" data-glass>
-                <div class="stack-card-body"><strong data-i18n="bh2_t">独立 Ubuntu 24.04 真沙箱</strong><span class="sub" data-i18n="bh2_d">免 Root 本地跑完整 Linux、写脚本装依赖安全隔离</span></div>
-                <span class="mono-num" style="font-size:11px;opacity:0.75;">#2</span>
-              </div>
-              <div class="liquid-glass stack-card" data-slot="2" data-glass>
-                <div class="stack-card-body"><strong data-i18n="bh3_t">AI 独立浏览器与一键接管</strong><span class="sub" data-i18n="bh3_d">实时观看操作画面，遇登录或敏感步骤随时接管</span></div>
-                <span class="mono-num" style="font-size:11px;opacity:0.75;">#3</span>
-              </div>
-              <div class="liquid-glass stack-card" data-slot="3" data-glass>
-                <div class="stack-card-body"><strong data-i18n="bh4_t">命令批准卡与隐私围栏</strong><span class="sub" data-i18n="bh4_d">高危 Shell 自动拦截批准，密钥与通知严守本地</span></div>
-                <span class="mono-num" style="font-size:11px;opacity:0.75;">#4</span>
-              </div>
-              <div class="liquid-glass stack-card" data-slot="4" data-glass>
-                <div class="stack-card-body"><strong data-i18n="bh5_t">可溯源记忆档案舱与 MCP</strong><span class="sub" data-i18n="bh5_d">长期记忆可查可改，支持远程 MCP 与网页作品运行</span></div>
-                <span class="mono-num" style="font-size:11px;opacity:0.75;">#5</span>
-              </div>
-              <div class="liquid-glass stack-card" data-slot="5" data-glass>
-                <div class="stack-card-body"><strong data-i18n="bh6_t">v0.7.2 物理级液态玻璃</strong><span class="sub" data-i18n="bh6_d">16-Tap Vogel 散景 + TIR 全内反射重构流畅视效</span></div>
-                <span class="mono-num" style="font-size:11px;opacity:0.75;">#6</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="page-section">
-      <div class="rail">
-        <div class="sec-head">
-          <div>
-            <h2 data-i18n="sb_sec_t">肚子里真有一台 Ubuntu 24.04</h2>
-            <p data-i18n="sb_sec_s">点击下方命令按钮，体验 BotHive 沙箱输出与高危命令拦截护栏。</p>
-          </div>
-        </div>
-        <div class="sandbox-grid">
-          <div class="terminal-card">
-            <div class="term-bar"><div class="term-dots"><i></i><i></i><i></i></div><span data-i18n="sb_bar">BotHive · 本地 Ubuntu 24.04 沙箱演示</span></div>
-            <div class="term-cmds">
-              <button class="term-cmd-btn" data-cmd="whoami">whoami</button>
-              <button class="term-cmd-btn" data-cmd="ls">ls -la</button>
-              <button class="term-cmd-btn" data-cmd="apt">apt install python3</button>
-              <button class="term-cmd-btn danger" data-cmd="rm">rm -rf /workspace</button>
-            </div>
-            <div class="term-out" id="sandboxOut"></div>
-          </div>
-
-          <div class="bix-card tilt-card" data-tilt>
-            <div class="bix-stage">
-              <svg viewBox="28 26 52 44" shape-rendering="crispEdges" aria-label="Bix 8-bit mascot">
-                <rect x="46" y="44" width="16" height="4" fill="#F7B928"/><rect x="42" y="48" width="24" height="8" fill="#F7B928"/>
-                <rect x="46" y="56" width="16" height="4" fill="#F7B928"/><rect x="50" y="60" width="8" height="4" fill="#F7B928"/>
-                <rect x="42" y="48" width="24" height="4" fill="#27231D"/><rect x="46" y="56" width="16" height="4" fill="#27231D"/>
-                <rect x="42" y="44" width="4" height="4" fill="#27231D"/><rect x="62" y="44" width="4" height="4" fill="#27231D"/>
-                <rect x="34" y="40" width="12" height="4" fill="#BEE8EA"/><rect x="34" y="44" width="8" height="6" fill="#BEE8EA"/>
-                <rect x="62" y="40" width="12" height="4" fill="#BEE8EA"/><rect x="66" y="44" width="8" height="6" fill="#BEE8EA"/>
-                <rect x="48" y="36" width="4" height="6" fill="#27231D"/><rect x="56" y="36" width="4" height="6" fill="#27231D"/>
-                <rect x="47" y="32" width="4" height="4" fill="#FFD866"/><rect x="57" y="32" width="4" height="4" fill="#FFD866"/>
-              </svg>
-              <span class="bix-caption">Bix · Bee + Pixel</span>
-            </div>
-            <div>
-              <h3 style="font-size:15px;margin-bottom:6px;" data-i18n="bix_t">官方像素吉祥物 Bix</h3>
-              <p style="font-size:13px;color:var(--ink-2);" data-i18n="bix_d">8-bit 像素蜂贯穿 BotHive 启动、状态反馈与通知提醒，让硬核本地沙箱也有克制温度。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<!-- 03 GET -->
+<section class="get" id="get"><div class="wrap">
+  <div class="eyebrow rv" data-zh="开源免费 · 持续迭代" data-en="Free & open source · actively developed">开源免费 · 持续迭代</div>
+  <h2 class="rv" data-zh="把它们装进你的<em>手机</em>与<em>终端</em>。" data-en="Install them on your <em>phone</em> and your <em>terminal</em>.">把它们装进你的<em>手机</em>与<em>终端</em>。</h2>
+  <p class="sub rv" style="color:var(--mut);max-width:50ch" data-zh="BotHive 与 Taste Engine 均完全开源，零订阅费、零云端锁定。" data-en="Both projects are fully open source — no subscription, no cloud lock-in.">BotHive 与 Taste Engine 均完全开源，零订阅费、零云端锁定。</p>
+  <div class="cmd rv"><code>npx skills add https://github.com/cxc1344/taste-engine --skill "taste-engine"</code><button type="button" class="cp" data-zh="复制命令" data-en="Copy">复制命令</button></div>
+  <div class="links rv">
+    <a href="https://github.com/cxc1344/BotHive/releases" target="_blank" rel="noopener"><strong><span data-zh="下载 BotHive v0.7.2 安装包" data-en="Download BotHive v0.7.2">下载 BotHive v0.7.2 安装包</span><i>↗</i></strong><span data-zh="Android 8.0+ · GPL-2.0 开源发行版" data-en="Android 8.0+ · GPL-2.0 release">Android 8.0+ · GPL-2.0 开源发行版</span></a>
+    <a href="https://github.com/cxc1344/BotHive" target="_blank" rel="noopener"><strong><span data-zh="浏览 BotHive 开源仓库" data-en="Browse the BotHive repo">浏览 BotHive 开源仓库</span><i>↗</i></strong><span>Kotlin + Jetpack Compose + AGSL</span></a>
+    <a href="https://v.douyin.com/Dtgrk9T-x6o/" target="_blank" rel="noopener"><strong><span data-zh="关注开发者橙C诚的抖音" data-en="Follow the dev on Douyin">关注开发者橙C诚的抖音</span><i>↗</i></strong><span data-zh="实机演示与版本更新日记" data-en="Live demos & release diaries">实机演示与版本更新日记</span></a>
   </div>
-
-  <!-- VIEW 3: TASTE ENGINE DEDICATED PRODUCT PAGE -->
-  <div class="view-page" id="view-taste">
-    <div class="page-hero">
-      <div class="rail">
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span>Taste Engine v4.9 · Agent Skill · MIT</span></div>
-        <h1 data-i18n="te_title">彻底告别紫蓝渐变 AI 模板味。</h1>
-        <p class="lead" data-i18n="te_sub">面向编程助手的自主审美与动效引擎。写代码前强制联网调研并列出执行清单，将大白话翻译成精准前端规范，内置苹果 iOS 27 液态玻璃与自动反 AI 味门禁。</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;">
-          <button class="btn-primary" id="teHeroCopy" data-i18n="copy_cmd_short">复制一行安装命令</button>
-          <a class="btn-secondary" href="https://github.com/cxc1344" target="_blank" rel="noopener">GitHub</a>
-        </div>
-
-        <!-- Taste Engine 4 Metrics as Interactive Dual-Axis Liquid Glass Stacked Deck! -->
-        <div class="deck-shell" data-deck-shell="metrics">
-          <div class="deck-toolbar">
-            <span class="box-title" data-i18n="te_deck_lbl">Taste Engine · 4 项硬核指标（液态玻璃堆叠卡）</span>
-            <div class="deck-controls">
-              <button class="cmd-pill" data-deck-axis data-i18n="stack_axis_h">模式：侧面堆叠</button>
-              <button class="cmd-pill" data-deck-toggle data-i18n="stack_toggle">展开 / 收起</button>
-              <button class="cmd-pill" data-deck-next data-i18n="stack_next">下一张 →</button>
-            </div>
-          </div>
-          <div class="deck-stage theme-terracotta">
-            <div class="stack-deck mode-horizontal expanded" data-deck>
-              <div class="liquid-glass stack-card" data-slot="0" data-glass>
-                <div class="stack-card-body"><strong data-i18n="m1_t">大白话意图词典</strong><span class="sub" data-i18n="m1_d">口语秒转精准工程参数与避坑提示</span></div>
-                <span class="metric-big" data-count="69">69</span>
-              </div>
-              <div class="liquid-glass stack-card" data-slot="1" data-glass>
-                <div class="stack-card-body"><strong data-i18n="m2_t">一线大厂排版蓝图</strong><span class="sub" data-i18n="m2_d">编辑栅格、暗黑精密与独立分类架构</span></div>
-                <span class="metric-big" data-count="25">25</span>
-              </div>
-              <div class="liquid-glass stack-card" data-slot="2" data-glass>
-                <div class="stack-card-body"><strong data-i18n="m3_t">弹性可中断动效</strong><span class="sub" data-i18n="m3_d">展开缩回伸缩回弹与原生页面过渡</span></div>
-                <span class="metric-big">120</span>
-              </div>
-              <div class="liquid-glass stack-card" data-slot="3" data-glass>
-                <div class="stack-card-body"><strong data-i18n="m4_t">零外部依赖门禁</strong><span class="sub" data-i18n="m4_d">结束前自动审计紫蓝渐变与布局掉帧</span></div>
-                <span class="metric-big">0</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="page-section">
-      <div class="rail">
-        <div class="sec-head">
-          <div>
-            <h2 data-i18n="c1_t">同一份需求，加载前后的质感差距</h2>
-            <p data-i18n="c1_s">点击切换对比默认生成的紫蓝塑料卡片与加载 Taste Engine 后的克制编辑感界面。</p>
-          </div>
-          <div class="seg-control" role="tablist">
-            <button class="seg-btn active" data-mode="after" data-i18n="c1_after">加载本套件后</button>
-            <button class="seg-btn" data-mode="before" data-i18n="c1_before">默认 AI 模板</button>
-          </div>
-        </div>
-        <div class="compare-stage" id="compareStage"></div>
-      </div>
-    </div>
-
-    <div class="page-section">
-      <div class="rail">
-        <div class="sec-head">
-          <div>
-            <h2 data-i18n="c2_t">iOS 27 液态玻璃静动态实验室</h2>
-            <p data-i18n="c2_s">拖动连续透明度滑块，滚动玻璃背后的卡片，并点击右侧搜索胶囊体验弹性伸缩变形。</p>
-          </div>
-        </div>
-        <div class="lg-layout">
-          <div class="lg-stage" id="lgStage">
-            <div class="lg-backdrop-content">
-              <div class="lg-photo-tile"><strong data-i18n="tile1_t">深海暗色背景</strong><span data-i18n="tile1_s">测试暗调媒体上的通透光感</span></div>
-              <div class="lg-photo-tile bright"><strong data-i18n="tile2_t">高光纸白区域</strong><span data-i18n="tile2_s">检验亮色正文下的前景可读性</span></div>
-              <div class="lg-photo-tile bright"><strong data-i18n="tile3_t">向上滚动穿越</strong><span data-i18n="tile3_s">顶部边缘自动压暗分离层级</span></div>
-              <div class="lg-photo-tile"><strong data-i18n="tile4_t">暖陶土色环境</strong><span data-i18n="tile4_s">玻璃边缘自然折射背景环境色</span></div>
-            </div>
-            <div class="lg-scroll-edge" id="lgScrollEdge"></div>
-            <div class="liquid-glass lg-topbar" data-glass>
-              <span data-i18n="lg_bar">iOS 27 悬浮工具栏</span>
-              <span class="mono-num" id="lgBadge">标准 50%</span>
-            </div>
-            <div class="lg-bottom-bar">
-              <div class="liquid-glass lg-dock" data-glass>
-                <button class="lg-dock-btn active" data-i18n="dock_1">探索</button>
-                <button class="lg-dock-btn" data-i18n="dock_2">资料库</button>
-                <button class="lg-dock-btn" data-i18n="dock_3">工作室</button>
-              </div>
-              <div class="liquid-glass lg-morph-pill" id="lgMorphPill" data-glass>
-                <button class="lg-dock-btn" id="lgMorphBtn" data-i18n="dock_search">⌕ 搜索</button>
-                <input class="lg-morph-input" id="lgMorphInput" type="text" placeholder="弹性展开..." aria-label="Search" />
-              </div>
-            </div>
-          </div>
-          <div class="lg-controls">
-            <div class="ctrl-group">
-              <label for="tintSlider"><span data-i18n="slider_lbl">iOS 27 连续透明度滑块</span><span class="mono-num" id="tintReadout">0.50</span></label>
-              <input id="tintSlider" type="range" min="0" max="1" step="0.01" value="0.5" />
-              <p class="ctrl-note" data-i18n="slider_note">0.00 = 清透 · 0.50 = 苹果默认 · 1.00 = 着色磨砂</p>
-            </div>
-            <div class="ctrl-group">
-              <p class="ctrl-note" data-i18n="glass_rule">液态玻璃仅用于顶部栏、底部胶囊等悬浮功能层；正文卡片严禁叠玻璃；边缘必须具备暗化对比带、高光扩散与无障碍降级。</p>
-            </div>
-            <div class="toggle-row">
-              <span data-i18n="reduce_trans_lbl">模拟「降低透明度」无障碍模式</span>
-              <input type="checkbox" id="reduceTransToggle" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="page-section">
-      <div class="rail">
-        <div class="sec-head">
-          <div>
-            <h2 data-i18n="c3_t">鱼骨图渐变出图与双轴通知堆叠</h2>
-            <p data-i18n="c3_s">加载期 1:1 静默骨架占位再平滑渐变出图；多条通知支持「上下轻重叠堆叠」与点后卡飞走循环的「侧面斜向堆叠」。</p>
-          </div>
-        </div>
-        <div class="reveal-grid">
-          <div class="skel-box">
-            <div class="box-head">
-              <span class="box-title" data-i18n="skel_title">鱼骨图预览 → 渐变出图</span>
-              <button class="cmd-pill" id="replaySkel" data-i18n="skel_btn">重播渐变出图</button>
-            </div>
-            <div class="skel-frame" id="skelFrame">
-              <div class="skel-layer"><div class="skel-bar short"></div><div class="skel-bar med"></div></div>
-              <div class="real-media-layer">
-                <span style="font-family:var(--font-mono);font-size:11px;opacity:0.8;" data-i18n="skel_tag">零布局跳动 · 280 毫秒柔和淡入</span>
-                <strong style="font-size:18px;font-family:var(--font-serif);margin-top:4px;" data-i18n="skel_headline">高质感主视觉已平滑呈现</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="deck-shell" data-deck-shell="notif">
-            <div class="deck-toolbar">
-              <span class="box-title" data-i18n="stack_title">液态玻璃通知堆叠</span>
-              <div class="deck-controls">
-                <button class="cmd-pill" data-deck-axis data-i18n="stack_axis_v">模式：上下堆叠</button>
-                <button class="cmd-pill" data-deck-toggle data-i18n="stack_toggle">展开 / 收起</button>
-                <button class="cmd-pill" data-deck-next style="display:none;" data-i18n="stack_next">下一张 →</button>
-              </div>
-            </div>
-            <div class="deck-stage theme-ocean">
-              <div class="stack-deck mode-vertical" data-deck>
-                <div class="liquid-glass stack-card" data-slot="0" data-glass>
-                  <div class="stack-card-body"><strong data-i18n="card0_t">前置联网调研已完成</strong><span class="sub" data-i18n="card0_s">顶卡锚定不动，下方弹性轻重叠展开</span></div>
-                  <span class="primary-badge" data-i18n="badge_main">主</span>
-                </div>
-                <div class="liquid-glass stack-card" data-slot="1" data-glass>
-                  <div class="stack-card-body"><strong data-i18n="card1_t">丝滑界面过渡已挂载</strong><span class="sub" data-i18n="card1_s">展开缩回弹性回弹 · 120 帧合成层</span></div>
-                  <span class="mono-num" style="font-size:11px;opacity:0.75;">#2</span>
-                </div>
-                <div class="liquid-glass stack-card" data-slot="2" data-glass>
-                  <div class="stack-card-body"><strong data-i18n="card2_t">iOS 27 液态材质已校准</strong><span class="sub" data-i18n="card2_s">连续透明度光谱与滚动边缘压暗</span></div>
-                  <span class="mono-num" style="font-size:11px;opacity:0.75;">#3</span>
-                </div>
-                <div class="liquid-glass stack-card" data-slot="3" data-glass>
-                  <div class="stack-card-body"><strong data-i18n="card3_t">反 AI 味门禁审计通过</strong><span class="sub" data-i18n="card3_s">综合评分 100/100 · 零报错交付</span></div>
-                  <span class="mono-num" style="font-size:11px;opacity:0.75;">#4</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="page-section">
-      <div class="rail">
-        <div class="sec-head">
-          <div>
-            <h2 data-i18n="dec_title">大白话实时解码器</h2>
-            <p data-i18n="dec_sub">输入你平时对助手说的大白话，查看它如何精准转译成工程规范与避坑提示。</p>
-          </div>
-        </div>
-        <div class="decoder-box">
-          <input class="decoder-input" id="decoderInput" value="这个网站太杂了两个混在一起，还要鱼骨图渐变出图" />
-          <div class="chip-row" id="chipRow"></div>
-          <div class="decoder-out" id="decoderOut"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="page-section">
-      <div class="rail">
-        <div class="sec-head">
-          <div>
-            <h2>25 套架构级风格宇宙（不止换色，整套骨架重造）</h2>
-            <p>Taste Engine v4.9 内置 25 套风格 × 19 种真实布局骨架，开工前自动出图盲选；点击下方任意卡片可立即切换整站材质或体验浮力冰块。</p>
-          </div>
-        </div>
-        <div class="arch-showcase-grid">
-          <article class="arch-mini-card tactile-press" data-world-jump="aqua">
-            <div class="arch-mini-top"><span>01 / ICE-CUBE</span><span>2027</span></div>
-            <h3>水漾冰块 · Aqua Splash</h3>
-            <p>Pantone 2027 年度水漾蓝，厚白光倒角冰块卡 + 按压入水浮力回弹 + 1px 水波涟漪。</p>
-            <span class="arch-mini-chip">点击切换全站冰块皮肤 →</span>
-          </article>
-          <article class="arch-mini-card tactile-press" data-world-jump="obsidian">
-            <div class="arch-mini-top"><span>02 / BENTO-TECH</span><span>DARK</span></div>
-            <h3>玄黑镜银 &amp; 冷碳 Bento</h3>
-            <p>中性无色相暗底舞台 + 1px 遮罩扫光边框 + 非对称遥测折线格。</p>
-            <span class="arch-mini-chip">点击切换全站玄黑皮肤 →</span>
-          </article>
-          <article class="arch-mini-card tactile-press" data-world-jump="washi">
-            <div class="arch-mini-top"><span>03 / BROADSHEET</span><span>EAST</span></div>
-            <h3>京都和纸 &amp; 宋瓷天青</h3>
-            <p>右侧竖排题签 + 双栏报刊留白 + 朱砂方印点题，东方书卷秩序。</p>
-            <span class="arch-mini-chip">点击切换全站和纸皮肤 →</span>
-          </article>
-          <article class="arch-mini-card tactile-press" data-world-jump="paper">
-            <div class="arch-mini-top"><span>04 / SWISS-GRID</span><span>0PX</span></div>
-            <h3>瑞士国际外露网格</h3>
-            <p>12 列 1px 外露标尺网格 + 超大紧字距无衬线 + 瑞士红精准点缀。</p>
-            <span class="arch-mini-chip">点击切回暖纸编辑 →</span>
-          </article>
-          <article class="arch-mini-card tactile-press">
-            <div class="arch-mini-top"><span>05 / HARDWARE</span><span>SYNTH</span></div>
-            <h3>拟真合成器机箱 &amp; HUD</h3>
-            <p>内凹铝制旋钮面板、实体键帽按压下陷、45° 航空切角瞄准框。</p>
-            <span class="arch-mini-chip">支持 preview-styles.mjs 实时预览</span>
-          </article>
-          <article class="arch-mini-card tactile-press">
-            <div class="arch-mini-top"><span>06 / POWER-MODE</span><span>GPT</span></div>
-            <h3>全工具强力模式（专治 GPT 保守）</h3>
-            <p>开工前主动询问是否开强力模式，外观账本发牌打破模板味，兼容 14 款 AI 工具。</p>
-            <span class="arch-mini-chip">npm run update 官方自动追更</span>
-          </article>
-        </div>
-      </div>
-    </div>
-
-  </div>
+</div>
+<footer><span>橙C诚 · BotHive v0.7.2 &amp; Taste Engine v5.0</span><span>cxc1344.github.io © 2026</span></footer></section>
 </main>
 
-<!-- ⌘K Liquid Glass Command Palette -->
-<div class="cmdk-backdrop" id="cmdkBackdrop" aria-hidden="true">
-  <div class="cmdk-modal" role="dialog" aria-label="Command Palette">
-    <input class="cmdk-input" id="cmdkInput" placeholder="输入命令或搜索页面..." />
-    <div class="cmdk-list" id="cmdkList"></div>
-  </div>
-</div>
-
-<!-- Unified Obsidian Footer -->
-<div class="closing-band">
-  <div class="rail">
-    <div class="closing-grid">
-      <div>
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="close_eyebrow">开源免费 · 持续迭代</span></div>
-        <h2 data-i18n="close_title">把它们装进你的手机与终端。</h2>
-        <p class="closing-sub" data-i18n="close_sub">BotHive 与 Taste Engine 均完全开源，零订阅费、零云端锁定。</p>
-        <div class="install-box">
-          <code>npx skills add https://github.com/cxc1344/taste-engine --skill "taste-engine"</code>
-          <button class="cmd-pill" id="footerCopyBtn" style="background:#262623;color:#fff;border-color:rgba(255,255,255,0.18);" data-i18n="copy_btn">复制命令</button>
-        </div>
-      </div>
-      <div class="link-deck">
-        <a class="link-row" href="https://github.com/cxc1344/BotHive/releases" target="_blank" rel="noopener">
-          <div><strong data-i18n="lk1_t">下载 BotHive v0.7.2 安卓安装包</strong><span data-i18n="lk1_s">Android 8.0+ · GPL-2.0 开源发行版</span></div>
-          <span class="link-arrow">↗</span>
-        </a>
-        <a class="link-row" href="https://github.com/cxc1344/BotHive" target="_blank" rel="noopener">
-          <div><strong data-i18n="lk2_t">浏览 BotHive 开源仓库</strong><span data-i18n="lk2_s">Kotlin + Jetpack Compose + AGSL 液态玻璃源码</span></div>
-          <span class="link-arrow">↗</span>
-        </a>
-        <a class="link-row" href="https://v.douyin.com/Dtgrk9T-x6o/" target="_blank" rel="noopener">
-          <div><strong data-i18n="lk3_t">关注开发者橙C诚的抖音</strong><span data-i18n="lk3_s">实机演示与版本更新日记</span></div>
-          <span class="link-arrow">↗</span>
-        </a>
-      </div>
-    </div>
-    <footer>
-      <span data-i18n="foot_l">橙C诚 · BotHive v0.7.2 &amp; Taste Engine v4.9</span>
-      <span>cxc1344.github.io © 2026</span>
-    </footer>
-
-<div class="world-dock" role="toolbar" aria-label="Theme World Switcher">
-  <button class="world-btn active" data-world-pick="paper"><i class="world-dot" style="background:#F7F5F0"></i><span>暖纸编辑</span></button>
-  <button class="world-btn" data-world-pick="aqua"><i class="world-dot" style="background:#85C7C9"></i><span>水漾冰块 2027</span></button>
-  <button class="world-btn" data-world-pick="obsidian"><i class="world-dot" style="background:#14161A"></i><span>玄黑镜银</span></button>
-  <button class="world-btn" data-world-pick="washi"><i class="world-dot" style="background:#B83B2A"></i><span>京都和纸</span></button>
-</div>
-
-  </div>
-</div>
+<dialog id="pal" aria-label="命令面板"><input id="pIn" placeholder="输入命令或搜索页面… / Type a command…" aria-label="命令"><ul id="pList" role="listbox"></ul></dialog>
+<dialog id="lb"><div class="box"><img id="lbImg" alt=""><div class="t"><span class="en" id="lbEn"></span><h3 id="lbName"></h3><p id="lbWorld"></p><p id="lbSet"></p><div class="sg" id="lbSig"></div><button class="x" type="button" id="lbX">关闭 / Close · Esc</button></div></div></dialog>
 
 <script>
-  const INSTALL_CMD = 'npx skills add https://github.com/cxc1344/taste-engine --skill "taste-engine"';
-  let currentLang = 'zh';
-  let currentCompareMode = 'after';
-  let currentCmd = 'whoami';
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CMD='npx skills add https://github.com/cxc1344/taste-engine --skill "taste-engine"';
+let lang='zh';try{lang=localStorage.getItem('lang')||(/^zh/i.test(navigator.language)?'zh':'en')}catch(e){lang=/^zh/i.test(navigator.language)?'zh':'en'}
 
-  const I18N = {
-    zh: {
-      doc_title: '橙C诚 · 独立开源工作室', brand_name: '橙C诚', tab_overview: '工作室总览',
-      ov_eyebrow: '独立开源工作室 · 移动端智能体与设计工程',
-      ov_title: '两个独立开源项目，各自专注一件事。',
-      ov_lead: '这里是橙C诚的开源主页。划过右侧像素蜂粒子场体验弹簧物理，按 ⌘K 呼出液态玻璃命令台，或点击下方 3D 视差卡片进入各自专属页面。',
-      bix_hint: '划过打散 · 点击脉冲',
-      p1_title: 'BotHive — 个人智能体中枢', p1_desc: '安卓多 Bot 协作应用。自带密钥、总经理流水线派活、免 Root 本地 Ubuntu 24.04 真沙箱、独立 AI 浏览器与物理级液态玻璃界面。',
-      p1_tag1: '安卓多智能体', p1_tag2: 'Ubuntu 24.04 沙箱', p1_tag3: '吉祥物 Bix', enter_bh: '进入 BotHive 专页 →', p1_dl: '下载 APK',
-      p2_title: 'Taste Engine — 自主审美与动效引擎', p2_desc: '面向 Claude Code、Cursor、Codex 与 Antigravity 的反 AI 味技能套件。大白话转译、大厂排版蓝图、弹性转场与苹果 iOS 27 液态玻璃规范。',
-      p2_tag1: '69 条大白话规则', p2_tag2: 'iOS 27 液态玻璃', p2_tag3: '自动审计门禁', enter_te: '进入 Taste Engine 专页 →', copy_cmd_short: '复制安装命令', copied: '已复制 ✓',
-      bh_title: '把一整支 AI 团队，装进你的口袋。', bh_sub: '不是套壳聊天框，而是真能在安卓手机本地跑 Linux 代码、控浏览器、记可溯源档案、守安全护栏的随身个人智能体中枢。',
-      bh_dl: '下载最新安卓 APK', bh_repo: '查看 GitHub 源码',
-      bh_feat_t: '核心架构能力（液态玻璃堆叠卡组）', bh_feat_s: '点击卡组弹性展开，或在「侧面堆叠」中点后卡让前卡飞走循环，一览 BotHive 六大硬核能力。', bh_deck_lbl: 'BotHive · 6 项核心模块',
-      bh1_t: '总经理协作流水线', bh1_d: '多 Bot 自动立项派活、审查返工与蜂巢群发广播',
-      bh2_t: '独立 Ubuntu 24.04 真沙箱', bh2_d: '免 Root 本地跑完整 Linux、写脚本装依赖安全隔离',
-      bh3_t: 'AI 独立浏览器与一键接管', bh3_d: '实时观看操作画面，遇登录或敏感步骤随时接管',
-      bh4_t: '命令批准卡与隐私围栏', bh4_d: '高危 Shell 自动拦截批准，密钥与通知严守本地',
-      bh5_t: '可溯源记忆档案舱与 MCP', bh5_d: '长期记忆可查可改，支持远程 MCP 与网页作品运行',
-      bh6_t: 'v0.7.2 物理级液态玻璃', bh6_d: '16-Tap Vogel 散景 + TIR 全内反射重构流畅视效',
-      sb_sec_t: '肚子里真有一台 Ubuntu 24.04', sb_sec_s: '点击下方命令按钮，体验 BotHive 沙箱输出与高危命令拦截护栏。', sb_bar: 'BotHive · 本地 Ubuntu 24.04 沙箱演示',
-      bix_t: '官方像素吉祥物 Bix', bix_d: '8-bit 像素蜂贯穿 BotHive 启动、状态反馈与通知提醒，让硬核本地沙箱也有克制温度。',
-      te_title: '彻底告别紫蓝渐变 AI 模板味。', te_sub: '面向编程助手的自主审美与动效引擎。写代码前强制联网调研并列出执行清单，将大白话翻译成精准前端规范，内置苹果 iOS 27 液态玻璃与自动反 AI 味门禁。',
-      te_deck_lbl: 'Taste Engine · 4 项硬核指标（液态玻璃堆叠卡）',
-      m1_t: '大白话意图词典', m1_d: '口语秒转精准工程参数与避坑提示', m2_t: '一线大厂排版蓝图', m2_d: '编辑栅格、暗黑精密与独立分类架构',
-      m3_t: '弹性可中断动效 (fps)', m3_d: '展开缩回伸缩回弹与原生页面过渡', m4_t: '零外部依赖门禁', m4_d: '结束前自动审计紫蓝渐变与布局掉帧',
-      c1_t: '同一份需求，加载前后的质感差距', c1_s: '点击切换对比默认生成的紫蓝塑料卡片与加载 Taste Engine 后的克制编辑感界面。', c1_after: '加载本套件后', c1_before: '默认 AI 模板',
-      c2_t: 'iOS 27 液态玻璃静动态实验室', c2_s: '拖动连续透明度滑块，滚动玻璃背后的卡片，并点击右侧搜索胶囊体验弹性伸缩变形。',
-      tile1_t: '深海暗色背景', tile1_s: '测试暗调媒体上的通透光感', tile2_t: '高光纸白区域', tile2_s: '检验亮色正文下的前景可读性',
-      tile3_t: '向上滚动穿越', tile3_s: '顶部边缘自动压暗分离层级', tile4_t: '暖陶土色环境', tile4_s: '玻璃边缘自然折射背景环境色',
-      lg_bar: 'iOS 27 悬浮工具栏', dock_1: '探索', dock_2: '资料库', dock_3: '工作室', dock_search: '⌕ 搜索', search_ph: '弹性展开...',
-      slider_lbl: 'iOS 27 连续透明度滑块', slider_note: '0.00 = 清透 · 0.50 = 苹果默认 · 1.00 = 着色磨砂',
-      glass_rule: '液态玻璃仅用于顶部栏、底部胶囊等悬浮功能层；正文卡片严禁叠玻璃；边缘必须具备暗化对比带、高光扩散与无障碍降级。',
-      reduce_trans_lbl: '模拟「降低透明度」无障碍模式', lg_clear: '清透', lg_default: '标准', lg_tinted: '磨砂',
-      c3_t: '鱼骨图渐变出图与双轴通知堆叠', c3_s: '加载期 1:1 静默骨架占位再平滑渐变出图；多条通知支持「上下轻重叠堆叠」与点后卡飞走循环的「侧面斜向堆叠」。',
-      skel_title: '鱼骨图预览 → 渐变出图', skel_btn: '重播渐变出图', skel_tag: '零布局跳动 · 280 毫秒柔和淡入', skel_headline: '高质感主视觉已平滑呈现',
-      stack_title: '液态玻璃通知堆叠', stack_axis_v: '模式：上下堆叠', stack_axis_h: '模式：侧面堆叠', stack_toggle: '展开 / 收起', stack_next: '下一张 →', badge_main: '主',
-      card0_t: '前置联网调研已完成', card0_s: '顶卡锚定不动，下方弹性轻重叠展开', card1_t: '丝滑界面过渡已挂载', card1_s: '展开缩回弹性回弹 · 120 帧合成层',
-      card2_t: 'iOS 27 液态材质已校准', card2_s: '连续透明度光谱与滚动边缘压暗', card3_t: '反 AI 味门禁审计通过', card3_s: '综合评分 100/100 · 零报错交付',
-      dec_title: '大白话实时解码器', dec_sub: '输入你平时对助手说的大白话，查看它如何精准转译成工程规范与避坑提示。',
-      dec_default: '这个网站太杂了两个混在一起，还要鱼骨图渐变出图', dec_ph: '输入大白话，例如：太杂了混在一起 / 液态玻璃堆叠 / 看着有点土...',
-      dec_chips: ['这个网站太杂了，两个项目混在一起', '加载时先鱼骨图预览再渐变出图', '多条液态玻璃卡片堆叠 + 伸缩回弹', '看着有点土，一股AI味'],
-      dec_say_lbl: '执行指令：', dec_trap_lbl: '常见坑点：',
-      cmdk_ph: '输入命令：切换页面、复制安装、触发粒子脉冲...',
-      close_eyebrow: '开源免费 · 持续迭代', close_title: '把它们装进你的手机与终端。', close_sub: 'BotHive 与 Taste Engine 均完全开源，零订阅费、零云端锁定。', copy_btn: '复制命令',
-      lk1_t: '下载 BotHive v0.7.2 安卓安装包', lk1_s: 'Android 8.0+ · GPL-2.0 开源发行版',
-      lk2_t: '浏览 BotHive 开源仓库', lk2_s: 'Kotlin + Jetpack Compose + AGSL 液态玻璃源码',
-      lk3_t: '关注开发者橙C诚的抖音', lk3_s: '实机演示与版本更新日记', foot_l: '橙C诚 · BotHive v0.7.2 & Taste Engine v4.9'
-    },
-    en: {
-      doc_title: 'cxc1344 · Independent Open-Source Studio', brand_name: 'cxc1344', tab_overview: 'Overview',
-      ov_eyebrow: 'Independent Open-Source Studio · Mobile Agents & Design Engineering',
-      ov_title: 'Two focused open-source tools, zero clutter.',
-      ov_lead: 'Welcome to cxc1344’s studio. Swipe through the spring-physics Bix particle field, press ⌘K for the Liquid Glass command palette, or open each product page below.',
-      bix_hint: 'Swipe to scatter · Tap to pulse',
-      p1_title: 'BotHive — Personal Agent Hub', p1_desc: 'Open-source Android multi-bot workspace with BYOK keys, manager delegation, local Ubuntu 24.04 sandbox, isolated AI browser, and physical Liquid Glass UI.',
-      p1_tag1: 'Android Multi-Bot', p1_tag2: 'Ubuntu 24.04 Sandbox', p1_tag3: 'Mascot Bix', enter_bh: 'Open BotHive Page →', p1_dl: 'Download APK',
-      p2_title: 'Taste Engine — Design & Motion OS', p2_desc: 'Anti-slop skill suite for Claude Code, Cursor, Codex & Antigravity. Plain-talk decoding, big-tech layouts, elastic transitions, and iOS 27 Liquid Glass.',
-      p2_tag1: '69 Plain-Talk Rules', p2_tag2: 'iOS 27 Liquid Glass', p2_tag3: 'Auto Audit Gate', enter_te: 'Open Taste Engine Page →', copy_cmd_short: 'Copy Install', copied: 'Copied ✓',
-      bh_title: 'An entire AI team, right in your pocket.', bh_sub: 'Not another chat wrapper — a real Android workstation that runs Linux scripts, drives an isolated browser, keeps auditable memory, and guards every shell command.',
-      bh_dl: 'Download Latest APK', bh_repo: 'View GitHub Source',
-      bh_feat_t: 'Core Architecture (Liquid Glass Card Stack)', bh_feat_s: 'Tap trailing cards to launch the front card off-stage, or switch between Vertical and Side Deck modes.', bh_deck_lbl: 'BotHive · 6 Core Modules',
-      bh1_t: 'Manager Delegation Pipeline', bh1_d: 'Multi-bot planning, routing, review passes & broadcast',
-      bh2_t: 'Real Ubuntu 24.04 Sandbox', bh2_d: 'Zero-root local Linux on Android cleanly isolated from host',
-      bh3_t: 'Isolated AI Browser & Takeover', bh3_d: 'Watch agents browse live and take over with one tap',
-      bh4_t: 'Approval Cards & Privacy Fence', bh4_d: 'Destructive commands pause for approval; keys stay local',
-      bh5_t: 'Auditable Memory Vault & MCP', bh5_d: 'Inspectable memory, remote MCP tools & live artifacts',
-      bh6_t: 'v0.7.2 Physical Liquid Glass', bh6_d: '16-Tap Vogel bokeh + TIR optical clarity at smooth FPS',
-      sb_sec_t: 'A real Ubuntu 24.04 inside.', sb_sec_s: 'Tap commands below to preview BotHive’s sandbox output and destructive command guardrail.', sb_bar: 'BotHive · Local Ubuntu 24.04 Sandbox Demo',
-      bix_t: 'Official Mascot · Bix', bix_d: 'An 8-bit pixel bee woven into BotHive boot, status states, and alerts — giving local engineering warmth.',
-      te_title: 'Stop shipping purple-gradient AI slop.', te_sub: 'Autonomous design & motion skill for coding agents. Enforces live web research and TodoLists before coding, decodes plain talk, and audits every screen.',
-      te_deck_lbl: 'Taste Engine · 4 Core Metrics (Stacked Glass Deck)',
-      m1_t: 'Plain-Talk Rules', m1_d: 'Everyday words decoded into exact UI & motion specs', m2_t: 'Big-Tech Blueprints', m2_d: 'Editorial grids, precision dark & clean IA separation',
-      m3_t: 'Elastic Motion (fps)', m3_d: 'Spring overshoot recoil & native view transitions', m4_t: 'Zero-Dep Finish Gate', m4_d: 'Stop-hook linter catching slop & layout jank',
-      c1_t: 'Same brief. Night-and-day craft.', c1_s: 'Switch between default AI-generated purple glow cards and a restrained editorial surface built with Taste Engine.', c1_after: 'With Taste Engine', c1_before: 'Default AI Slop',
-      c2_t: 'iOS 27 Liquid Glass Static & Motion Lab', c2_s: 'Drag the continuous transparency slider, scroll tiles behind the glass bar, and tap Search for elastic pill morphing.',
-      tile1_t: 'Deep Ocean Layer', tile1_s: 'Translucency over dark rich media', tile2_t: 'High-Key Paper', tile2_s: 'Foreground legibility on bright white',
-      tile3_t: 'Scroll Underneath', tile3_s: 'Automatic top scroll-edge darkening', tile4_t: 'Warm Terracotta', tile4_s: 'Environmental hue bleed via saturate()',
-      lg_bar: 'iOS 27 Floating Toolbar', dock_1: 'Explore', dock_2: 'Library', dock_3: 'Studio', dock_search: '⌕ Search', search_ph: 'Elastic morph...',
-      slider_lbl: 'iOS 27 Transparency Slider', slider_note: '0.00 = Clear · 0.50 = Apple Default · 1.00 = Tinted',
-      glass_rule: 'Reserve Liquid Glass strictly for floating chrome (toolbars, docks, pills). Never stack glass on content cards; always enforce edge darkening and accessibility overrides.',
-      reduce_trans_lbl: 'Simulate Reduce Transparency override', lg_clear: 'Clear', lg_default: 'Default', lg_tinted: 'Tinted',
-      c3_t: 'Skeleton Blur-Up Reveal & Dual-Axis Notification Stack', c3_s: 'Preview loading media with a 1:1 quiet skeleton before crossfading in; stack notifications vertically or diagonally with fly-out cycling.',
-      skel_title: 'Skeleton Preview → Blur-Up Reveal', skel_btn: 'Replay Reveal', skel_tag: 'ZERO CLS · 280MS BLUR-UP REVEAL', skel_headline: 'Editorial Hero Visual Loaded Smoothly',
-      stack_title: 'Liquid Glass Notification Stack', stack_axis_v: 'Mode: Vertical', stack_axis_h: 'Mode: Side Deck', stack_toggle: 'Expand / Collapse', stack_next: 'Next Card →', badge_main: 'MAIN',
-      card0_t: 'Gate 0 Web Research Done', card0_s: 'Top card stays pinned; lower cards fan smoothly', card1_t: 'View Transitions Mounted', card1_s: 'Elastic spring recoil · 120fps compositor layer',
-      card2_t: 'iOS 27 Material Calibrated', card2_s: 'Clear ↔ Tinted optical spectrum & scroll edge', card3_t: 'Finish Gate Audit Passed', card3_s: 'Anti-Slop Score 100/100 · Zero Errors',
-      dec_title: 'Live Plain-Talk Decoder', dec_sub: 'Describe what feels off in everyday words and get exact engineering rules plus common traps.',
-      dec_default: 'two projects mixed together on one cluttered page, plus blur-up loading', dec_ph: 'Describe in plain words: cluttered page, robotic motion, blur-up loading...',
-      dec_chips: ['two projects mixed together on one page', 'skeleton blur-up reveal on load', 'stacked liquid glass cards with bounce', 'looks generic & AI-made'],
-      dec_say_lbl: 'Agent Spec: ', dec_trap_lbl: 'Watch Out: ',
-      cmdk_ph: 'Type a command: switch views, copy install, pulse particles...',
-      close_eyebrow: 'Free & Open Source · Actively Maintained', close_title: 'Install both on your phone and terminal today.', close_sub: 'BotHive and Taste Engine are completely open source — zero subscriptions, zero cloud lock-in.', copy_btn: 'Copy',
-      lk1_t: 'Download BotHive v0.7.2 APK', lk1_s: 'Android 8.0+ · Free GPL-2.0 Release',
-      lk2_t: 'Browse BotHive Source on GitHub', lk2_s: 'Kotlin + Jetpack Compose + AGSL Liquid Glass',
-      lk3_t: 'Follow cxc1344 Build Logs', lk3_s: 'Live device demos and release journals', foot_l: 'cxc1344 · BotHive v0.7.2 & Taste Engine v4.9'
-    }
-  };
+/* ---------- i18n ---------- */
+const T={zh:{c:'复制命令',ok:'已复制 ✓',ph:'输入命令或搜索页面…',close:'关闭 · Esc'},en:{c:'Copy',ok:'Copied ✓',ph:'Type a command or search…',close:'Close · Esc'}};
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+  document.documentElement.lang=l==='zh'?'zh-CN':'en';document.title=l==='zh'?'橙C诚 · 独立开源工作室':'橙C诚 · Indie open-source studio';
+  $$('[data-en]').forEach(e=>{if(!e.dataset.zh)e.dataset.zh=e.innerHTML;e.innerHTML=l==='en'?e.dataset.en:e.dataset.zh});
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  $('#pIn').placeholder=T[l].ph;$('#lbX').textContent=T[l].close;renderOut();renderDec();buildPal();}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 
-  const SANDBOX_DATA = {
-    zh: {
-      whoami: `<div style="color:#9FD3A6;">$ whoami</div><div>bot — 你的随身 AI 员工。拥有独立人格、可溯源本地记忆与专用 Linux 工作区。</div>`,
-      ls: `<div style="color:#9FD3A6;">$ ls -la</div><div>documents/ &nbsp; downloads/ &nbsp; projects/ &nbsp; skills/ &nbsp; .memory.db</div><div style="color:#9A978E;margin-top:6px;">本地文件柜与主系统完全隔离，支持一键导出。</div>`,
-      apt: `<div style="color:#9FD3A6;">$ apt install python3</div><div style="color:#9A978E;">Reading package lists... Done</div><div style="color:#9FD3A6;">python3 is already the newest version (3.12.3).</div><div>环境已就绪，随时可以运行你的自动化脚本。</div>`,
-      rm: `<div style="color:#F5A394;">$ rm -rf /workspace</div><div class="term-guard"><span><strong>安全护栏已拦截高危删除命令</strong> — 需要人工确认才能放行。</span><button class="cmd-pill" id="denyRmBtn" style="background:#2B1917;color:#FFD5CE;border-color:rgba(232,106,84,0.5);">拒绝执行</button></div>`
-    },
-    en: {
-      whoami: `<div style="color:#9FD3A6;">$ whoami</div><div>bot — Your on-device AI teammate with persistent local memory and an isolated Linux workspace.</div>`,
-      ls: `<div style="color:#9FD3A6;">$ ls -la</div><div>documents/ &nbsp; downloads/ &nbsp; projects/ &nbsp; skills/ &nbsp; .memory.db</div><div style="color:#9A978E;margin-top:6px;">Cleanly isolated from Android host storage with 1-tap export.</div>`,
-      apt: `<div style="color:#9FD3A6;">$ apt install python3</div><div style="color:#9A978E;">Reading package lists... Done</div><div style="color:#9FD3A6;">python3 is already the newest version (3.12.3).</div><div>Runtime ready — ask your bot to write and execute scripts locally.</div>`,
-      rm: `<div style="color:#F5A394;">$ rm -rf /workspace</div><div class="term-guard"><span><strong>Guardrail intercepted destructive command</strong> — explicit approval required.</span><button class="cmd-pill" id="denyRmBtn" style="background:#2B1917;color:#FFD5CE;border-color:rgba(232,106,84,0.5);">Block</button></div>`
-    }
-  };
+/* ---------- reveal + rail ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+const secs=['top','bothive','taste','get'].map(id=>document.getElementById(id));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.rail nav a').forEach(a=>a.classList.toggle('on',a.dataset.sec===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>so.observe(s));
+let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const m=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--p',(m>0?scrollY/m:0).toFixed(4))})},{passive:true});
+{const st=$('#stair');for(let i=0;i<24;i++){const b=document.createElement('i');b.style.height=(((i*7)%5)+1)*9+'px';st.appendChild(b)}}
 
-  const COMPARE_VIEWS = {
-    zh: {
-      after: `<div class="preview-craft"><div><div class="craft-tag">克制壳层 · 编辑级视觉焦点</div><div class="craft-title">克制精密，把质感留给真正的主角。</div><p class="craft-desc">温润纸白画布配深炭墨字，以 1px 细线替代脏阴影，用光学字号对比和真实指标建立商业信任，零紫蓝渐变与廉价光晕。</p></div><div class="craft-metric-card"><div class="craft-metric-row"><span>反 AI 味综合评分</span><span class="mono-num">100 / 100</span></div><div class="craft-metric-row"><span>合成层动画帧率</span><span class="mono-num">120 fps</span></div><div class="craft-metric-row"><span>正文对比度</span><span class="mono-num">13.4 : 1</span></div><div class="craft-metric-row"><span>强调色面积占比</span><span class="mono-num">4.2%</span></div></div></div>`,
-      before: `<div class="preview-slop"><div class="slop-pill">✨ AI-Powered 新一代智能平台</div> <!-- taste-ignore: intentional before-demo --><div class="slop-title">全面赋能你的超级工作流</div><p style="font-size:13.5px;color:#cbd5e1;">解锁无缝协同与极速未来感解决方案。</p><div class="slop-grid"><div class="slop-box"><h4>🚀 极速体验</h4><p>千篇一律的紫蓝发光卡片 #1，缺乏信息层级。</p></div><div class="slop-box"><h4>⚡ 智能驱动</h4><p>千篇一律的紫蓝发光卡片 #2，堆砌空洞大词。</p></div><div class="slop-box"><h4>🔥 无缝协同</h4><p>千篇一律的紫蓝发光卡片 #3，一眼 AI 模板味。</p></div></div></div>`
-    },
-    en: {
-      after: `<div class="preview-craft"><div><div class="craft-tag">QUIET CHROME · EDITORIAL FOCUS</div><div class="craft-title">Calm precision, one focal moment.</div><p class="craft-desc">Warm paper neutrals paired with deep ink, crisp 1px hairlines instead of muddy shadows, and real metrics carrying trust — zero purple-gradient noise.</p></div><div class="craft-metric-card"><div class="craft-metric-row"><span>Anti-Slop Score</span><span class="mono-num">100 / 100</span></div><div class="craft-metric-row"><span>Compositor FPS</span><span class="mono-num">120 fps</span></div><div class="craft-metric-row"><span>Contrast Ratio</span><span class="mono-num">13.4 : 1</span></div><div class="craft-metric-row"><span>Accent Pixel Budget</span><span class="mono-num">4.2%</span></div></div></div>`,
-      before: `<div class="preview-slop"><div class="slop-pill">✨ AI-Powered Next-Gen Platform</div> <!-- taste-ignore: intentional before-demo --><div class="slop-title">Supercharge Your Workflow With AI</div><p style="font-size:13.5px;color:#cbd5e1;">Unlock seamless synergy with blazing fast futuristic solutions.</p><div class="slop-grid"><div class="slop-box"><h4>🚀 Blazing Fast</h4><p>Generic purple glow card #1 with zero visual hierarchy.</p></div><div class="slop-box"><h4>⚡ Smart AI</h4><p>Generic purple glow card #2 repeating the same template.</p></div><div class="slop-box"><h4>🔥 Seamless UX</h4><p>Generic purple glow card #3 shouting buzzwords.</p></div></div></div>`
-    }
-  };
+/* ---------- phone story ---------- */
+const phone=$('#phone'),caps=$$('.cap');let step=1,auto=0,manual=false;
+function setStep(n){step=n;phone.dataset.step=n;caps.forEach(c=>c.classList.toggle('on',+c.dataset.step===n))}
+caps.forEach(c=>c.addEventListener('click',()=>{manual=true;setStep(+c.dataset.step)}));
+const mq=matchMedia('(max-width:860px)');
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!mq.matches)setStep(+e.target.dataset.step)}),{rootMargin:'-45% 0px -45% 0px'});caps.forEach(c=>co.observe(c));
+setInterval(()=>{if(mq.matches&&!manual&&!RM&&!document.hidden){const r=phone.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)setStep(step%6+1)}},4200);
 
-  const TERMS = {
-    zh: [
-      { term: '清晰分类与多产品视图隔离', ref: 'references/02-bigtech-layouts.md', triggers: ['太杂', '混在一起', '分类', '堆一页', '两个项目'], say: '禁止把多个独立产品混排在一条超长滚动流里：采用顶栏分类切换（总览 + 各产品独立专页）并绑定 URL 锚点与原生页面过渡，让每个产品拥有纯净单一叙事。', trap: '把个人介绍、产品 A 教程和产品 B 演示全塞进首页，访客滚两屏就会迷失重点。' },
-      { term: '去 AI 味 / 克制壳层', ref: 'references/01-claude-aesthetic.md', triggers: ['土', 'AI味', '塑料', '紫蓝', '模板', '花哨'], say: '剥离紫蓝渐变与霓虹光晕，导航与容器降噪为暖灰/炭黑中性表面，只留 1 个强调色与 1–2 个高质感内容焦点。', trap: '去 AI 味不是做成惨白骨架，需靠字号对比与真实产品焦点撑起质感。' },
-      { term: '鱼骨图预览与渐变出图', ref: 'references/03-fluid-transitions.md', triggers: ['鱼骨图', '骨架', '渐变出图', '白屏', '加载'], say: '加载期先以 1:1 静默骨架占位防跳动（零 CLS），就绪后 280ms 柔和模糊淡入平滑出图。', trap: '骨架高度与真图不一致会导致出图瞬间整页往下跳。' },
-      { term: '双轴液态玻璃堆叠与伸缩回弹', ref: 'references/04-ios27-liquid-glass.md', triggers: ['堆叠', '液态玻璃', '苹果', 'iOS27', '伸缩', '回弹', '飞走'], say: '上下堆叠顶卡锚定、下方轻重叠展开；侧面堆叠保留少量遮掩，点后卡则前卡飞走、新卡渐隐浮出，展开缩回均带弹性回弹。', trap: '同时叠加超过 3–4 层大面积模糊会拖垮移动端帧率。' }
-    ],
-    en: [
-      { term: 'Strict Multi-Product IA Separation', ref: 'references/02-bigtech-layouts.md', triggers: ['cluttered', 'mixed', 'together', 'two projects', 'messy', 'category'], say: 'Never mash multiple distinct products into one endless vertical scroll. Separate them into a clean Overview directory plus dedicated per-product views synced via URL hash & View Transitions.', trap: 'Dumping two full product pitches on one landing page destroys narrative focus and confuses visitors.' },
-      { term: 'Quiet Chrome & Anti-Slop', ref: 'references/01-claude-aesthetic.md', triggers: ['generic', 'slop', 'purple', 'ai', 'cheap', 'template'], say: 'Strip decorative gradients and neon glows; ground nav and cards in warm neutrals with one accent (<8%) and 1–2 real focal moments.', trap: 'De-slopping is not stripping personality — replace cheap effects with typographic contrast and real product UI.' },
-      { term: 'Skeleton Blur-Up Reveal', ref: 'references/03-fluid-transitions.md', triggers: ['skeleton', 'blur', 'load', 'loading', 'reveal'], say: 'Render a 1:1 quiet skeleton placeholder first (zero CLS), then crossfade real media in over 280ms with subtle blur-up.', trap: 'Mismatched skeleton height causes jarring layout jumps the moment images load.' },
-      { term: 'Dual-Axis Liquid Glass Stack & Bounce', ref: 'references/04-ios27-liquid-glass.md', triggers: ['glass', 'stack', 'stacked', 'ios', 'bounce', 'morph'], say: 'Pin the top card in vertical stacks with subtle overlap; in side decks, fly-out the front card and fade-in the next card with elastic spring overshoot.', trap: 'Stacking more than 3–4 full backdrop-filter layers tanks mobile GPU frame rate.' }
-    ]
-  };
+/* ---------- sandbox ---------- */
+const SB={zh:{whoami:'<div class="p">$ whoami</div><div>bot — 你的随身 AI 员工。拥有独立人格、可溯源本地记忆与专用 Linux 工作区。</div>',ls:'<div class="p">$ ls -la</div><div>documents/ &nbsp; downloads/ &nbsp; projects/ &nbsp; skills/ &nbsp; .memory.db</div><div class="m">本地文件柜与主系统完全隔离，支持一键导出。</div>',apt:'<div class="p">$ apt install python3</div><div class="m">Reading package lists... Done</div><div class="p">python3 is already the newest version (3.12.3).</div><div>环境已就绪，随时可以运行你的自动化脚本。</div>',rm:'<div class="r">$ rm -rf /workspace</div><div class="g"><span><b>安全护栏已拦截高危删除命令</b> — 需要人工确认才能放行。</span><button type="button" id="deny">拒绝执行</button></div>',denied:'<div class="p">✓ 已拒绝执行 rm -rf /workspace，工作区文件完好无损。</div>'},
+ en:{whoami:'<div class="p">$ whoami</div><div>bot — your on-device AI teammate with persistent local memory and an isolated Linux workspace.</div>',ls:'<div class="p">$ ls -la</div><div>documents/ &nbsp; downloads/ &nbsp; projects/ &nbsp; skills/ &nbsp; .memory.db</div><div class="m">Cleanly isolated from Android host storage with 1-tap export.</div>',apt:'<div class="p">$ apt install python3</div><div class="m">Reading package lists... Done</div><div class="p">python3 is already the newest version (3.12.3).</div><div>Runtime ready — ask your bot to write and execute scripts locally.</div>',rm:'<div class="r">$ rm -rf /workspace</div><div class="g"><span><b>Guardrail intercepted a destructive command</b> — explicit approval required.</span><button type="button" id="deny">Block</button></div>',denied:'<div class="p">✓ Blocked rm -rf /workspace — workspace files untouched.</div>'}};
+let cmd='whoami',denied=false;
+function renderOut(){const o=$('#out');o.innerHTML=denied&&cmd==='rm'?SB[lang].denied:SB[lang][cmd];const d=$('#deny');if(d)d.onclick=()=>{denied=true;renderOut()};$$('.cmds button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===cmd)))}
+$$('.cmds button').forEach(b=>b.addEventListener('click',()=>{cmd=b.dataset.c;denied=false;renderOut()}));
 
-  const runVT = (fn) => {
-    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.startViewTransition(fn);
-    } else fn();
-  };
+/* ---------- style wall ---------- */
+const STYLES=[{"id": "broadsheet-gazette", "name": "报纸头版", "en": "Broadsheet Gazette", "world": "1920s 日报头版：密度就是奢侈", "set": "头条双栏正文 + 首字下沉 + 红色圆形印章", "sig": ["多栏正文", "双线报头", "首字下沉"], "pol": "light"}, {"id": "neo-brutal-pop", "name": "新粗野波普", "en": "Neo-Brutal Pop", "world": "街头贴纸墙 / 零售海报：粗、吵、诚实", "set": "旋转贴纸字块 + 走马灯跑马条", "sig": ["硬偏移阴影", "分步动效", "3px 粗描边"], "pol": "light"}, {"id": "mainframe-terminal", "name": "主机终端", "en": "Mainframe Terminal", "world": "深夜的 SSH 会话：一切都是字符", "set": "启动序列 + 块字符条形图 + ⌘K 命令面板", "sig": ["单一等宽字体", "扫描线", "启动序列", "无圆角"], "pol": "dark"}, {"id": "riso-overprint", "name": "孔版叠印", "en": "Riso Overprint", "world": "学生音乐节海报：三色油墨印在纸上", "set": "三色圆 multiply 叠印 + 半调网点遮罩 + 行 hover 整行染色", "sig": ["叠印混合", "半调网点", "粗糙边缘滤镜", "定格"], "pol": "light"}, {"id": "washi-sumi", "name": "和纸水墨", "en": "Washi Sumi", "world": "山里的茶寮：80% 留白", "set": "SVG 圆相描边动画 + 竖排标题 + 朱红印章", "sig": ["竖排文字", "描边绘制", "朱印", "慢动效"], "pol": "light"}, {"id": "maison-noir", "name": "高定黑金", "en": "Maison Noir", "world": "巴黎高定沙龙：黑、象牙、一道香槟金细线", "set": "逐字遮罩上升标题 + 鼠标聚光灯显影描边巨字 + 面料色样行", "sig": ["Didone 衬线", "香槟金发丝线", "聚光灯遮罩", "逐字上升"], "pol": "dark"}, {"id": "darkroom-filmstrip", "name": "暗房胶片", "en": "Darkroom Filmstrip", "world": "暗房里的一卷胶片：横向惯性滚动的展示厅", "set": "WebGL 玻璃球（色散+抖动）+ 水平惯性片条 + goo 滤镜", "sig": ["WebGL 主视觉", "惯性插值", "原生 dialog", "减少动态等价"], "pol": "dark"}, {"id": "warm-editorial-calm", "name": "暖调编辑", "en": "Warm Editorial Calm", "world": "安静的产品文档：纸感、陶土色、一点黑曜石", "set": "黑曜石反色区块 + 陶土色强调线", "sig": ["衬线标题", "反色黑曜石区块", "发丝线"], "pol": "light"}, {"id": "bauhaus-construct", "name": "包豪斯构成", "en": "Bauhaus Construct", "world": "1923 年的设计学院海报：形状即图像", "set": "圆 + 三角 + 方块构成的主视觉，三角缓慢摆动，hover 卡片内形状旋转 90°", "sig": ["12 列模数网格", "4px 粗线", "三原色", "圆/三角几何"], "pol": "light"}, {"id": "blueprint-draft", "name": "蓝图制图", "en": "Blueprint Draft", "world": "风洞实验室的蓝图：图纸即规格", "set": "SVG 技术图自己画出来（线稿 + 尺寸线 + 中心线）+ 叶片匀速旋转", "sig": ["双层方格底", "线稿描画", "标题栏", "修订表"], "pol": "dark"}, {"id": "clay-toybox", "name": "黏土玩具", "en": "Clay Toybox", "world": "软胶积木玩具店：一切都像捏出来的", "set": "黏土球角色眨眼 + 积木弹跳 + 跑马灯条带", "sig": ["黏土内光影", "弹簧过冲", "胶囊", "空闲浮动"], "pol": "light"}, {"id": "liquid-glass-ios27", "name": "液态玻璃", "en": "Liquid Glass iOS 27", "world": "天气 App：真实折射的玻璃浮在清晰的海报式黄昏之上", "set": "可拖动玻璃透镜（backdrop-filter:url(#lens) 位移贴图）+ 清晨/黄昏/深夜拨盘重新着色整个扁平场景", "sig": ["位移贴图折射", "backdrop-filter 引用透镜", "扁平色带场景", "零 CSS 渐变"], "pol": "dark"}, {"id": "cockpit-dense", "name": "驾驶舱高密度", "en": "Cockpit Dense", "world": "机场运控塔：每个像素都在传达信息", "set": "分段仪表 + 形状编码状态（圆/三角/菱形）+ 吸顶表头", "sig": ["等宽数字", "分段仪表", "形状编码状态", "1px 栅线"], "pol": "dark"}, {"id": "field-notes-botanical", "name": "植物手账", "en": "Field Notes Botanical", "world": "博物学者的野外笔记本", "set": "SVG 花枝生长动画 + 胶带 + 斜放的拍立得", "sig": ["手写批注字体", "胶带", "横线本", "描边生长"], "pol": "light"}, {"id": "klein-monolith", "name": "克莱因单色", "en": "Klein Monolith", "world": "只用一种蓝的空间装置工作室", "set": "巨字被视口裁切 + 滚动视差白圆 + 满屏色墙", "sig": ["克莱因蓝", "巨型字(>=180px)", "反色顶栏", "整面色块"], "pol": "light"}];
+const wall=$('#wall');wall.innerHTML=STYLES.map((s,i)=>`<button class="shot" type="button" data-i="${i}"><div class="im"><img loading="lazy" decoding="async" src="assets/shots/${s.id}.webp" alt="${s.en}" width="960" height="600"></div><b><span>${s.name}</span><i>${s.en}</i></b><span>${s.world}</span></button>`).join('');
+const lb=$('#lb');let moved=0,down=null;
+wall.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down={x:e.clientX,l:wall.scrollLeft};moved=0;wall.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;moved=Math.max(moved,Math.abs(dx));wall.scrollLeft=down.l-dx});
+addEventListener('pointerup',()=>{down=null;wall.classList.remove('drag')});
+wall.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b||moved>6)return;const s=STYLES[+b.dataset.i];$('#lbImg').src='assets/shots/'+s.id+'.webp';$('#lbImg').alt=s.en;$('#lbEn').textContent=s.en+' · '+s.id;$('#lbName').textContent=s.name;$('#lbWorld').textContent=s.world;$('#lbSet').textContent='★ '+s.set;$('#lbSig').innerHTML=s.sig.map(x=>`<i>${x}</i>`).join('');lb.showModal()});
+$('#lbX').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 
-  // Top scroll progress ribbon
-  const ribbon = document.getElementById('scrollRibbon');
-  window.addEventListener('scroll', () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    ribbon.style.transform = `scaleX(${p})`;
-  }, { passive: true });
+/* ---------- decoder ---------- */
+const DEC=[{k:{zh:['丑','AI味','模板','塑料','土'],en:['ugly','slop','template','generic','cheap']},zh:['去 AI 味 / 克制壳层','剥离紫蓝渐变与极光圆斑；一个强调色，一个只属于这个主题的核心看点。','“去 AI 味”不等于“去掉一切”，要换成更具体的材质与构图。'],en:['De-slop / quiet chrome','Strip purple-blue gradients and aurora blobs; one accent, one set piece that belongs to this subject.','De-slopping is not stripping everything — replace it with a specific material and composition.']},
+ {k:{zh:['照抄','只改字','一样','同质','换色'],en:['copy','same','recolour','reskin','similar']},zh:['原创性门禁','样板只当水准线：重写骨架、类名、核心看点与文案；diverge.mjs 比对不过就打回。','改色改字不算原创，结构和样式表相似度照样被查出来。'],en:['Originality gate','Specimens are a bar: rebuild skeleton, class names, set piece and copy; diverge.mjs rejects look-alikes.','Recolouring is still a copy — structure and stylesheet similarity are measured.']},
+ {k:{zh:['手机','移动','重叠','挤','适配'],en:['mobile','overlap','responsive','phone','overflow']},zh:['响应式 = 重新架构','≤860px 改成纵向流，不是缩小；qa.mjs 用 elementsFromPoint 检测被遮挡的文字。','flex:1 1 0 + min-height:0 放在 height:auto 父级里会塌成 0。'],en:['Responsive = re-architecture','Below 860px switch to a vertical flow; qa.mjs finds covered text via elementsFromPoint.','flex:1 1 0 with min-height:0 inside a height:auto parent collapses to 0.']},
+ {k:{zh:['白屏','黑屏','离线','字体','加载'],en:['blank','black','offline','font','loading']},zh:['离线字体','字体全部本地化；绝不链接 Google Fonts；qa 断网渲染，首屏空白直接报错。','远程字体表是阻塞渲染的，被屏蔽的网络会让整页空白。'],en:['Offline fonts','Bundle fonts locally, never link Google Fonts; QA renders offline and fails on a blank first view.','Remote font sheets block rendering — a blocked network leaves the page blank.']},
+ {k:{zh:['炫技','酷','惊艳','高级','强力'],en:['wow','showpiece','stunning','premium','bold']},zh:['强力模式 + 单一看点','只发高能风格；把力气花在一个手工制作的核心看点上，其余克制。','满屏特效不是炫技，一个做到极致的看点才是。'],en:['Power mode + one set piece','Only loud styles are dealt; spend the effort on one hand-made set piece, keep the rest restrained.','Effects everywhere is not craft — one flawless set piece is.']}];
+const CH={zh:['太丑了，一股 AI 味，像模板','别照抄样板只改字','手机上文字重叠了','打开是一片空白','要炫技，惊艳一点'],en:['too ugly, very AI-template','don\'t just reskin the specimen','text overlaps on mobile','page is blank offline','make it a showpiece']};
+function renderDec(){const v=$('#dIn').value.toLowerCase();let hit=DEC.filter(d=>[...d.k.zh,...d.k.en].some(k=>v.includes(k.toLowerCase())));if(!hit.length)hit=[DEC[0]];
+  $('#dOut').innerHTML=hit.map(d=>{const t=d[lang];return `<div><small>${lang==='zh'?'翻译成工程规范':'Engineering spec'}</small><b>${t[0]}</b><p>${t[1]}</p></div><div class="bad"><small>${lang==='zh'?'避坑':'Trap'}</small><p>${t[2]}</p></div>`}).join('');
+  $('#dChips').innerHTML=CH[lang].map(c=>`<button type="button">${c}</button>`).join('');$$('#dChips button').forEach(b=>b.onclick=()=>{$('#dIn').value=b.textContent;renderDec()})}
+$('#dIn').addEventListener('input',renderDec);
 
-  // 3D Cursor Pressure + Touch-Pulse handled by Taste Engine v4.9 delegated controller below
+/* ---------- copy ---------- */
+async function copy(btn){try{await navigator.clipboard.writeText(CMD)}catch(e){const t=document.createElement('textarea');t.value=CMD;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
+  const o=btn.innerHTML;btn.textContent=T[lang].ok;setTimeout(()=>{btn.innerHTML=lang==='zh'?btn.dataset.zh:btn.dataset.en},1300)}
+$$('#copyBtn,.cp').forEach(b=>b.addEventListener('click',()=>copy(b)));
 
-  // Interactive Spring-Physics Bix Pixel Particle Field (Canvas 2D)
-  let triggerBixPulse = () => {};
-  (() => {
-    const canvas = document.getElementById('bixCanvas');
-    const stage = document.getElementById('bixParticleStage');
-    if (!canvas || !stage) return;
-    const ctx = canvas.getContext('2d');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const GRID = [
-      '....A...A....',
-      '....D...D....',
-      '.WW..D.D..WW.',
-      '.WW.DYYYD.WW.',
-      '...DDDDDDD...',
-      '...YYYYYYY...',
-      '....DDDDD....',
-      '.....YYY.....'
-    ];
-    const COLORS = { Y: '#F7B928', D: '#3E362B', W: '#BEE8EA', A: '#FFD866' };
-    let particles = [];
-    let pointer = { x: -999, y: -999, active: false };
-    let pulseWave = 0;
+/* ---------- command palette ---------- */
+const pal=$('#pal'),pIn=$('#pIn'),pList=$('#pList');let items=[],sel=0;
+const go=id=>()=>{pal.close();document.getElementById(id).scrollIntoView({behavior:RM?'auto':'smooth'})};
+function buildPal(){const z=lang==='zh';items=[[z?'跳到 · 工作室':'Go to · Studio',go('top')],['Go to · BotHive',go('bothive')],['Go to · Taste Engine',go('taste')],[z?'跳到 · 获取':'Go to · Get',go('get')],[z?'下载 BotHive APK':'Download BotHive APK',()=>open('https://github.com/cxc1344/BotHive/releases','_blank')],[z?'复制 Taste Engine 安装命令':'Copy Taste Engine install command',()=>{pal.close();copy($('#copyBtn'))}],[z?'切换语言 · EN':'Switch language · 中文',()=>{pal.close();setLang(z?'en':'zh')}],['GitHub ↗',()=>open('https://github.com/cxc1344','_blank')]];drawPal()}
+function drawPal(){const q=pIn.value.toLowerCase();const f=items.filter(i=>i[0].toLowerCase().includes(q));sel=Math.min(sel,Math.max(0,f.length-1));pList.innerHTML=f.map((it,i)=>`<li role="option" aria-selected="${i===sel}" data-i="${items.indexOf(it)}"><span>${it[0]}</span><kbd>${i<9?i+1:''}</kbd></li>`).join('');$$('li',pList).forEach(li=>{li.onclick=()=>items[+li.dataset.i][1]()})}
+pIn.addEventListener('input',()=>{sel=0;drawPal()});
+pIn.addEventListener('keydown',e=>{const n=$$('li',pList).length;if(e.key==='ArrowDown'){sel=(sel+1)%n;drawPal();e.preventDefault()}else if(e.key==='ArrowUp'){sel=(sel-1+n)%n;drawPal();e.preventDefault()}else if(e.key==='Enter'){const li=$$('li',pList)[sel];if(li)items[+li.dataset.i][1]()}});
+const openPal=()=>{pIn.value='';sel=0;drawPal();pal.showModal();pIn.focus()};
+$('#openPal').onclick=openPal;pal.addEventListener('click',e=>{if(e.target===pal)pal.close()});
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.open?pal.close():openPal()}});
 
-    const buildParticles = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = stage.clientWidth || 360;
-      const h = stage.clientHeight || 236;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      particles = [];
-      const cell = Math.min(w / 18, h / 11.5);
-      const startX = (w - GRID[0].length * cell) / 2;
-      const startY = (h - GRID.length * cell) / 2 - 6;
-      GRID.forEach((row, ry) => {
-        [...row].forEach((ch, rx) => {
-          if (!COLORS[ch]) return;
-          const tx = startX + rx * cell + cell / 2;
-          const ty = startY + ry * cell + cell / 2;
-          particles.push({
-            tx, ty, x: tx + (Math.random() - 0.5) * 40, y: ty + (Math.random() - 0.5) * 40,
-            vx: 0, vy: 0, color: COLORS[ch], size: cell * 0.78
-          });
-        });
-      });
-    };
-    buildParticles();
-    window.addEventListener('resize', buildParticles);
+/* ---------- BIX pixel field ---------- */
+const cv=$('#bee'),cx=cv.getContext('2d');
+const SPR=[[28,26,52,44,'bg'],[46,44,16,4,'b'],[42,48,24,8,'b'],[46,56,16,4,'b'],[50,60,8,4,'b'],[42,48,24,4,'d'],[46,56,16,4,'d'],[42,44,4,4,'d'],[62,44,4,4,'d'],[34,40,12,4,'w'],[34,44,8,6,'w'],[62,40,12,4,'w'],[66,44,8,6,'w'],[48,36,4,6,'d'],[56,36,4,6,'d'],[47,32,4,4,'y'],[57,32,4,4,'y']];
+const COL={b:'#f7b928',d:'#4a3f26',w:'#bee8ea',y:'#ffd866'};
+const grid={};for(const [x,y,w,h,c] of SPR)for(let i=0;i<w/4;i++)for(let j=0;j<h/4;j++){const gx=(x-28)/4+i,gy=(y-26)/4+j;if(c==='bg')delete grid[gx+','+gy];else grid[gx+','+gy]=c}
+let P=[],W=0,H=0,dpr=1,ptr={x:-999,y:-999,on:false},vis=true,t0=performance.now(),raf=0,bw=0;
+function build(){dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;
+  const mob=W<860;bw=mob?Math.min(W*.74,H*.34*13/11):Math.min(W*.34,H*.66*13/11);const cell=bw/13,n=mob?4:5,ps=cell/n;const ox=mob?(W-bw)/2:W*.76-bw/2,oy=mob?H*.04+30:H*.44-(bw*11/13)/2;
+  const old=P;P=[];let k=0;for(const key in grid){const [gx,gy]=key.split(',').map(Number),c=grid[key];for(let a=0;a<n;a++)for(let b=0;b<n;b++){const tx=ox+gx*cell+a*ps,ty=oy+gy*cell+b*ps;const o=old[k++];
+    P.push({tx,ty,x:o?o.x:Math.random()*W,y:o?o.y:Math.random()*H*1.2-H*.1,vx:0,vy:0,c:COL[c],wing:c==='w',s:ps,ph:Math.random()*6.28,d:Math.random()*500})}}}
+function frame(now){raf=0;if(!vis)return;const t=(now-t0)/1000,K=RM?1:.055,D=RM?0:.82;
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);const R=Math.max(90,W*.085),R2=R*R;
+  const by={};for(const p of P){let ty=p.tx!==undefined?p.ty:0;if(p.wing&&!RM)ty+=Math.sin(t*9+(p.tx>0?0:1))*bw*.012*((p.tx-W*.5)>0?1:1);
+    if(now-t0>p.d){p.vx+=(p.tx-p.x)*K;p.vy+=(ty-p.y)*K;}
+    if(ptr.on){const dx=p.x-ptr.x,dy=p.y-ptr.y,d2=dx*dx+dy*dy;if(d2<R2&&d2>1){const d=Math.sqrt(d2),f=(1-d/R)*2.2;p.vx+=dx/d*f*3.2;p.vy+=dy/d*f*3.2}}
+    p.vx*=D;p.vy*=D;if(RM){p.x=p.tx;p.y=ty}else{p.x+=p.vx;p.y+=p.vy}(by[p.c]||(by[p.c]=[])).push(p)}
+  for(const c in by){cx.fillStyle=c;cx.beginPath();for(const p of by[c]){cx.rect(Math.round(p.x),Math.round(p.y),Math.ceil(p.s),Math.ceil(p.s))}cx.fill()}
+  raf=requestAnimationFrame(frame)}
+function kick(){if(!raf&&vis)raf=requestAnimationFrame(frame)}
+const hero=$('#top');
+hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.on=true});
+hero.addEventListener('pointerleave',()=>{ptr.on=false});
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(const p of P){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1,f=Math.max(0,1-d/(W*.35))*26;p.vx+=dx/d*f;p.vy+=dy/d*f}});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(cv);
+new ResizeObserver(()=>{build();kick()}).observe(cv);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 
-    triggerBixPulse = () => {
-      pulseWave = 1;
-      particles.forEach((p) => {
-        const ang = Math.random() * Math.PI * 2;
-        const f = 5 + Math.random() * 6;
-        p.vx += Math.cos(ang) * f;
-        p.vy += Math.sin(ang) * f;
-      });
-    };
-
-    stage.addEventListener('pointermove', (e) => {
-      const r = canvas.getBoundingClientRect();
-      pointer = { x: e.clientX - r.left, y: e.clientY - r.top, active: true };
-    });
-    stage.addEventListener('pointerleave', () => { pointer.active = false; });
-    stage.addEventListener('click', triggerBixPulse);
-
-    const tick = () => {
-      const w = stage.clientWidth || 360;
-      const h = stage.clientHeight || 236;
-      ctx.clearRect(0, 0, w, h);
-      if (pulseWave > 0.01) {
-        ctx.beginPath();
-        ctx.arc(w / 2, h / 2 - 6, (1 - pulseWave) * 140 + 18, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 216, 102, ${pulseWave * 0.5})`;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        pulseWave *= 0.92;
-      }
-      for (const p of particles) {
-        if (!reduced) {
-          if (pointer.active) {
-            const dx = p.x - pointer.x;
-            const dy = p.y - pointer.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 68 && dist > 0.1) {
-              const force = (68 - dist) / 68 * 3.2;
-              p.vx += (dx / dist) * force;
-              p.vy += (dy / dist) * force;
-            }
-          }
-          p.vx += (p.tx - p.x) * 0.11;
-          p.vy += (p.ty - p.y) * 0.11;
-          p.vx *= 0.80;
-          p.vy *= 0.80;
-          p.x += p.vx;
-          p.y += p.vy;
-        } else {
-          p.x = p.tx; p.y = p.ty;
-        }
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.roundRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size, 4);
-        ctx.fill();
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  })();
-
-  // Universal Dual-Axis Stacked Liquid Glass Deck Controller (powers ALL 3 decks!)
-  const deckControllers = [];
-  document.querySelectorAll('[data-deck-shell]').forEach((shell) => {
-    const deck = shell.querySelector('[data-deck]');
-    const axisBtn = shell.querySelector('[data-deck-axis]');
-    const toggleBtn = shell.querySelector('[data-deck-toggle]');
-    const nextBtn = shell.querySelector('[data-deck-next]');
-    let animating = false;
-
-    const updateDeckLabels = () => {
-      const isH = deck.classList.contains('mode-horizontal');
-      if (axisBtn) axisBtn.textContent = isH ? I18N[currentLang].stack_axis_h : I18N[currentLang].stack_axis_v;
-      if (nextBtn) nextBtn.style.display = isH ? 'inline-flex' : 'none';
-      deck.querySelectorAll('.stack-card').forEach((card) => {
-        const b = card.querySelector('.primary-badge, .mono-num');
-        if (!b) return;
-        if (card.dataset.slot === '0') { b.className = 'primary-badge'; b.textContent = I18N[currentLang].badge_main; }
-        else { b.className = 'mono-num'; b.style.fontSize = '11px'; b.style.opacity = '0.75'; b.textContent = `#${Number(card.dataset.slot) + 1}`; }
-      });
-    };
-
-    const advance = () => {
-      if (animating || !deck.classList.contains('mode-horizontal')) return;
-      animating = true;
-      const cards = Array.from(deck.querySelectorAll('.stack-card'));
-      const front = cards.find((c) => c.dataset.slot === '0');
-      if (!front) { animating = false; return; }
-      front.classList.add('fly-out');
-      setTimeout(() => {
-        front.classList.remove('fly-out');
-        front.classList.add('emerge-start');
-        cards.forEach((c) => {
-          const s = Number(c.dataset.slot);
-          c.dataset.slot = String(s === 0 ? cards.length - 1 : s - 1);
-        });
-        updateDeckLabels();
-        void front.offsetWidth;
-        front.classList.remove('emerge-start');
-        setTimeout(() => { animating = false; }, 340);
-      }, 270);
-    };
-
-    toggleBtn?.addEventListener('click', () => deck.classList.toggle('expanded'));
-    nextBtn?.addEventListener('click', advance);
-    axisBtn?.addEventListener('click', () => {
-      const isH = deck.classList.toggle('mode-horizontal');
-      deck.classList.toggle('mode-vertical', !isH);
-      updateDeckLabels();
-    });
-    deck.addEventListener('click', (e) => {
-      const card = e.target.closest('.stack-card');
-      if (deck.classList.contains('mode-horizontal')) {
-        if (card && card.dataset.slot !== '0') advance();
-        else deck.classList.toggle('expanded');
-      } else {
-        deck.classList.toggle('expanded');
-      }
-    });
-    deckControllers.push({ updateDeckLabels });
-  });
-
-  // View Switcher
-  const switchView = (view, updateHash = true) => {
-    if (!['overview', 'bothive', 'taste'].includes(view)) view = 'overview';
-    runVT(() => {
-      document.querySelectorAll('.view-page').forEach((p) => p.classList.toggle('active', p.id === `view-${view}`));
-      document.querySelectorAll('.view-tab').forEach((t) => t.classList.toggle('active', t.dataset.view === view));
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    });
-    if (updateHash && history.replaceState) history.replaceState(null, '', `#${view}`);
-  };
-  document.querySelectorAll('[data-view], [data-go]').forEach((el) => {
-    el.addEventListener('click', () => switchView(el.dataset.view || el.dataset.go));
-  });
-
-  // ⌘K Command Palette
-  const cmdkBackdrop = document.getElementById('cmdkBackdrop');
-  const cmdkInput = document.getElementById('cmdkInput');
-  const cmdkList = document.getElementById('cmdkList');
-  const getCommands = () => currentLang === 'zh' ? [
-    { label: '打开 · 工作室总览', hint: '#overview', run: () => switchView('overview') },
-    { label: '打开 · BotHive v0.7.2 专页', hint: '#bothive', run: () => switchView('bothive') },
-    { label: '打开 · Taste Engine v4.9 专页', hint: '#taste', run: () => switchView('taste') },
-    { label: '复制 · Taste Engine 一行安装命令', hint: 'CLI', run: () => navigator.clipboard?.writeText(INSTALL_CMD) },
-    { label: '彩蛋 · 触发像素蜂 Bix 粒子脉冲', hint: 'Canvas 2D', run: () => { switchView('overview'); setTimeout(triggerBixPulse, 180); } },
-    { label: '语言 · 切换至纯英文界面 (EN)', hint: 'i18n', run: () => applyLanguage('en', true) }
-  ] : [
-    { label: 'Go to · Studio Overview', hint: '#overview', run: () => switchView('overview') },
-    { label: 'Go to · BotHive v0.7.2 Page', hint: '#bothive', run: () => switchView('bothive') },
-    { label: 'Go to · Taste Engine v4.9 Page', hint: '#taste', run: () => switchView('taste') },
-    { label: 'Copy · Taste Engine Install Command', hint: 'CLI', run: () => navigator.clipboard?.writeText(INSTALL_CMD) },
-    { label: 'Fun · Pulse Bix Particle Field', hint: 'Canvas 2D', run: () => { switchView('overview'); setTimeout(triggerBixPulse, 180); } },
-    { label: 'Language · Switch to Chinese (中文)', hint: 'i18n', run: () => applyLanguage('zh', true) }
-  ];
-
-  const renderCmdk = () => {
-    const q = (cmdkInput.value || '').toLowerCase();
-    const list = getCommands().filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
-    cmdkList.innerHTML = list.map((c, idx) => `<button class="cmdk-item" data-cidx="${idx}"><span>${c.label}</span><span class="cmdk-hint">${c.hint}</span></button>`).join('');
-    cmdkList.querySelectorAll('.cmdk-item').forEach((btn, idx) => {
-      btn.addEventListener('click', () => { closeCmdk(); list[idx].run(); });
-    });
-  };
-  const openCmdk = () => { cmdkBackdrop.classList.add('open'); cmdkInput.value = ''; renderCmdk(); setTimeout(() => cmdkInput.focus(), 60); };
-  const closeCmdk = () => cmdkBackdrop.classList.remove('open');
-  document.getElementById('openCmdk')?.addEventListener('click', openCmdk);
-  cmdkBackdrop.addEventListener('click', (e) => { if (e.target === cmdkBackdrop) closeCmdk(); });
-  cmdkInput.addEventListener('input', renderCmdk);
-  window.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdkBackdrop.classList.contains('open') ? closeCmdk() : openCmdk(); }
-    if (e.key === 'Escape') closeCmdk();
-  });
-
-  // Copy helpers
-  const bindCopy = (id, key) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener('click', () => {
-      navigator.clipboard?.writeText(INSTALL_CMD);
-      el.textContent = I18N[currentLang].copied;
-      setTimeout(() => (el.textContent = I18N[currentLang][key]), 1600);
-    });
-  };
-  bindCopy('ovCopySkill', 'copy_cmd_short');
-  bindCopy('teHeroCopy', 'copy_cmd_short');
-  bindCopy('footerCopyBtn', 'copy_btn');
-
-  // Sandbox
-  const sandboxOut = document.getElementById('sandboxOut');
-  const renderSandbox = (cmd) => {
-    currentCmd = cmd;
-    sandboxOut.innerHTML = SANDBOX_DATA[currentLang][cmd];
-    document.getElementById('denyRmBtn')?.addEventListener('click', () => {
-      sandboxOut.innerHTML = currentLang === 'zh'
-        ? `<div style="color:#9FD3A6;">✓ 已拒绝执行 rm -rf /workspace，工作区文件完好无损。</div>`
-        : `<div style="color:#9FD3A6;">✓ Blocked rm -rf /workspace — workspace files untouched.</div>`;
-    });
-  };
-  document.querySelectorAll('.term-cmd-btn').forEach((btn) => btn.addEventListener('click', () => renderSandbox(btn.dataset.cmd)));
-
-  // Compare
-  const compareStage = document.getElementById('compareStage');
-  const renderCompare = () => { compareStage.innerHTML = COMPARE_VIEWS[currentLang][currentCompareMode]; };
-  document.querySelectorAll('.seg-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentCompareMode = btn.dataset.mode;
-      runVT(renderCompare);
-    });
-  });
-
-  // Glass Lab
-  const slider = document.getElementById('tintSlider');
-  const readout = document.getElementById('tintReadout');
-  const badge = document.getElementById('lgBadge');
-  const lgStage = document.getElementById('lgStage');
-  const updateGlassReadout = () => {
-    const v = parseFloat(slider.value);
-    const t = I18N[currentLang];
-    const label = v < 0.25 ? t.lg_clear : v > 0.75 ? t.lg_tinted : t.lg_default;
-    readout.textContent = `${v.toFixed(2)} (${label})`;
-    badge.textContent = `${label} ${Math.round(v * 100)}%`;
-  };
-  slider.addEventListener('input', () => { document.documentElement.style.setProperty('--lg-tint', parseFloat(slider.value).toFixed(2)); updateGlassReadout(); });
-  document.getElementById('reduceTransToggle').addEventListener('change', (e) => lgStage.classList.toggle('reduced-transparency', e.target.checked));
-  document.querySelectorAll('[data-glass]').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      el.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-  document.querySelectorAll('.lg-dock .lg-dock-btn').forEach((b) => {
-    b.addEventListener('click', () => { document.querySelectorAll('.lg-dock .lg-dock-btn').forEach((x) => x.classList.remove('active')); b.classList.add('active'); });
-  });
-  const lgBackdrop = document.querySelector('.lg-backdrop-content');
-  const lgScrollEdge = document.getElementById('lgScrollEdge');
-  lgBackdrop?.addEventListener('scroll', () => lgScrollEdge?.classList.toggle('scrolled', lgBackdrop.scrollTop > 12));
-  const lgMorphPill = document.getElementById('lgMorphPill');
-  const lgMorphInput = document.getElementById('lgMorphInput');
-  document.getElementById('lgMorphBtn')?.addEventListener('click', () => {
-    const open = lgMorphPill.classList.toggle('expanded');
-    if (open) setTimeout(() => lgMorphInput.focus(), 140);
-  });
-
-  // Skeleton
-  const skelFrame = document.getElementById('skelFrame');
-  const playSkel = () => { skelFrame.classList.remove('loaded'); setTimeout(() => skelFrame.classList.add('loaded'), 900); };
-  document.getElementById('replaySkel')?.addEventListener('click', playSkel);
-  playSkel();
-
-  // Decoder
-  const decoderInput = document.getElementById('decoderInput');
-  const decoderOut = document.getElementById('decoderOut');
-  const chipRow = document.getElementById('chipRow');
-  const renderChips = () => {
-    chipRow.innerHTML = I18N[currentLang].dec_chips.map((c) => `<button class="sample-chip" data-q="${c}">${c}</button>`).join('');
-    chipRow.querySelectorAll('.sample-chip').forEach((c) => c.addEventListener('click', () => { decoderInput.value = c.dataset.q; runDecode(); }));
-  };
-  const runDecode = () => {
-    const q = decoderInput.value.toLowerCase();
-    const pool = TERMS[currentLang];
-    const hits = pool.filter((t) => t.triggers.some((k) => q.includes(k.toLowerCase())));
-    const list = hits.length ? hits : pool.slice(0, 2);
-    const t = I18N[currentLang];
-    decoderOut.innerHTML = list.map((item) => `
-      <div class="term-card">
-        <span class="term-ref">${item.ref}</span>
-        <h4>${item.term}</h4>
-        <div class="term-say"><strong>${t.dec_say_lbl}</strong>${item.say}</div>
-        <div class="term-trap"><strong>${t.dec_trap_lbl}</strong>${item.trap}</div>
-      </div>`).join('');
-  };
-  decoderInput.addEventListener('input', runDecode);
-
-  // Language switcher
-  const applyLanguage = (lang, resetInput = true) => {
-    currentLang = lang;
-    const t = I18N[lang];
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    document.title = t.doc_title;
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const k = el.getAttribute('data-i18n');
-      if (t[k] !== undefined) el.textContent = t[k];
-    });
-    lgMorphInput.placeholder = t.search_ph;
-    decoderInput.placeholder = t.dec_ph;
-    cmdkInput.placeholder = t.cmdk_ph;
-    if (resetInput) decoderInput.value = t.dec_default;
-    document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
-    renderSandbox(currentCmd);
-    renderCompare();
-    renderChips();
-    runDecode();
-    updateGlassReadout();
-    deckControllers.forEach((d) => d.updateDeckLabels());
-  };
-  document.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.addEventListener('click', () => { if (btn.dataset.lang !== currentLang) runVT(() => applyLanguage(btn.dataset.lang, true)); });
-  });
-
-  const initHash = (location.hash || '').replace('#', '');
-  applyLanguage('zh', true);
-  if (initHash === 'bothive' || initHash === 'taste') switchView(initHash, false);
-
-  // ── Taste Engine v4.9: Localized Cursor Pressure Depression + Cross-Device Masked Border Glow ──
-  (() => {
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-    const selectors = '[data-tilt], .proj-card, .bix-card, .metric-card, .arch-card, .compare-card';
-    document.querySelectorAll(selectors).forEach((el) => el.classList.add('tactile-press'));
-
-    let activeEl = null, activeRect = null, rafId = 0, px = 0, py = 0;
-    const pulseTimers = new WeakMap();
-
-    const applyPose = (el, rect, clientX, clientY, pressing) => {
-      const lx = clientX - rect.left;
-      const ly = clientY - rect.top;
-      el.style.setProperty('--mx', `${lx.toFixed(1)}px`);
-      el.style.setProperty('--my', `${ly.toFixed(1)}px`);
-      if (reducedMotion.matches) return;
-      const nx = Math.max(-1, Math.min(1, (lx / Math.max(rect.width, 1)) * 2 - 1));
-      const ny = Math.max(-1, Math.min(1, (ly / Math.max(rect.height, 1)) * 2 - 1));
-      const maxDeg = pressing ? 7.2 : 5.2;
-      // Right-hand CSS 3D rule: hovered/tapped corner physically depresses inward (-Z)
-      const rx = (-ny * maxDeg).toFixed(2);
-      const ry = (nx * maxDeg).toFixed(2);
-      el.style.setProperty('--rx', `${rx}deg`);
-      el.style.setProperty('--ry', `${ry}deg`);
-      el.style.setProperty('--tz', pressing ? '-5px' : '-2px');
-      el.style.setProperty('--sc', pressing ? '0.986' : '1');
-    };
-
-    const resetPose = (el) => {
-      if (!el) return;
-      el.classList.remove('is-pointer-active', 'is-pressing');
-      el.style.setProperty('--rx', '0deg');
-      el.style.setProperty('--ry', '0deg');
-      el.style.setProperty('--tz', '0px');
-      el.style.setProperty('--sc', '1');
-    };
-
-    const drawHover = () => {
-      rafId = 0;
-      if (!activeEl || !activeRect) return;
-      applyPose(activeEl, activeRect, px, py, activeEl.classList.contains('is-pressing'));
-    };
-
-    document.addEventListener('pointerenter', (e) => {
-      if (!finePointer.matches || e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;
-      const el = e.target.closest('.tactile-press');
-      if (!el || el === activeEl) return;
-      if (activeEl) resetPose(activeEl);
-      activeEl = el;
-      activeRect = el.getBoundingClientRect();
-      px = e.clientX; py = e.clientY;
-      el.classList.add('is-pointer-active');
-      applyPose(el, activeRect, px, py, false);
-    }, true);
-
-    document.addEventListener('pointermove', (e) => {
-      if (!activeEl || e.pointerType !== 'mouse') return;
-      px = e.clientX; py = e.clientY;
-      if (!rafId) rafId = requestAnimationFrame(drawHover);
-    }, { passive: true });
-
-    document.addEventListener('pointerleave', (e) => {
-      if (e.target === activeEl) {
-        cancelAnimationFrame(rafId); rafId = 0;
-        resetPose(activeEl);
-        activeEl = null; activeRect = null;
-      }
-    }, true);
-
-    // Cross-device press depression + Mobile touch-pulse border flash
-    document.addEventListener('pointerdown', (e) => {
-      if (!(e.target instanceof Element)) return;
-      const el = e.target.closest('.tactile-press');
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      el.classList.add('is-pressing', 'is-touch-pulse');
-      applyPose(el, rect, e.clientX, e.clientY, true);
-      clearTimeout(pulseTimers.get(el));
-    }, { passive: true });
-
-    const releaseAll = () => {
-      document.querySelectorAll('.tactile-press.is-pressing, .tactile-press.is-touch-pulse').forEach((el) => {
-        el.classList.remove('is-pressing');
-        if (el !== activeEl) {
-          el.style.setProperty('--rx', '0deg');
-          el.style.setProperty('--ry', '0deg');
-          el.style.setProperty('--tz', '0px');
-          el.style.setProperty('--sc', '1');
-        }
-        clearTimeout(pulseTimers.get(el));
-        pulseTimers.set(el, setTimeout(() => el.classList.remove('is-touch-pulse'), 240));
-      });
-    };
-    window.addEventListener('pointerup', releaseAll, { passive: true });
-    window.addEventListener('pointercancel', releaseAll, { passive: true });
-  })();
-
-
-  // ── Taste Engine v4.9: Magnetic Primary CTAs + Right-Click Logo Brand Asset Menu ──
-  (() => {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const fine = matchMedia('(hover: hover) and (pointer: fine)');
-
-    // 1) Magnetic pull on primary CTA buttons
-    const magTargets = document.querySelectorAll('.btn-primary, .nav-cta');
-    magTargets.forEach((btn) => {
-      btn.classList.add('magnetic-cta');
-      btn.addEventListener('pointermove', (e) => {
-        if (reduced.matches || !fine.matches || e.pointerType !== 'mouse') return;
-        const r = btn.getBoundingClientRect();
-        const dx = Math.max(-9, Math.min(9, (e.clientX - (r.left + r.width / 2)) * 0.22));
-        const dy = Math.max(-7, Math.min(7, (e.clientY - (r.top + r.height / 2)) * 0.22));
-        btn.classList.add('is-magnetized');
-        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-      });
-      btn.addEventListener('pointerleave', () => {
-        btn.classList.remove('is-magnetized');
-        btn.style.transform = 'translate3d(0, 0, 0)';
-      });
-    });
-
-    // 2) Right-click Logo Brand Asset Menu (Vercel/Linear Easter Egg)
-    const brandEl = document.querySelector('.brand');
-    if (brandEl) {
-      const menu = document.createElement('div');
-      menu.className = 'brand-ctx-menu';
-      menu.setAttribute('role', 'menu');
-      menu.innerHTML = `
-        <div class="brand-ctx-title" translate="no">cxc1344 Brand Kit</div>
-        <button class="brand-ctx-item" data-act="svg"><span>复制 Logo SVG</span><code>SVG</code></button>
-        <button class="brand-ctx-item" data-act="hex"><span>复制品牌主色</span><code>#C96442</code></button>
-        <button class="brand-ctx-item" data-act="gh"><span>打开 GitHub 仓库</span><code>↗</code></button>
-      `;
-      document.body.appendChild(menu);
-
-      const closeMenu = () => menu.classList.remove('open');
-      brandEl.addEventListener('contextmenu', (e) => {
-        e.preventDefault();
-        const x = Math.min(window.innerWidth - 224, Math.max(12, e.clientX));
-        const y = Math.min(window.innerHeight - 160, Math.max(12, e.clientY));
-        menu.style.left = `${x}px`;
-        menu.style.top = `${y}px`;
-        menu.classList.add('open');
-      });
-      menu.addEventListener('click', async (e) => {
-        const btn = e.target.closest('.brand-ctx-item');
-        if (!btn) return;
-        const act = btn.dataset.act;
-        const svgMarkup = brandEl.querySelector('svg')?.outerHTML || '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24"><rect width="28" height="24" rx="6" fill="#171207"/></svg>';
-        if (act === 'svg' && navigator.clipboard) await navigator.clipboard.writeText(svgMarkup);
-        if (act === 'hex' && navigator.clipboard) await navigator.clipboard.writeText('#C96442');
-        if (act === 'gh') window.open('https://github.com/cxc1344/taste-engine', '_blank', 'noopener');
-        const label = btn.querySelector('span');
-        if (act !== 'gh' && label) {
-          const prev = label.textContent;
-          label.textContent = '已复制 ✓';
-          setTimeout(() => { label.textContent = prev; closeMenu(); }, 650);
-        } else {
-          closeMenu();
-        }
-      });
-      document.addEventListener('click', (e) => { if (!menu.contains(e.target)) closeMenu(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
-    }
-  })();
-
-
-  // ── Personal Site v7: Live World Switcher (Aqua Ice 2027 / Obsidian / Washi / Paper) + 1px Tap Ripples + Odometer ──
-  (() => {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const setWorld = (world) => {
-      const apply = () => {
-        if (world === 'paper') document.documentElement.removeAttribute('data-world');
-        else document.documentElement.setAttribute('data-world', world);
-        document.querySelectorAll('[data-world-pick]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.worldPick === world);
-        });
-      };
-      if (document.startViewTransition && !reduced.matches) document.startViewTransition(apply);
-      else apply();
-    };
-
-    document.querySelectorAll('[data-world-pick]').forEach((btn) => {
-      btn.addEventListener('click', () => setWorld(btn.dataset.worldPick));
-    });
-    document.querySelectorAll('[data-world-jump]').forEach((card) => {
-      card.addEventListener('click', () => setWorld(card.dataset.worldJump));
-    });
-
-    // 1px Concentric Optical Tap Ripple on every .tactile-press card (both Desktop & Mobile!)
-    document.addEventListener('pointerdown', (e) => {
-      if (reduced.matches || !(e.target instanceof Element)) return;
-      const card = e.target.closest('.tactile-press');
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      const rip = document.createElement('span');
-      rip.className = 'tap-ripple';
-      rip.style.left = `${(e.clientX - r.left).toFixed(1)}px`;
-      rip.style.top = `${(e.clientY - r.top).toFixed(1)}px`;
-      card.appendChild(rip);
-      setTimeout(() => rip.remove(), 520);
-    }, { passive: true });
-
-    // Kinetic Odometer Number Roll for [data-count]
-    const animateCounts = () => {
-      if (reduced.matches) return;
-      document.querySelectorAll('[data-count]').forEach((el) => {
-        if (el.dataset.counted) return;
-        el.dataset.counted = '1';
-        const target = Number(el.dataset.count) || 0;
-        const t0 = performance.now();
-        const dur = 680;
-        const step = (now) => {
-          const u = Math.min(1, (now - t0) / dur);
-          const eased = 1 - Math.pow(1 - u, 3);
-          el.textContent = String(Math.round(target * eased));
-          if (u < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
-    };
-    const obs = new IntersectionObserver((entries) => {
-      if (entries.some((en) => en.isIntersecting)) animateCounts();
-    }, { threshold: 0.2 });
-    document.querySelectorAll('[data-count]').forEach((el) => obs.observe(el));
-  })();
-
+setLang(lang);renderOut();
+})();
 </script>
 </body>
 </html>
