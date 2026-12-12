@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>橙C诚 · 独立开源工作室</title>
-<meta name="description" content="橙C诚的个人开源工作室：BotHive v0.7.2 安卓多 Bot 协作中枢与 Taste Engine v5.2 物理动效与反 AI 味审美引擎。">
+<meta name="description" content="橙C诚的个人开源工作室：BotHive v0.8.2 安卓多 Bot 协作中枢与 Taste Engine v5.2 物理动效与反 AI 味审美引擎。">
 <meta name="theme-color" content="#0e0b06">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -331,9 +331,88 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
   .js .rv:not(.on){opacity:1;translate:0 0}
   .tape div{animation:none}
 }
+
+/* ===== v10: CYCLORAMA ===== */
+.orbit{margin:clamp(70px,10vw,140px) calc(-1 * clamp(18px,4vw,56px)) 0;background:var(--bg);color:var(--ink);padding:clamp(36px,5vw,64px) 0 30px;position:relative;overflow:hidden;
+  background-image:radial-gradient(60% 55% at 50% 62%,rgb(247 185 40 / .16),transparent 70%),linear-gradient(rgb(246 239 220 / .035) 1px,transparent 1px),linear-gradient(90deg,rgb(246 239 220 / .035) 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}
+.ohead{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 clamp(18px,4vw,56px)}
+.ohead b{font-size:12px;color:var(--amber);letter-spacing:.14em}
+.ohead h3{font:800 clamp(30px,4.4vw,70px)/1.02 var(--sans);letter-spacing:-.045em;margin-top:12px}
+.onav{display:flex;gap:8px}
+.onav button{width:56px;height:56px;border:0;background:var(--bg3);color:var(--ink);font:700 22px var(--mono);clip-path:var(--notch);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s,translate .3s var(--e)}
+.onav button:hover{background:var(--amber);color:#000}.onav button:active{translate:0 2px}
+.drum{--pw:min(44vw,600px);--ph:calc(var(--pw) * .625);position:relative;height:calc(var(--ph) + 90px);margin-top:clamp(28px,4vw,48px);perspective:1500px;perspective-origin:50% 35%;touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+.drum.drag{cursor:grabbing}
+.drum:focus-visible::after{content:"";position:absolute;left:50%;top:-8px;width:calc(var(--pw) + 16px);height:calc(var(--ph) + 16px);translate:-50% 0;box-shadow:0 0 0 2px var(--amber2);clip-path:var(--notch);pointer-events:none}
+.ring{position:absolute;left:50%;top:0;width:var(--pw);height:var(--ph);margin-left:calc(var(--pw) / -2);transform-style:preserve-3d;will-change:transform}
+.panel{position:absolute;inset:0;transform:rotateY(calc(var(--i) * 15deg)) translateZ(var(--r,2000px));backface-visibility:hidden;-webkit-backface-visibility:hidden;border:0;padding:0;background:#000;clip-path:var(--notch);box-shadow:inset 0 0 0 1px rgb(246 239 220 / .2)}
+.panel img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgb(14 11 6 / .55));pointer-events:none}
+.panel.new::before{content:"NEW";position:absolute;z-index:1;top:10px;right:10px;font:400 11px var(--pix);letter-spacing:.12em;background:var(--red);color:#000;padding:4px 8px}
+.panel.front{box-shadow:inset 0 0 0 2px var(--amber)}
+.drum .floor{position:absolute;left:50%;bottom:0;width:min(90vw,1200px);height:70px;translate:-50% 0;background:radial-gradient(50% 100% at 50% 0,rgb(247 185 40 / .28),transparent 70%);pointer-events:none}
+.ocap{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,2vw,28px);align-items:start;padding:0 clamp(18px,4vw,56px);max-width:1000px;margin:0 auto}
+.ocap .on{font:400 clamp(64px,8vw,120px)/.8 var(--disp);color:var(--amber);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.ocap b{font:800 clamp(24px,2.6vw,38px)/1.1 var(--sans);letter-spacing:-.03em;display:block}
+.ocap i{font:400 12px var(--pix);letter-spacing:.14em;color:var(--mut);font-style:normal;display:block;margin-top:6px}
+.ocap p{color:var(--mut);margin-top:8px;max-width:46ch}
+.ocap em{font:400 12px var(--pix);letter-spacing:.12em;font-style:normal;background:var(--red);color:#000;padding:6px 10px;align-self:center}
+.oticks{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;max-width:1000px;margin:26px auto 0;padding:0 clamp(18px,4vw,56px)}
+.oticks i{height:6px;background:var(--line);transform-origin:50% 100%;transition:background .2s,scale .3s var(--e)}
+.oticks i.n{background:rgb(255 106 77 / .45)}
+.oticks i.on{background:var(--amber);scale:1 2.2}
+.ohint{font-size:11px;letter-spacing:.14em;color:var(--mut);text-align:center;margin-top:18px;padding:0 18px}
+
+/* ===== v10: SOUND WORLDS ===== */
+.sounds{margin-top:clamp(70px,10vw,140px)}
+.shead{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,60px);align-items:end}
+.shead .eyebrow{color:#7a4b00;grid-column:1/-1}.shead .eyebrow::before{background:var(--red)}
+.shead h3{font:400 clamp(40px,7vw,128px)/.95 var(--disp);letter-spacing:-.04em;white-space:nowrap}
+.shead h3 em{color:var(--red);font-style:normal}
+.shead p{color:#3d3727;max-width:44ch}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(30px,4vw,50px)}
+.sw{background:var(--pink);color:var(--paper);clip-path:var(--notch);padding:12px 12px 16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.sw .sim{aspect-ratio:8/5;overflow:hidden;clip-path:var(--notch);background:#000}
+.sw .sim img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .8s var(--e)}
+.sw:hover .sim img{scale:1.06}
+.sw>b{position:absolute;top:18px;left:18px;font:400 11px var(--pix);letter-spacing:.1em;background:var(--red);color:#000;padding:3px 7px}
+.sw h4{font:800 20px/1.2 var(--sans);letter-spacing:-.02em;margin-top:6px}
+.sw p{font-size:13.5px;color:#cfc6ae;line-height:1.5;flex:1}
+.play{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;border:0;background:var(--amber);color:#000;font:700 13px var(--mono);padding:10px 16px;clip-path:var(--notch);transition:background .2s,translate .3s var(--e)}
+.play:hover{background:var(--amber2);translate:0 -2px}
+.eq{display:inline-flex;gap:2px;align-items:end;height:14px}
+.eq i{width:3px;height:14px;background:#000;transform-origin:50% 100%;scale:1 .3}
+.play.on .eq i{animation:eq .42s ease-in-out infinite alternate}
+.play.on .eq i:nth-child(2){animation-delay:-.12s}.play.on .eq i:nth-child(3){animation-delay:-.27s}.play.on .eq i:nth-child(4){animation-delay:-.07s}
+@keyframes eq{to{scale:1 1}}
+
+/* ===== v10: BOOT REEL ===== */
+#boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;place-items:center;align-content:center;gap:22px}
+.js #boot{display:grid;animation:bootSafe .01s 3.6s forwards}
+@keyframes bootSafe{to{visibility:hidden;pointer-events:none}}
+#boot .bwin{width:min(320px,62vw);aspect-ratio:8/5;clip-path:var(--notch);background:#000;box-shadow:0 0 0 2px var(--amber);overflow:hidden}
+#boot img{width:100%;height:100%;object-fit:cover;display:block}
+#boot .bmeta{display:flex;gap:10px;align-items:baseline;font:400 12px var(--pix);letter-spacing:.12em;color:var(--mut)}
+#boot .bmeta b{font:400 44px/1 var(--disp);color:var(--amber);letter-spacing:0;min-width:1.2em;text-align:right;font-variant-numeric:tabular-nums}
+#boot .bmeta i{font-style:normal;color:var(--ink);min-width:14em}
+#boot button{position:absolute;right:20px;bottom:20px;border:0;background:none;color:var(--mut);font:400 11px var(--pix);letter-spacing:.14em}
+#boot.out{animation:bootOut .7s var(--e) forwards}
+@keyframes bootOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+@media (max-width:860px){
+  .drum{--pw:74vw;perspective:900px;height:calc(var(--ph) + 50px)}
+  .ohead{flex-direction:column;align-items:start}.onav{display:none}
+  .ocap{grid-template-columns:auto 1fr}.ocap em{grid-column:2;justify-self:start}
+  .oticks{gap:2px}
+  .shead{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .sw h4{font-size:17px}.sw p{font-size:12.5px}
+}
+@media (max-width:520px){.sgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.play.on .eq i{animation:none;scale:1 .8}.oticks i{transition:none}#boot{display:none!important}}
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><div class="bwin"><img id="bImg" alt=""></div><div class="bmeta"><b id="bNum">01</b><span>/ 24</span><i id="bName">taste-engine</i></div><button type="button" id="bSkip">跳过 / SKIP</button></div>
 <nav class="rail" aria-label="章节">
   <a href="#top" aria-label="橙C诚 首页"><img class="logo" src="assets/bothive-logo.svg" alt=""></a>
   <nav>
@@ -358,20 +437,20 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
   <div class="top">
     <div class="eyebrow"><span data-zh="独立开源工作室 · 移动端智能体与设计工程" data-en="Indie open-source studio · mobile agents &amp; design engineering">独立开源工作室 · 移动端智能体与设计工程</span></div>
     <h1 data-zh="两个开源项目，<br>一只<em>像素蜂</em>。" data-en="Two open-source tools.<br>One <em>pixel bee</em>.">两个开源项目，<br>一只<em>像素蜂</em>。</h1>
-    <p class="lead" data-zh="这里是橙C诚的开源主页：BotHive 把 AI 团队装进安卓手机，Taste Engine v5.2 教编程助手做出有物理手感与真实审美的界面。" data-en="Home of two projects by 橙C诚: BotHive puts an AI team in your Android phone; Taste Engine v5.2 gives coding agents real craft &amp; tactile physics.">这里是橙C诚的开源主页：BotHive 把 AI 团队装进安卓手机，Taste Engine v5.2 教编程助手做出有物理手感与真实审美的界面。</p>
+    <p class="lead" data-zh="这里是橙C诚的开源主页：BotHive 把 AI 团队装进安卓手机，Taste Engine v5.3.1 教编程助手做出有物理手感与真实审美的界面。" data-en="Home of two projects by 橙C诚: BotHive puts an AI team in your Android phone; Taste Engine v5.3.1 gives coding agents real craft &amp; tactile physics.">这里是橙C诚的开源主页：BotHive 把 AI 团队装进安卓手机，Taste Engine v5.3.1 教编程助手做出有物理手感与真实审美的界面。</p>
   </div>
   <div class="hint"><i></i><span data-zh="划过打散 · 点击脉冲 · 顶部开启拟音" data-en="move to scatter · click to pulse · toggle foley above">划过打散 · 点击脉冲 · 顶部开启拟音</span></div>
   <div class="doors">
-    <a class="door" href="#bothive"><b>01 · Android · GPL-2.0 · v0.7.2</b><h2>BotHive <i>↓</i></h2><p data-zh="个人智能体中枢 — 多 Bot 协作、本地 Ubuntu 沙箱、AI 独立浏览器" data-en="Personal agent hub — multi-bot teams, on-device Ubuntu sandbox, AI browser">个人智能体中枢 — 多 Bot 协作、本地 Ubuntu 沙箱、AI 独立浏览器</p></a>
-    <a class="door" href="#taste"><b>02 · Agent Skill · MIT · v5.2</b><h2>Taste Engine <i>↓</i></h2><p data-zh="自主审美引擎 — 20 个风格世界 · SDF 玻璃折射 · 零素材物理拟音" data-en="Autonomous taste engine — 20 style worlds · SDF glass refraction · zero-asset foley">自主审美引擎 — 20 个风格世界 · SDF 玻璃折射 · 零素材物理拟音</p></a>
+    <a class="door" href="#bothive"><b>01 · Android · GPL-2.0 · v0.8.2</b><h2>BotHive <i>↓</i></h2><p data-zh="个人智能体中枢 — 多 Bot 协作、本地 Ubuntu 沙箱、AI 独立浏览器" data-en="Personal agent hub — multi-bot teams, on-device Ubuntu sandbox, AI browser">个人智能体中枢 — 多 Bot 协作、本地 Ubuntu 沙箱、AI 独立浏览器</p></a>
+    <a class="door" href="#taste"><b>02 · Agent Skill · MIT · v5.3.1</b><h2>Taste Engine <i>↓</i></h2><p data-zh="自主审美引擎 — 24 个风格世界 · SDF 玻璃折射 · 零素材物理拟音" data-en="Autonomous taste engine — 24 style worlds · SDF glass refraction · zero-asset foley">自主审美引擎 — 24 个风格世界 · SDF 玻璃折射 · 零素材物理拟音</p></a>
   </div>
 </section>
 
-<div class="tape" aria-hidden="true"><div><span>ANDROID 8.0+</span><b>GPL-2.0</b><span>·</span><b>MIT</b><span>·</span>KOTLIN<span>·</span>JETPACK COMPOSE<span>·</span>AGSL<span>·</span><b>20 STYLE WORLDS</b><span>·</span><b>SDF OPTICAL GLASS</b><span>·</span>C² CARD SWAP<span>·</span>WEB AUDIO FOLEY<span>·</span>UBUNTU 24.04<span>·</span><span>ANDROID 8.0+</span><b>GPL-2.0</b><span>·</span><b>MIT</b><span>·</span>KOTLIN<span>·</span>JETPACK COMPOSE<span>·</span>AGSL<span>·</span><b>20 STYLE WORLDS</b><span>·</span><b>SDF OPTICAL GLASS</b><span>·</span>C² CARD SWAP<span>·</span>WEB AUDIO FOLEY<span>·</span>UBUNTU 24.04</div></div>
+<div class="tape" aria-hidden="true"><div><span>ANDROID 8.0+</span><b>GPL-2.0</b><span>·</span><b>MIT</b><span>·</span>KOTLIN<span>·</span>JETPACK COMPOSE<span>·</span>AGSL<span>·</span><b>24 STYLE WORLDS</b><span>·</span><b>SDF OPTICAL GLASS</b><span>·</span>C² CARD SWAP<span>·</span>WEB AUDIO FOLEY<span>·</span>UBUNTU 24.04<span>·</span><span>ANDROID 8.0+</span><b>GPL-2.0</b><span>·</span><b>MIT</b><span>·</span>KOTLIN<span>·</span>JETPACK COMPOSE<span>·</span>AGSL<span>·</span><b>24 STYLE WORLDS</b><span>·</span><b>SDF OPTICAL GLASS</b><span>·</span>C² CARD SWAP<span>·</span>WEB AUDIO FOLEY<span>·</span>UBUNTU 24.04</div></div>
 
 <!-- 01 BOTHIVE -->
 <section class="bh" id="bothive"><div class="wrap">
-  <div class="eyebrow rv">01 / BotHive · v0.7.2 · Android 8.0+ · GPL-2.0</div>
+  <div class="eyebrow rv">01 / BotHive · v0.8.2 · Android 8.0+ · GPL-2.0</div>
   <h2 class="big rv" data-zh="把一整支 <em>AI 团队</em>，装进你的口袋。" data-en="Put a whole <em>AI team</em> in your pocket.">把一整支 <em>AI 团队</em>，装进你的口袋。</h2>
   <p class="sub rv" data-zh="不是套壳聊天框，而是真能在安卓手机本地跑 Linux 代码、控浏览器、记可溯源档案、守安全护栏的随身个人智能体中枢。" data-en="Not a chat wrapper: an on-device hub that really runs Linux code, drives a browser, keeps traceable memory and enforces guardrails — on your Android phone.">不是套壳聊天框，而是真能在安卓手机本地跑 Linux 代码、控浏览器、记可溯源档案、守安全护栏的随身个人智能体中枢。</p>
   <div class="cta rv"><a class="btn" href="https://github.com/cxc1344/BotHive/releases" target="_blank" rel="noopener" data-zh="下载最新安卓 APK ↓" data-en="Download the Android APK ↓">下载最新安卓 APK ↓</a><a class="btn o" href="https://github.com/cxc1344/BotHive" target="_blank" rel="noopener" data-zh="查看 GitHub 源码 ↗" data-en="View source on GitHub ↗">查看 GitHub 源码 ↗</a></div>
@@ -383,7 +462,7 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
       <button class="cap" data-step="3" type="button"><span class="n">03</span><span><h3 data-zh="AI 独立浏览器 · 一键接管" data-en="An AI browser you can take over">AI 独立浏览器 · 一键接管</h3><p data-zh="实时观看 AI 的操作画面，遇到登录或敏感步骤，一键接管。" data-en="Watch the AI work live; take over for logins or sensitive steps with one tap.">实时观看 AI 的操作画面，遇到登录或敏感步骤，一键接管。</p></span></button>
       <button class="cap" data-step="4" type="button"><span class="n">04</span><span><h3 data-zh="命令批准卡与隐私围栏" data-en="Approval cards &amp; privacy fences">命令批准卡与隐私围栏</h3><p data-zh="高危 Shell 命令先拦截、再由你批准；密钥与通知只留在本地。" data-en="Risky shell commands are intercepted until you approve; keys and notifications never leave the device.">高危 Shell 命令先拦截、再由你批准；密钥与通知只留在本地。</p></span></button>
       <button class="cap" data-step="5" type="button"><span class="n">05</span><span><h3 data-zh="可溯源记忆档案舱 · MCP" data-en="Traceable memory vault &amp; MCP">可溯源记忆档案舱 · MCP</h3><p data-zh="长期记忆可查、可改、可溯源；支持远程 MCP 与网页作品运行。" data-en="Long-term memory you can inspect, edit and trace; remote MCP and web-app runtime supported.">长期记忆可查、可改、可溯源；支持远程 MCP 与网页作品运行。</p></span></button>
-      <button class="cap" data-step="6" type="button"><span class="n">06</span><span><h3 data-zh="v0.7.2 物理级液态玻璃" data-en="v0.7.2 physical liquid glass">v0.7.2 物理级液态玻璃</h3><p data-zh="16-Tap Vogel 散景 + TIR 全内反射重构，界面更通透也更流畅。右侧手机里可直接拖动体验实时 SDF 光学折射。" data-en="16-tap Vogel bokeh + TIR rebuild: clearer glass, smoother frames. Drag the live SDF lens inside the phone mockup.">16-Tap Vogel 散景 + TIR 全内反射重构，界面更通透也更流畅。右侧手机里可直接拖动体验实时 SDF 光学折射。</p></span></button>
+      <button class="cap" data-step="6" type="button"><span class="n">06</span><span><h3 data-zh="v0.8.2 物理级液态玻璃" data-en="v0.8.2 physical liquid glass">v0.8.2 物理级液态玻璃</h3><p data-zh="16-Tap Vogel 散景 + TIR 全内反射重构，界面更通透也更流畅。右侧手机里可直接拖动体验实时 SDF 光学折射。" data-en="16-tap Vogel bokeh + TIR rebuild: clearer glass, smoother frames. Drag the live SDF lens inside the phone mockup.">16-Tap Vogel 散景 + TIR 全内反射重构，界面更通透也更流畅。右侧手机里可直接拖动体验实时 SDF 光学折射。</p></span></button>
     </div>
     <div class="phone-col"><div class="phone" id="phone" data-step="1"><div class="screen">
       <div class="scr" data-s="1"><h4>总经理 · 蜂巢 / GM · Hive</h4><div class="bub me it" style="--i:0">做一个产品落地页。</div><div class="bub it" style="--i:1">立项完成，已派活 ↓</div><div class="chip it" style="--i:2"><span>设计 Bot</span><i class="ok">✓ Hero 完成</i></div><div class="chip it" style="--i:3"><span>代码 Bot</span><i class="wait">… 构建中</i></div><div class="chip it" style="--i:4"><span>测试 Bot</span><i class="bad">✗ 返工 2 处</i></div><div class="bub it" style="--i:5">已审查：1 处重叠，退回修改。</div></div>
@@ -391,7 +470,7 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
       <div class="scr" data-s="3"><h4>AI Browser · LIVE</h4><div class="browser it" style="--i:0"><div class="url">https://accounts.example.com/login</div><div class="f"></div><div class="f"></div><div class="go">登录 / Sign in</div></div><div class="take it" style="--i:2">⏸ 需要登录 — 点我接管 / TAKE OVER</div></div>
       <div class="scr" data-s="4"><h4>Guardrail</h4><div class="appr it" style="--i:0"><b>高危命令待批准 / Approval needed</b><code>rm -rf /workspace</code><div><span>拒绝 / Block</span><span>批准 / Allow</span></div></div><div class="bub it" style="--i:2">密钥与通知严守本地。</div></div>
       <div class="scr" data-s="5"><h4>Memory vault</h4><div class="chip it" style="--i:0"><span>偏好：简洁回复</span><i class="m">对话 #212</i></div><div class="chip it" style="--i:1"><span>项目：落地页 v2</span><i>文件 · 3 天前</i></div><div class="chip it" style="--i:2"><span>MCP: calendar</span><i class="ok">已连接</i></div><div class="bub it" style="--i:3">每条记忆都能查到来源，并可一键修改或删除。</div></div>
-      <div class="scr" data-s="6"><canvas id="phoneGlass" aria-label="实时液态玻璃折射演示"></canvas><div class="phone-glass-cap">v0.7.2 · 拖动透镜感受真实折射 / DRAG LENS</div></div>
+      <div class="scr" data-s="6"><canvas id="phoneGlass" aria-label="实时液态玻璃折射演示"></canvas><div class="phone-glass-cap">v0.8.2 · 拖动透镜感受真实折射 / DRAG LENS</div></div>
     </div></div></div>
   </div>
 </div></section>
@@ -415,16 +494,28 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
 
 <!-- 02 TASTE ENGINE -->
 <section class="te" id="taste"><div class="stair" aria-hidden="true" id="stair"></div><div class="wrap">
-  <div class="eyebrow rv">02 / Taste Engine · v5.2 · Agent Skill · MIT</div>
+  <div class="eyebrow rv">02 / Taste Engine · v5.3.1 · Agent Skill · MIT</div>
   <h2 class="big rv" data-zh="彻底告别 <em>AI 模板味</em>。" data-en="Goodbye, <em>AI-template</em> look.">彻底告别 <em>AI 模板味</em>。</h2>
-  <p class="sub rv" data-zh="面向 Claude Code、Cursor、Codex、Antigravity 的自主审美引擎：20 个真正不同的风格世界、可打断线性叠加物理弹簧、零 WebGL 的 2D SDF 液态玻璃折射、C² 不透明绕尾换卡、零素材 Web Audio 拟音，以及结束前必须在真浏览器里同时过手机与电脑的预览。" data-en="An autonomous taste skill for Claude Code, Cursor, Codex &amp; Antigravity: 20 genuinely different style worlds, interruptible superposition springs, zero-WebGL Canvas 2D SDF optical refraction, opaque C² card-swap orbits, procedural Web Audio foley, and mandatory phone + desktop real-browser QA.">面向 Claude Code、Cursor、Codex、Antigravity 的自主审美引擎：20 个真正不同的风格世界、可打断线性叠加物理弹簧、零 WebGL 的 2D SDF 液态玻璃折射、C² 不透明绕尾换卡、零素材 Web Audio 拟音，以及结束前必须在真浏览器里同时过手机与电脑的预览。</p>
+  <p class="sub rv" data-zh="面向 Claude Code、Cursor、Codex、Antigravity 的自主审美引擎：24 个真正不同的风格世界、可打断线性叠加物理弹簧、零 WebGL 的 2D SDF 液态玻璃折射、C² 不透明绕尾换卡、零素材 Web Audio 拟音，以及结束前必须在真浏览器里同时过手机与电脑的预览。" data-en="An autonomous taste skill for Claude Code, Cursor, Codex &amp; Antigravity: 24 genuinely different style worlds, interruptible superposition springs, zero-WebGL Canvas 2D SDF optical refraction, opaque C² card-swap orbits, procedural Web Audio foley, and mandatory phone + desktop real-browser QA.">面向 Claude Code、Cursor、Codex、Antigravity 的自主审美引擎：24 个真正不同的风格世界、可打断线性叠加物理弹簧、零 WebGL 的 2D SDF 液态玻璃折射、C² 不透明绕尾换卡、零素材 Web Audio 拟音，以及结束前必须在真浏览器里同时过手机与电脑的预览。</p>
   <div class="cmd rv"><code id="cmdTxt">npx skills add https://github.com/cxc1344/taste-engine --skill "taste-engine"</code><button type="button" id="copyBtn" data-zh="复制命令" data-en="Copy">复制命令</button></div>
   <div class="metrics rv" id="metrics">
-    <div><b data-count="20">20</b><span data-zh="个风格世界<br>不是换色换字" data-en="style worlds<br>not recolours">个风格世界<br>不是换色换字</span></div>
+    <div><b data-count="24">24</b><span data-zh="个风格世界<br>不是换色换字" data-en="style worlds<br>not recolours">个风格世界<br>不是换色换字</span></div>
     <div><b data-count="80">80</b><span data-zh="条大白话<br>转译成工程规范" data-en="plain-talk rules<br>→ engineering specs">条大白话<br>转译成工程规范</span></div>
     <div><b data-count="6">6</b><span data-zh="条铁律<br>含原创性与双端预览" data-en="laws incl.<br>originality &amp; dual preview">条铁律<br>含原创性与双端预览</span></div>
     <div><b data-count="0">0</b><span data-zh="外部字体/音频依赖<br>断网也能满血跑" data-en="remote font/audio deps<br>100% offline-safe">外部字体/音频依赖<br>断网也能满血跑</span></div>
   </div>
+  <div class="sounds" id="sounds">
+    <div class="shead rv"><div class="eyebrow" data-zh="v5.3 新增 · 四个会出声的世界" data-en="New in v5.3 · four worlds that make sound">v5.3 新增 · 四个会出声的世界</div>
+      <h3 data-zh="网页，<em>开口</em>了。" data-en="Pages that <em>speak</em>.">网页，<em>开口</em>了。</h3>
+      <p data-zh="一个音频文件都没有。每个世界的声音都由 Web Audio 振荡器与噪声现场合成，默认静音，点一下才响。" data-en="Not a single audio file. Every world's sound is synthesised live from Web Audio oscillators and noise — muted by default, one tap to hear.">一个音频文件都没有。每个世界的声音都由 Web Audio 振荡器与噪声现场合成，默认静音，点一下才响。</p></div>
+    <div class="sgrid">
+      <article class="sw rv" data-snd="neon"><div class="sim"><img loading="lazy" decoding="async" src="assets/shots/sm/hk-neon-night.webp" alt="HK Neon Night" width="640" height="400"></div><b>21</b><h4 data-zh="港风霓虹" data-en="HK Neon Night">港风霓虹</h4><p data-zh="镇流器 100Hz 嗡鸣，灯管逐根打火点亮" data-en="100 Hz ballast hum, tubes striking one by one">镇流器 100Hz 嗡鸣，灯管逐根打火点亮</p><button type="button" class="play"><span class="eq"><i></i><i></i><i></i><i></i></span><span data-zh="试听" data-en="Listen">试听</span></button></article>
+      <article class="sw rv" data-snd="deco"><div class="sim"><img loading="lazy" decoding="async" src="assets/shots/sm/art-deco-gilded.webp" alt="Art Deco Gilded" width="640" height="400"></div><b>22</b><h4 data-zh="装饰艺术 · 鎏金" data-en="Art Deco Gilded">装饰艺术 · 鎏金</h4><p data-zh="电颤琴 E♭maj9，扇面每根光芒一个音" data-en="Vibraphone E♭maj9, one note per sunburst ray">电颤琴 E♭maj9，扇面每根光芒一个音</p><button type="button" class="play"><span class="eq"><i></i><i></i><i></i><i></i></span><span data-zh="试听" data-en="Listen">试听</span></button></article>
+      <article class="sw rv" data-snd="swiss"><div class="sim"><img loading="lazy" decoding="async" src="assets/shots/sm/swiss-international.webp" alt="Swiss International" width="640" height="400"></div><b>23</b><h4 data-zh="瑞士国际主义" data-en="Swiss International">瑞士国际主义</h4><p data-zh="按 G 是金属拨动开关，数字翻牌咔咔作响" data-en="G is a metal toggle; counters flap as they turn">按 G 是金属拨动开关，数字翻牌咔咔作响</p><button type="button" class="play"><span class="eq"><i></i><i></i><i></i><i></i></span><span data-zh="试听" data-en="Listen">试听</span></button></article>
+      <article class="sw rv" data-snd="silk"><div class="sim"><img loading="lazy" decoding="async" src="assets/shots/sm/dunhuang-mural.webp" alt="Dunhuang Mural" width="640" height="400"></div><b>24</b><h4 data-zh="敦煌壁画" data-en="Dunhuang Mural">敦煌壁画</h4><p data-zh="丝绸风声跟着手速走，五声音阶铜铃" data-en="Silk wind follows your hand; pentatonic bronze bells">丝绸风声跟着手速走，五声音阶铜铃</p><button type="button" class="play"><span class="eq"><i></i><i></i><i></i><i></i></span><span data-zh="试听" data-en="Listen">试听</span></button></article>
+    </div>
+  </div>
+
 
   <!-- v5.2 LIVE TACTILE PHYSICS & FOLEY LAB -->
   <div class="lab rv">
@@ -489,11 +580,17 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
     </div>
   </div>
 
-  <div class="wallhead rv"><h3 data-zh="二十个世界，没有一个是同一套模板。" data-en="Twenty worlds. Not one shares a template.">二十个世界，没有一个是同一套模板。</h3><p data-zh="← 拖动 / 滚动 · 点击放大样板 →" data-en="← drag / scroll · click to enlarge →">← 拖动 / 滚动 · 点击放大样板 →</p></div>
-  <div class="wall" id="wall" tabindex="0" aria-label="风格样板截图"></div>
+  <div class="orbit rv" id="orbit">
+    <div class="ohead"><div><b class="pix">24 / 24 · 360° · DRAG</b><h3 data-zh="二十四个世界，<br>转一圈，没有一个重样。" data-en="Twenty-four worlds.<br>Spin it. None repeats.">二十四个世界，<br>转一圈，没有一个重样。</h3></div>
+      <div class="onav"><button type="button" id="oPrev" aria-label="上一个世界">←</button><button type="button" id="oNext" aria-label="下一个世界">→</button></div></div>
+    <div class="drum" id="drum" tabindex="0" role="listbox" aria-label="24 个风格世界全景转盘，左右键切换，回车放大"><div class="ring" id="ring"></div></div>
+    <div class="ocap" aria-live="polite"><span class="on" id="oNum">01</span><div><b id="oName">报纸头版</b><i id="oEn">BROADSHEET GAZETTE</i><p id="oWorld"></p></div><em id="oNew" hidden>NEW · 5.3</em></div>
+    <div class="oticks" id="oTicks" aria-hidden="true"></div>
+    <p class="ohint pix" data-zh="拖动 / 滑动 / ← → 转动 · 点正面放大 · 开拟音听咔哒声" data-en="drag / swipe / ← → to spin · click front to enlarge · foley on for detents">拖动 / 滑动 / ← → 转动 · 点正面放大 · 开拟音听咔哒声</p>
+  </div>
 
   <div class="flow"><h3 class="rv" data-zh="它是怎么逼 AI 做出好看页面的" data-en="How it forces an agent to make something beautiful">它是怎么逼 AI 做出好看页面的</h3>
-    <div class="step rv"><b>01</b><h4 data-zh="自主定风" data-en="Choose by fit">自主定风</h4><p data-zh="先看 20 个风格世界的 <code>best_for</code> 与 <code>avoid_for</code> 按契合度定风；不确定时先画出 2–4 张真实内容草图交给你拍板。<code>choose.mjs</code>" data-en="Picks by subject fit across 20 worlds; when unsure, builds 2–4 real-content candidate sketches for you to pick. <code>choose.mjs</code>">先看 20 个风格世界的 <code>best_for</code> 与 <code>avoid_for</code> 按契合度定风；不确定时先画出 2–4 张真实内容草图交给你拍板。<code>choose.mjs</code></p></div>
+    <div class="step rv"><b>01</b><h4 data-zh="自主定风" data-en="Choose by fit">自主定风</h4><p data-zh="先看 24 个风格世界的 <code>best_for</code> 与 <code>avoid_for</code> 按契合度定风；不确定时先画出 2–4 张真实内容草图交给你拍板。<code>choose.mjs</code>" data-en="Picks by subject fit across 24 worlds; when unsure, builds 2–4 real-content candidate sketches for you to pick. <code>choose.mjs</code>">先看 24 个风格世界的 <code>best_for</code> 与 <code>avoid_for</code> 按契合度定风；不确定时先画出 2–4 张真实内容草图交给你拍板。<code>choose.mjs</code></p></div>
     <div class="step rv"><b>02</b><h4 data-zh="先写一句概念" data-en="One-line concept">先写一句概念</h4><p data-zh="“这页是给谁做的什么，签名时刻是什么”——不允许描述任何样板。<code>deal.mjs</code>" data-en="“This page is ___ for ___; its signature moment is ___” — no specimen allowed in the sentence. <code>deal.mjs</code>">“这页是给谁做的什么，签名时刻是什么”——不允许描述任何样板。<code>deal.mjs</code></p></div>
     <div class="step rv"><b>03</b><h4 data-zh="物理动效与零素材拟音" data-en="Tactile physics &amp; procedural foley">物理动效与零素材拟音</h4><p data-zh="内置线性叠加弹簧、纯 2D SDF 折射玻璃、C² 不透明换卡与纯 Web Audio 材质拟音，动效与当前风格世界同材质。" data-en="Ships interruptible superposition springs, Canvas 2D SDF glass, opaque C² card swaps and zero-asset Web Audio foley matched to the chosen world.">内置线性叠加弹簧、纯 2D SDF 折射玻璃、C² 不透明换卡与纯 Web Audio 材质拟音，动效与当前风格世界同材质。</p></div>
     <div class="step rv"><b>04</b><h4 data-zh="手机 + 电脑真浏览器预览" data-en="Real-browser preview, phone + desktop">手机 + 电脑真浏览器预览</h4><p data-zh="<code>qa.mjs</code> 断网渲染 390px 与 1440px、用 <code>elementsFromPoint</code> 捉拿遮挡/裁切/空白页；没过检结束钩子不放行。" data-en="<code>qa.mjs</code> renders offline at 390px &amp; 1440px and catches overlap, clipping and blank pages via <code>elementsFromPoint</code>."><code>qa.mjs</code> 断网渲染 390px 与 1440px、用 <code>elementsFromPoint</code> 捉拿遮挡/裁切/空白页；没过检结束钩子不放行。</p></div>
@@ -512,12 +609,12 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
   <p class="sub rv" style="color:var(--mut);max-width:50ch" data-zh="BotHive 与 Taste Engine 均完全开源，零订阅费、零云端锁定。" data-en="Both projects are fully open source — no subscription, no cloud lock-in.">BotHive 与 Taste Engine 均完全开源，零订阅费、零云端锁定。</p>
   <div class="cmd rv"><code>npx skills add https://github.com/cxc1344/taste-engine --skill "taste-engine"</code><button type="button" class="cp" data-zh="复制命令" data-en="Copy">复制命令</button></div>
   <div class="links rv">
-    <a href="https://github.com/cxc1344/BotHive/releases" target="_blank" rel="noopener"><strong><span data-zh="下载 BotHive v0.7.2 安装包" data-en="Download BotHive v0.7.2">下载 BotHive v0.7.2 安装包</span><i>↗</i></strong><span data-zh="Android 8.0+ · GPL-2.0 开源发行版" data-en="Android 8.0+ · GPL-2.0 release">Android 8.0+ · GPL-2.0 开源发行版</span></a>
+    <a href="https://github.com/cxc1344/BotHive/releases" target="_blank" rel="noopener"><strong><span data-zh="下载 BotHive v0.8.2 安装包" data-en="Download BotHive v0.8.2">下载 BotHive v0.8.2 安装包</span><i>↗</i></strong><span data-zh="Android 8.0+ · GPL-2.0 开源发行版" data-en="Android 8.0+ · GPL-2.0 release">Android 8.0+ · GPL-2.0 开源发行版</span></a>
     <a href="https://github.com/cxc1344/BotHive" target="_blank" rel="noopener"><strong><span data-zh="浏览 BotHive 开源仓库" data-en="Browse the BotHive repo">浏览 BotHive 开源仓库</span><i>↗</i></strong><span>Kotlin + Jetpack Compose + AGSL</span></a>
     <a href="https://v.douyin.com/Dtgrk9T-x6o/" target="_blank" rel="noopener"><strong><span data-zh="关注开发者橙C诚的抖音" data-en="Follow the dev on Douyin">关注开发者橙C诚的抖音</span><i>↗</i></strong><span data-zh="实机演示与版本更新日记" data-en="Live demos &amp; release diaries">实机演示与版本更新日记</span></a>
   </div>
 </div>
-<footer><span>橙C诚 · BotHive v0.7.2 &amp; Taste Engine v5.2</span><span>cxc1344.github.io © 2026</span></footer></section>
+<footer><span>橙C诚 · BotHive v0.8.2 &amp; Taste Engine v5.3.1</span><span>cxc1344.github.io © 2026</span></footer></section>
 </main>
 
 <dialog id="pal" aria-label="命令面板"><input id="pIn" placeholder="输入命令或搜索页面… / Type a command…" aria-label="命令"><ul id="pList" role="listbox"></ul></dialog>
@@ -659,7 +756,7 @@ function drawPhoneBackdrop(){
   pgBgCtx.fillStyle='rgba(246,239,220,0.88)';pgBgCtx.font='800 38px "Geist",sans-serif';pgBgCtx.textAlign='center';
   pgBgCtx.fillText('AGSL',pgW/2,pgH*.34);
   pgBgCtx.font='700 22px "JetBrains Mono",monospace';pgBgCtx.fillText('TIR · 16-TAP',pgW/2,pgH*.46);
-  pgBgCtx.fillText('v0.7.2',pgW/2,pgH*.56);
+  pgBgCtx.fillText('v0.8.2',pgW/2,pgH*.56);
 }
 drawPhoneBackdrop();
 const pgSrc=pgBgCtx.getImageData(0,0,pgW,pgH).data;
@@ -1108,15 +1205,104 @@ const STYLES=[
   {id:"liquid-glass-ios27",name:"液态玻璃",en:"Liquid Glass iOS 27",world:"天气 App：真实折射的玻璃浮在清晰的海报式黄昏之上",set:"可拖动玻璃透镜 + 清晨/黄昏/深夜拨盘重新着色整个扁平场景",sig:["位移贴图折射","SDF 透镜","扁平色带场景","零 CSS 渐变"]},
   {id:"cockpit-dense",name:"驾驶舱高密度",en:"Cockpit Dense",world:"机场运控塔：每个像素都在传达信息",set:"分段仪表 + 形状编码状态（圆/三角/菱形）+ 吸顶表头",sig:["等宽数字","分段仪表","形状编码状态","1px 栅线"]},
   {id:"field-notes-botanical",name:"植物手账",en:"Field Notes Botanical",world:"博物学者的野外笔记本",set:"SVG 花枝生长动画 + 胶带 + 斜放的拍立得",sig:["手写批注字体","胶带","横线本","描边生长"]},
-  {id:"klein-monolith",name:"克莱因单色",en:"Klein Monolith",world:"只用一种蓝的空间装置工作室",set:"巨字被视口裁切 + 滚动视差白圆 + 满屏色墙",sig:["克莱因蓝","巨型字(>=180px)","反色顶栏","整面色块"]}
+  {id:"klein-monolith",name:"克莱因单色",en:"Klein Monolith",world:"只用一种蓝的空间装置工作室",set:"巨字被视口裁切 + 滚动视差白圆 + 满屏色墙",sig:["克莱因蓝","巨型字(>=180px)","反色顶栏","整面色块"]},
+  {"id": "ink-guofeng", "name": "国风水墨", "en": "Ink Guofeng", "world": "一间徽州墨坊：青绿山水、长卷徐徐展开、毛笔当场写字", "set": "Canvas 毛笔书写（沿 SVG 路径取点，刷毛随机缺墨 = 飞白）+ 程序化山水 + 滚动横向展开的长卷", "sig": ["毛笔笔锋模拟", "刷毛飞白", "程序化山峦", "朱砂印"]},
+  {"id": "hardware-synth", "name": "硬件合成器", "en": "Hardware Synth", "world": "页面本身是一台口袋合成器：注塑面板、丝印标注、会吸附刻度的旋钮、能发声的步进序列器", "set": "真能转的旋钮 + WebAudio 序列器 + 示波器（LCD 显示真实波形）", "sig": ["可转动旋钮", "刻度吸附", "实时示波器", "塑料面板"]},
+  {"id": "papercut-depth", "name": "剪纸层叠", "en": "Papercut Depth", "world": "万物都是剪刀剪出来的彩纸，一层压一层，景深只来自真实的纸影", "set": "五层剪刀山水 + 沿边锯齿 die-cut 纸页 + 穿孔车票", "sig": ["纸影", "剪切边", "多层视差", "纸色变量"]},
+  {"id": "arcade-crt", "name": "街机 CRT", "en": "Arcade CRT", "world": "页面是一台街机：凸面 CRT、扫描线、一个真能玩的像素小游戏（没人玩时自动演示）", "set": "画布 8-bit 精灵游戏（吸引模式自动演示，按键/触摸即开始）", "sig": ["CRT 扫描线", "像素精灵", "逐帧动画", "像素字体"]},
+  {"id": "kinetic-type-wall", "name": "动态字墙", "en": "Kinetic Type Wall", "world": "没有一张图：页面是一面巨型字母墙，字母躲开你的指针，跑马灯随滚动速度倾斜", "set": "逐字母磁性躲闪 + 滚速倾斜的双向跑马灯 + 可编辑字体测试器", "sig": ["磁性字母", "滚速跑马灯", "在线测试器", "柠檬绿"]},
+  {"id": "dunhuang-mural", "name": "敦煌壁画", "en": "Dunhuang Mural", "world": "莫高窟的一面墙：斑驳剥落的泥壁、石头研磨的矿物色、飞天只以飘带出现", "set": "Canvas 飞天飘带：多条 verlet 丝带锚在缓慢漂移的点上，受风与指针推开，矿物色填充 + 土色描边", "sig": ["矿物色变量", "飞天飘带（verlet）", "泥壁颗粒/剥落", "拱形佛龛"]},
+  {"id": "art-deco-gilded", "name": "装饰艺术·鎏金", "en": "Art Deco Gilded", "world": "1929 年外滩的爵士酒廊：墨绿漆面、鎏金细线、扇形日芒、阶梯式门框", "set": "SVG 日芒扇面：33 根鎏金扇骨 + 三道半圆光环，从中心依次 rotate 展开，像打开一面漆屏", "sig": ["日芒扇面", "鎏金变量", "阶梯切角", "超宽字距大写"]},
+  {"id": "swiss-international", "name": "瑞士国际主义", "en": "Swiss International", "world": "Müller-Brockmann 的海报桌：12 栏网格、一种信号红、大量不印刷的白", "set": "可显示的 12 栏网格（按 G / 按钮切换）+ 滚动刻度：左缘红条量出阅读进度，固定角标读出当前章节号", "sig": ["12 栏网格", "信号红变量", "可显示网格线", "等宽数字"]},
+  {"id": "hk-neon-night", "name": "港风霓虹", "en": "HK Neon Night", "world": "凌晨一点雨后的旺角：一排垂下来的竖招牌，灯管倒映在湿马路上", "set": "垂挂霓虹招牌通电 + 湿路面倒影（镜像克隆 + 模糊 + feDisplacementMap 涟漪）+ Canvas 彩色雨丝", "sig": ["描边灯管字", "霓虹变量", "湿路面倒影", "雨丝 canvas"]}
 ];
-const wall=$('#wall');
-wall.innerHTML=STYLES.map((s,i)=>`<button class="shot" type="button" data-i="${i}"><div class="im"><img loading="lazy" decoding="async" src="assets/shots/${s.id}.webp" alt="${s.en}" width="960" height="600"></div><b><span>${s.name}</span><i>${s.en}</i></b><span>${s.world}</span></button>`).join('');
-const lb=$('#lb');let moved=0,down=null;
-wall.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down={x:e.clientX,l:wall.scrollLeft};moved=0;wall.classList.add('drag')});
-addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;moved=Math.max(moved,Math.abs(dx));wall.scrollLeft=down.l-dx});
-addEventListener('pointerup',()=>{down=null;wall.classList.remove('drag')});
-wall.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b||moved>6)return;SFX.play('tick');const s=STYLES[+b.dataset.i];$('#lbImg').src='assets/shots/'+s.id+'.webp';$('#lbImg').alt=s.en;$('#lbEn').textContent=s.en+' · '+s.id;$('#lbName').textContent=s.name;$('#lbWorld').textContent=s.world;$('#lbSet').textContent='★ '+s.set;$('#lbSig').innerHTML=s.sig.map(x=>`<i>${x}</i>`).join('');lb.showModal()});
+const ORDER=["broadsheet-gazette", "neo-brutal-pop", "mainframe-terminal", "riso-overprint", "washi-sumi", "maison-noir", "darkroom-filmstrip", "warm-editorial-calm", "bauhaus-construct", "blueprint-draft", "clay-toybox", "liquid-glass-ios27", "cockpit-dense", "field-notes-botanical", "klein-monolith", "ink-guofeng", "hardware-synth", "papercut-depth", "arcade-crt", "kinetic-type-wall", "dunhuang-mural", "art-deco-gilded", "swiss-international", "hk-neon-night"];STYLES.sort((p,q)=>ORDER.indexOf(p.id)-ORDER.indexOf(q.id));
+const NEWS=new Set(['dunhuang-mural','art-deco-gilded','swiss-international','hk-neon-night']);
+const lb=$('#lb');
+function openLB(s){SFX.play('tick');$('#lbImg').src='assets/shots/'+s.id+'.webp';$('#lbImg').alt=s.en;$('#lbEn').textContent=s.en+' · '+s.id;$('#lbName').textContent=s.name;$('#lbWorld').textContent=s.world;$('#lbSet').textContent='★ '+s.set;$('#lbSig').innerHTML=s.sig.map(x=>`<i>${x}</i>`).join('');lb.showModal()}
+/* ---------- 9. 24-WORLD CYCLORAMA (inertia + spring detents + foley tick) ---------- */
+(()=>{
+  const drum=$('#drum'),ring=$('#ring'),N=STYLES.length,STEP=360/N;
+  ring.innerHTML=STYLES.map((s,i)=>`<button class="panel${NEWS.has(s.id)?' new':''}" type="button" role="option" style="--i:${i}" data-i="${i}" aria-label="${String(i+1).padStart(2,'0')} ${s.name} ${s.en}"><img src="assets/shots/sm/${s.id}.webp" alt="" width="640" height="400" decoding="async"${i<5||i>N-4?'':' loading="lazy"'}></button>`).join('');
+  drum.insertAdjacentHTML('beforeend','<div class="floor"></div>');
+  const panels=$$('.panel',ring),ticks=$('#oTicks');
+  ticks.innerHTML=STYLES.map(s=>`<i${NEWS.has(s.id)?' class="n"':''}></i>`).join('');const tk=$$('i',ticks);
+  let R=1000;
+  const size=()=>{const w=ring.offsetWidth;R=w/(2*Math.tan(Math.PI/N));ring.style.setProperty('--r',R.toFixed(1)+'px')};
+  size();addEventListener('resize',size);
+  let lastAuto=0,a=0,v=0,target=null,front=-1,drag=null,moved=0,last=performance.now(),idleAt=performance.now(),vis=false,raf=0;
+  const mod=(n,m)=>((n%m)+m)%m;
+  function caption(i){const s=STYLES[i];$('#oNum').textContent=String(i+1).padStart(2,'0');$('#oName').textContent=s.name;$('#oEn').textContent=s.en;$('#oWorld').textContent=s.world;$('#oNew').hidden=!NEWS.has(s.id);
+    tk.forEach((t,j)=>t.classList.toggle('on',j===i));panels.forEach((p,j)=>{p.classList.toggle('front',j===i);p.setAttribute('aria-selected',String(j===i))})}
+  function paint(){
+    ring.style.transform=`translateZ(${(-R).toFixed(1)}px) rotateY(${a.toFixed(3)}deg)`;
+    for(let i=0;i<N;i++){let d=mod(i*STEP+a+180,360)-180,ad=Math.abs(d);const p=panels[i];
+      if(ad>100){if(p.style.visibility!=='hidden')p.style.visibility='hidden';continue}
+      if(p.style.visibility)p.style.visibility='';p.style.opacity=Math.pow(clamp(1-ad/100,0,1),1.1).toFixed(3)}
+    const f=mod(Math.round(-a/STEP),N);if(f!==front){if(front>=0)SFX.play('tick');front=f;caption(f)}
+  }
+  function goTo(i,auto){const cur=-a/STEP;let k=Math.round(cur);let diff=mod(i-k+N/2,N)-N/2;target=-(k+diff)*STEP;v=0;if(!auto)idleAt=performance.now();if(RM){a=target;target=null;paint()}else kick()}
+  function step(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!drag){
+      if(target!==null){const k=160,c=2*Math.sqrt(k)*.82;const acc=-k*(a-target)-c*v;v+=acc*dt;a+=v*dt;if(Math.abs(a-target)<.02&&Math.abs(v)<.05){a=target;v=0;target=null}}
+      else if(Math.abs(v)>6){a+=v*dt;v*=Math.pow(.18,dt)}
+      else if(Math.abs(v)>0){target=Math.round(a/STEP)*STEP}
+      else if(!RM&&now-idleAt>3500&&now-lastAuto>2600){lastAuto=now;goTo(mod(front+1,N),true)}
+    }
+    paint();
+    if(vis&&(drag||target!==null||Math.abs(v)>0))kick();else if(vis)setTimeout(()=>{if(vis)kick()},400);
+  }
+  function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(drum);
+  drum.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a,t:performance.now(),lx:e.clientX,lt:performance.now(),vx:0,axis:null,id:e.pointerId};moved=0;target=null;v=0});
+  addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.axis&&Math.hypot(dx,dy)>6){drag.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';if(drag.axis==='x'){drum.classList.add('drag');try{drum.setPointerCapture(drag.id)}catch(_){}}}
+    if(drag.axis!=='x')return;moved=Math.max(moved,Math.abs(dx));const k=.11*(innerWidth<860?1.5:1);a=drag.a+dx*k;
+    const now=performance.now(),dt=Math.max(1,now-drag.lt);drag.vx=lerp(drag.vx,(e.clientX-drag.lx)/dt*1000*k,.5);drag.lx=e.clientX;drag.lt=now;idleAt=now;kick()});
+  const up=e=>{if(!drag||(e&&e.pointerId!==drag.id))return;const was=drag;drag=null;drum.classList.remove('drag');idleAt=performance.now();
+    if(was.axis==='x'){v=clamp(was.vx,-900,900);if(Math.abs(v)<=6)target=Math.round(a/STEP)*STEP;if(RM){a=Math.round(a/STEP)*STEP;v=0;target=null;paint()}else kick()}};
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  drum.addEventListener('click',e=>{if(moved>6)return;const p=e.target.closest('.panel');if(!p)return;const i=+p.dataset.i;if(i===front)openLB(STYLES[i]);else goTo(i)});
+  drum.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goTo(mod(front+1,N))}else if(e.key==='ArrowLeft'){e.preventDefault();goTo(mod(front-1,N))}else if(e.key==='Enter'||e.key===' '){e.preventDefault();openLB(STYLES[front])}});
+  $('#oNext').onclick=()=>goTo(mod(front+1,N));$('#oPrev').onclick=()=>goTo(mod(front-1,N));
+  drum.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();target=null;a-=e.deltaX*.08;v=0;idleAt=performance.now();clearTimeout(drum._w);drum._w=setTimeout(()=>{target=Math.round(a/STEP)*STEP;kick()},120);kick()}},{passive:false});
+  paint();
+})();
+
+/* ---------- 9b. v5.3 SOUND WORLDS (zero-asset, plays only on tap) ---------- */
+(()=>{
+  let c=null,bus=null,cur=null;
+  const ac=()=>{if(!c){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;c=new AC();const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;bus=c.createGain();bus.gain.value=.55;bus.connect(comp);comp.connect(c.destination)}if(c.state==='suspended')c.resume();return c};
+  const noiseBuf=len=>{const b=c.createBuffer(1,Math.floor(c.sampleRate*len),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+  function osc(type,f,t0,dur,peak,out=bus,att=.005){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(peak,t0+att);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+dur+.05);return o}
+  function burst(t0,dur,freq,q,peak,type='bandpass'){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=noiseBuf(dur+.02);f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(peak,t0+.002);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f);f.connect(g);g.connect(bus);s.start(t0);s.stop(t0+dur+.02)}
+  const SND={
+    neon(t){const hum=c.createGain();hum.gain.setValueAtTime(.0001,t);hum.gain.linearRampToValueAtTime(.09,t+.25);hum.gain.setValueAtTime(.09,t+1.6);hum.gain.exponentialRampToValueAtTime(.0001,t+2.1);
+      const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;lp.connect(hum);hum.connect(bus);
+      [100,200,300].forEach((f,k)=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;const g=c.createGain();g.gain.value=[.6,.25,.12][k];o.connect(g);g.connect(lp);o.start(t);o.stop(t+2.2)});
+      [0.18,0.5,0.74,1.02,1.3].forEach((d,k)=>{for(let j=0;j<3;j++)burst(t+d+j*.028,.02,3800+k*300,3,.16);osc('sine',1900+k*120,t+d+.08,.18,.05)});return 2200},
+    deco(t){const vib=c.createGain();vib.connect(bus);const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=5.6;lg.gain.value=.35;lfo.connect(lg);lg.connect(vib.gain);vib.gain.value=.65;lfo.start(t);lfo.stop(t+3);
+      [311.13,392,466.16,587.33,698.46,932.33].forEach((f,k)=>{const t0=t+k*.13;osc('sine',f,t0,1.6,.16,vib,.003);osc('sine',f*4,t0,.25,.03,vib,.002);osc('sine',f*2.76,t0,.4,.02,vib,.002)});return 2600},
+    swiss(t){const click=(t0,p)=>{burst(t0,.012,5200*p,1.4,.3,'highpass');osc('triangle',2400*p,t0,.035,.14);osc('square',180*p,t0+.004,.05,.05)};click(t,1);click(t+.11,.82);
+      for(let k=0;k<7;k++){const t0=t+.45+k*.085;burst(t0,.018,2600,2.2,.17);osc('sine',900-k*40,t0,.03,.05)}osc('sine',660,t+1.1,.3,.07);return 1500},
+    silk(t){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=noiseBuf(2.4);f.type='bandpass';f.Q.value=1.6;f.frequency.setValueAtTime(380,t);f.frequency.exponentialRampToValueAtTime(1400,t+1.1);f.frequency.exponentialRampToValueAtTime(500,t+2.2);
+      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+2.3);s.connect(f);f.connect(g);g.connect(bus);s.start(t);s.stop(t+2.4);
+      [523.25,587.33,659.25,783.99,880].forEach((fq,k)=>{const t0=t+.3+k*.27;osc('sine',fq,t0,1.4,.12,bus,.002);osc('sine',fq*2.76,t0,.5,.035,bus,.002);osc('sine',fq*5.4,t0,.2,.015,bus,.001)});return 2600}
+  };
+  $$('.sw .play').forEach(b=>b.addEventListener('click',()=>{const x=ac();if(!x)return;const kind=b.closest('.sw').dataset.snd;
+    if(cur){cur.b.classList.remove('on');clearTimeout(cur.t)}const ms=SND[kind](x.currentTime+.02);b.classList.add('on');cur={b,t:setTimeout(()=>{b.classList.remove('on');cur=null},ms)}}));
+})();
+
+/* ---------- 9c. BOOT REEL (once per session, skippable, small window = no large-area flashing) ---------- */
+(()=>{const boot=$('#boot');let seen=false;try{seen=sessionStorage.getItem('boot10')==='1'}catch(_){}if(RM||seen){boot.remove();return}
+  const ims=STYLES.map(s=>{const im=new Image();im.decoding='async';im.src='assets/shots/sm/'+s.id+'.webp';return im});
+  const ready=Promise.race([Promise.all(ims.map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,900))]);
+  let done=false;
+  const end=()=>{if(done)return;done=true;try{sessionStorage.setItem('boot10','1')}catch(_){}boot.classList.add('out');setTimeout(()=>boot.remove(),720)};
+  $('#bSkip').onclick=end;boot.addEventListener('pointerdown',end);
+  ready.then(()=>{if(done)return;let i=0;const n=STYLES.length,tick=()=>{if(done)return;const s=STYLES[i];$('#bImg').src=ims[i].src;$('#bNum').textContent=String(i+1).padStart(2,'0');$('#bName').textContent=s.en;i++;
+    if(i<n)setTimeout(tick,i<4?150:i>n-4?180:62);else setTimeout(()=>{$('#bName').textContent='taste-engine × BotHive';setTimeout(end,380)},260)};tick()});
+})();
 $('#lbX').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 
 /* ---------- 10. PLAIN-TALK DECODER (UPGRADED WITH v5.2 PHYSICS & FOLEY) ---------- */
