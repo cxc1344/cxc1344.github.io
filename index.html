@@ -4,11 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>橙C诚 · 独立开源工作室</title>
-<meta name="description" content="橙C诚的个人开源工作室：BotHive v0.8.2 安卓多 Bot 协作中枢与 Taste Engine v5.2 物理动效与反 AI 味审美引擎。">
+<meta name="description" content="橙C诚的独立开源工作室：BotHive 安卓多智能体协作中枢，Taste Engine v5.5.0 原创网页设计与浏览器实测。">
 <meta name="theme-color" content="#0e0b06">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/taste-loom.css">
+<script src="js/taste-loom.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* Hive Ledger v9 — One cohesive world: obsidian + amber + pixel geometry, Chapter 02 flips to archival paper.
@@ -410,43 +412,96 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
 @media (max-width:520px){.sgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.play.on .eq i{animation:none;scale:1 .8}.oticks i{transition:none}#boot{display:none!important}}
 </style>
+<link rel="stylesheet" href="css/homepage.css">
+<script src="js/homepage.js" defer></script>
 </head>
-<body>
-<div id="boot" aria-hidden="true"><div class="bwin"><img id="bImg" alt=""></div><div class="bmeta"><b id="bNum">01</b><span>/ 24</span><i id="bName">taste-engine</i></div><button type="button" id="bSkip">跳过 / SKIP</button></div>
-<nav class="rail" aria-label="章节">
-  <a href="#top" aria-label="橙C诚 首页"><img class="logo" src="assets/bothive-logo.svg" alt=""></a>
-  <nav>
-    <a href="#top" data-sec="top" data-zh="00 工作室" data-en="00 Studio">00 工作室</a>
-    <a href="#bothive" data-sec="bothive">01 BotHive</a>
-    <a href="#taste" data-sec="taste">02 Taste</a>
-    <a href="#get" data-sec="get" data-zh="03 获取" data-en="03 Get">03 获取</a>
-  </nav>
-  <div class="prog" aria-hidden="true"><i></i></div>
-</nav>
-
-<div class="tools">
-  <button class="sfx" id="sfxBtn" type="button" aria-pressed="false" data-zh="🔇 拟音" data-en="🔇 Foley">🔇 拟音</button>
-  <button class="kb" id="openPal" type="button" aria-label="命令面板">⌘K</button>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中</button>/<button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-  <a href="https://github.com/cxc1344" target="_blank" rel="noopener">GitHub ↗</a>
-</div>
-
-<main>
-<section class="hero" id="top">
-  <canvas id="bee" aria-label="由像素组成的蜜蜂 Bix，划过会散开，点击产生脉冲" role="img"></canvas>
-  <div class="top">
-    <div class="eyebrow"><span data-zh="独立开源工作室 · 移动端智能体与设计工程" data-en="Indie open-source studio · mobile agents &amp; design engineering">独立开源工作室 · 移动端智能体与设计工程</span></div>
-    <h1 data-zh="两个开源项目，<br>一只<em>像素蜂</em>。" data-en="Two open-source tools.<br>One <em>pixel bee</em>.">两个开源项目，<br>一只<em>像素蜂</em>。</h1>
-    <p class="lead" data-zh="这里是橙C诚的开源主页：BotHive 把 AI 团队装进安卓手机，Taste Engine v5.3.1 教编程助手做出有物理手感与真实审美的界面。" data-en="Home of two projects by 橙C诚: BotHive puts an AI team in your Android phone; Taste Engine v5.3.1 gives coding agents real craft &amp; tactile physics.">这里是橙C诚的开源主页：BotHive 把 AI 团队装进安卓手机，Taste Engine v5.3.1 教编程助手做出有物理手感与真实审美的界面。</p>
+<body class="studio-index">
+<dialog id="boot" class="studio-reel" aria-label="工作室放映 / Studio reel">
+  <p class="studio-mono reel-label" data-zh="工作室放映" data-en="Studio reel">工作室放映</p>
+  <div class="bwin"><img id="bImg" alt="" width="640" height="400"></div>
+  <div class="bmeta"><b id="bNum">01</b><span>/ <span id="bTotal">29</span></span><i id="bName">Taste Engine</i></div>
+  <button type="button" id="bSkip" data-zh="关闭" data-en="Close">关闭</button>
+</dialog>
+<a class="studio-skip" href="#top" data-zh="跳到主要内容" data-en="Skip to main content">跳到主要内容</a>
+<header class="studio-chrome">
+  <div class="studio-width rail">
+    <a class="studio-brand" href="#top" aria-label="橙C诚 首页">
+      <span class="studio-mark"><img src="assets/bothive-logo.svg" width="32" height="27" alt=""></span>
+      <span><b>橙C诚</b><span class="studio-handle">CXC1344</span></span>
+    </a>
+    <nav aria-label="章节 / Sections">
+      <a class="on" href="#top" data-sec="top" aria-current="location" data-zh="工作室" data-en="Studio">工作室</a>
+      <a href="#bothive" data-sec="bothive">BotHive</a>
+      <a href="#taste" data-sec="taste">Taste Engine</a>
+      <a href="#get" data-sec="get" data-zh="下载" data-en="Get">下载</a>
+    </nav>
+    <div class="tools">
+      <button class="sfx" id="sfxBtn" type="button" aria-pressed="false" data-zh="拟音：关" data-en="Sound off">拟音：关</button>
+      <button class="kb" id="openPal" type="button" aria-label="命令面板 / Command palette" title="Command palette">⌘K</button>
+      <div class="lang" role="group" aria-label="Language / 语言"><button type="button" data-lang="zh" aria-pressed="true" aria-label="简体中文">中</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+      <a class="studio-repo" href="https://github.com/cxc1344" target="_blank" rel="noopener" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+    </div>
   </div>
-  <div class="hint"><i></i><span data-zh="划过打散 · 点击脉冲 · 顶部开启拟音" data-en="move to scatter · click to pulse · toggle foley above">划过打散 · 点击脉冲 · 顶部开启拟音</span></div>
-  <div class="doors">
-    <a class="door" href="#bothive"><b>01 · Android · GPL-2.0 · v0.8.2</b><h2>BotHive <i>↓</i></h2><p data-zh="个人智能体中枢 — 多 Bot 协作、本地 Ubuntu 沙箱、AI 独立浏览器" data-en="Personal agent hub — multi-bot teams, on-device Ubuntu sandbox, AI browser">个人智能体中枢 — 多 Bot 协作、本地 Ubuntu 沙箱、AI 独立浏览器</p></a>
-    <a class="door" href="#taste"><b>02 · Agent Skill · MIT · v5.3.1</b><h2>Taste Engine <i>↓</i></h2><p data-zh="自主审美引擎 — 24 个风格世界 · SDF 玻璃折射 · 零素材物理拟音" data-en="Autonomous taste engine — 24 style worlds · SDF glass refraction · zero-asset foley">自主审美引擎 — 24 个风格世界 · SDF 玻璃折射 · 零素材物理拟音</p></a>
+  <div class="studio-progress prog" aria-hidden="true"><i></i></div>
+</header>
+<main id="studio-main">
+<section class="studio-front" id="top" tabindex="-1" aria-label="橙C诚 · 独立开源工作室">
+  <div class="studio-width studio-assembly">
+    <div class="studio-intro">
+      <p class="studio-overline studio-mono"><span></span><span data-zh="独立开源工作室" data-en="Independent open-source studio">独立开源工作室</span></p>
+      <h1 class="studio-title"><span>橙</span><em>C</em><span>诚</span></h1>
+      <p class="studio-statement" data-zh="两个开源项目，一只像素蜂。" data-en="Two open-source projects. One pixel bee.">两个开源项目，一只像素蜂。</p>
+      <p class="studio-copy" data-zh="BotHive 把一支 AI 团队装进安卓手机。Taste Engine 帮编程助手做出更有判断力的设计。" data-en="BotHive puts an AI team in your Android phone. Taste Engine helps coding agents make better design decisions.">BotHive 把一支 AI 团队装进安卓手机。Taste Engine 帮编程助手做出更有判断力的设计。</p>
+      <p class="studio-credentials studio-mono"><span>OPEN SOURCE</span><span>ANDROID + DESIGN</span></p>
+    </div>
+    <figure class="bix-module">
+      <figcaption class="bix-bezel">
+        <span><b>Bix</b><span class="studio-mono" data-zh="立体拆解台" data-en="Interactive teardown">立体拆解台</span></span>
+        <button class="bix-scan studio-mono" id="bix-scan" type="button" aria-pressed="false"><svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.25" d="M9 2 16 6v6l-7 4-7-4V6Zm0 8v6m7-10-7 4-7-4m7-4v6"/></svg><span data-zh="线框透视" data-en="Wireframe">线框透视</span></button>
+      </figcaption>
+      <div class="bix-view" aria-describedby="bix-instruction">
+        <span class="bix-inset" aria-hidden="true"></span>
+        <img id="bix-fallback" src="assets/bothive-logo.svg" width="52" height="44" alt="">
+        <canvas id="bee" role="img" aria-label="立体像素蜂 Bix / Bix, a voxel bee"></canvas>
+        <span class="bix-coordinate studio-mono" aria-hidden="true">BIX / 01</span>
+        <div class="bix-calls" aria-hidden="true">
+          <span class="bix-call-wing" data-zh="银翼" data-en="WINGS">银翼</span>
+          <span class="bix-call-shell" data-zh="蜜金外壳" data-en="GOLD SHELL">蜜金外壳</span>
+          <span class="bix-call-frame" data-zh="石墨骨架" data-en="GRAPHITE CORE">石墨骨架</span>
+        </div>
+      </div>
+      <div class="bix-console">
+        <div class="bix-scrub">
+          <div class="bix-readline">
+            <label id="bix-instruction" for="bix-travel" data-zh="滑动拆开像素蜂" data-en="Drag to take Bix apart">滑动拆开像素蜂</label>
+            <output class="studio-mono" id="bix-percent" for="bix-travel" aria-hidden="true">0%</output>
+          </div>
+          <input id="bix-travel" type="range" min="0" max="100" step="1" value="0" aria-valuetext="0% / 完整">
+        </div>
+        <button class="bix-trigger" type="button" id="bix-pulse"><span aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5M8 10h4m-2-2v4" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="bix-action-text" data-zh="拆开 Bix" data-en="Open Bix">拆开 Bix</span></button>
+      </div>
+      <span class="studio-sr" id="bix-status" role="status" aria-live="polite"></span>
+    </figure>
+    <div class="studio-work">
+      <div class="studio-index-heading">
+        <h2 data-zh="开源项目" data-en="The projects">开源项目</h2>
+        <button id="openReel" type="button" data-zh="播放风格短片" data-en="Play style reel">播放风格短片</button>
+      </div>
+      <div class="studio-joint">
+        <a class="studio-piece studio-piece-hive" href="#bothive">
+          <div class="studio-piece-index studio-mono"><span>01</span><span>ANDROID&nbsp; / &nbsp;GPL-2.0</span></div>
+          <p class="studio-piece-name">BotHive</p>
+          <p class="studio-piece-text" data-zh="多 Bot 协作、本地 Ubuntu 沙箱与独立浏览器。" data-en="Multi-bot teams, an on-device Ubuntu sandbox, and a dedicated browser.">多 Bot 协作、本地 Ubuntu 沙箱与独立浏览器。</p>
+        </a>
+        <a class="studio-piece studio-piece-taste" href="#taste">
+          <div class="studio-piece-index studio-mono"><span>02</span><span>AGENT SKILL&nbsp; / &nbsp;MIT</span></div>
+          <p class="studio-piece-name">Taste Engine</p>
+          <p class="studio-piece-text" data-zh="v5.5.0 · 29 个风格世界，从原创构图到浏览器实测。" data-en="v5.5.0 · 29 design worlds, from original layouts to live browser checks.">v5.5.0 · 29 个风格世界，从原创构图到浏览器实测。</p>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
-
-<div class="tape" aria-hidden="true"><div><span>ANDROID 8.0+</span><b>GPL-2.0</b><span>·</span><b>MIT</b><span>·</span>KOTLIN<span>·</span>JETPACK COMPOSE<span>·</span>AGSL<span>·</span><b>24 STYLE WORLDS</b><span>·</span><b>SDF OPTICAL GLASS</b><span>·</span>C² CARD SWAP<span>·</span>WEB AUDIO FOLEY<span>·</span>UBUNTU 24.04<span>·</span><span>ANDROID 8.0+</span><b>GPL-2.0</b><span>·</span><b>MIT</b><span>·</span>KOTLIN<span>·</span>JETPACK COMPOSE<span>·</span>AGSL<span>·</span><b>24 STYLE WORLDS</b><span>·</span><b>SDF OPTICAL GLASS</b><span>·</span>C² CARD SWAP<span>·</span>WEB AUDIO FOLEY<span>·</span>UBUNTU 24.04</div></div>
 
 <!-- 01 BOTHIVE -->
 <section class="bh" id="bothive"><div class="wrap">
@@ -494,15 +549,75 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
 
 <!-- 02 TASTE ENGINE -->
 <section class="te" id="taste"><div class="stair" aria-hidden="true" id="stair"></div><div class="wrap">
-  <div class="eyebrow rv">02 / Taste Engine · v5.3.1 · Agent Skill · MIT</div>
-  <h2 class="big rv" data-zh="彻底告别 <em>AI 模板味</em>。" data-en="Goodbye, <em>AI-template</em> look.">彻底告别 <em>AI 模板味</em>。</h2>
-  <p class="sub rv" data-zh="面向 Claude Code、Cursor、Codex、Antigravity 的自主审美引擎：24 个真正不同的风格世界、可打断线性叠加物理弹簧、零 WebGL 的 2D SDF 液态玻璃折射、C² 不透明绕尾换卡、零素材 Web Audio 拟音，以及结束前必须在真浏览器里同时过手机与电脑的预览。" data-en="An autonomous taste skill for Claude Code, Cursor, Codex &amp; Antigravity: 24 genuinely different style worlds, interruptible superposition springs, zero-WebGL Canvas 2D SDF optical refraction, opaque C² card-swap orbits, procedural Web Audio foley, and mandatory phone + desktop real-browser QA.">面向 Claude Code、Cursor、Codex、Antigravity 的自主审美引擎：24 个真正不同的风格世界、可打断线性叠加物理弹簧、零 WebGL 的 2D SDF 液态玻璃折射、C² 不透明绕尾换卡、零素材 Web Audio 拟音，以及结束前必须在真浏览器里同时过手机与电脑的预览。</p>
+  <div class="eyebrow rv">02 / Taste Engine · v5.5.0 · Agent Skill · MIT</div>
+  <h2 class="big rv" data-zh="不只换色。<br><em>换个世界。</em>" data-en="Not a recolour.<br><em>A different world.</em>">不只换色。<br><em>换个世界。</em></h2>
+  <p class="sub rv" data-zh="给编程助手的一套开源设计技能。先给真实内容选一个风格世界，再把配色、排版、材质与交互做成一体。完工前，在四种屏幕宽度上实测动效与关键操作。" data-en="An open-source design skill for coding agents. Choose a design world that fits the content, then build its type, materials and interactions as one. Before shipping, check layout, motion and the main action in a real browser at four widths.">给编程助手的一套开源设计技能。先给真实内容选一个风格世界，再把配色、排版、材质与交互做成一体。完工前，在四种屏幕宽度上实测动效与关键操作。</p>
   <div class="cmd rv"><code id="cmdTxt">npx skills add https://github.com/cxc1344/taste-engine --skill "taste-engine"</code><button type="button" id="copyBtn" data-zh="复制命令" data-en="Copy">复制命令</button></div>
+  <div class="taste-links">
+    <a href="#loom" data-zh="立刻拉开布样" data-en="Reveal the live swatch">立刻拉开布样</a>
+    <a href="https://github.com/cxc1344/taste-engine/tree/325f84e07a248b557e47c46db2dfaf101ee8674e" target="_blank" rel="noopener" data-zh="查看 v5.5.0 源码" data-en="See the v5.5.0 source">查看 v5.5.0 源码</a>
+  </div>
+  <article id="loom" aria-labelledby="loom-title">
+    <div class="loom-ticket">
+      <b>V5.5.0 / Loom Selvedge</b>
+      <span data-zh="交互实证" data-en="INTERACTION PROOF">交互实证</span>
+      <a href="https://github.com/cxc1344/taste-engine/blob/325f84e07a248b557e47c46db2dfaf101ee8674e/assets/styles/loom-selvedge.html" target="_blank" rel="noopener" data-zh="看样本源码" data-en="Specimen source">看样本源码</a>
+    </div>
+    <div class="loom-lead">
+      <h3 id="loom-title" data-zh="一组纱，<span>三种织法。</span>" data-en="Same yarn.<br><span>Three weaves.</span>">一组纱，<span>三种织法。</span></h3>
+      <p data-zh="这是第 29 个世界「经纬织场」。把同一组赭红经纱与靛蓝纬纱重新交织，看微距布面与组织图一起变化。" data-en="World 29 is a working loom. Reorder the same red warp and indigo weft, then see the cloth and the weave draft update together.">这是第 29 个世界「经纬织场」。把同一组赭红经纱与靛蓝纬纱重新交织，看微距布面与组织图一起变化。</p>
+    </div>
+    <div class="loom-board">
+      <figure class="loom-fabric">
+        <div class="loom-bed">
+          <canvas width="640" height="350" role="img" data-weft-cloth aria-label="斜纹织物微距画面"></canvas>
+          <canvas data-loom-compare hidden aria-hidden="true"></canvas>
+          <div class="loom-split" hidden aria-hidden="true"><span data-compare-a>01 / 平纹</span><span data-compare-b>02 / 斜纹</span><i></i></div>
+          <canvas data-loom-cover hidden aria-hidden="true"></canvas>
+        </div>
+        <div class="loom-scrub" hidden>
+          <label for="loom-scrubber" id="loom-scrub-label" data-zh="拖动对照两种织法" data-en="Drag to reveal the difference">拖动对照两种织法</label>
+          <input type="range" id="loom-scrubber" min="0" max="100" value="50">
+        </div>
+        <span class="loom-ruler" aria-hidden="true"></span>
+        <figcaption data-selvedge>
+          <span data-zh="微距布样 / 布边" data-en="MACRO SWATCH / SELVEDGE">微距布样 / 布边</span>
+          <span id="loom-state" data-loom-state>02 / 斜纹</span>
+        </figcaption>
+      </figure>
+      <div class="loom-inspector">
+        <span class="loom-label" data-zh="切换织法" data-en="Change the weave">切换织法</span>
+        <div class="loom-patterns" role="group" aria-label="选择织法">
+          <button type="button" data-loom-weave="plain" aria-pressed="false" data-zh="平纹" data-en="Plain">平纹</button>
+          <button type="button" data-loom-weave="twill" aria-pressed="true" data-zh="斜纹" data-en="Twill">斜纹</button>
+          <button type="button" data-loom-weave="satin" aria-pressed="false" data-zh="缎纹" data-en="Satin">缎纹</button>
+        </div>
+        <div class="loom-read">
+          <svg class="loom-draft" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4" width="105" height="105" data-weave-draft role="img" aria-label="斜纹经纬组织图"></svg>
+          <div>
+            <div class="loom-legend">
+              <span><b aria-hidden="true"></b><span data-zh="经在上" data-en="Warp on top">经在上</span></span>
+              <span><b aria-hidden="true"></b><span data-zh="纬在上" data-en="Weft on top">纬在上</span></span>
+            </div>
+            <p class="loom-scale" data-loom-spec>4 × 4 · 2 / 2</p>
+            <output class="loom-note" data-loom-note role="status">两上两下，逐行错一格。浮线连出一道斜纹。</output>
+          </div>
+        </div>
+        <button class="loom-install" type="button" data-loom-install data-zh="装进 Codex · 复制命令" data-en="Use in Codex · copy command">装进 Codex · 复制命令</button>
+        <p class="loom-copy-status" role="status"></p>
+        <noscript><p data-zh="启用 JavaScript 后可切换织法。" data-en="Enable JavaScript to compare weaves.">启用 JavaScript 后可切换织法。</p></noscript>
+      </div>
+    </div>
+    <div class="loom-footnote">
+      <span data-zh="布面与组织图由同一组交错规则生成" data-en="The swatch and draft share one crossing rule">布面与组织图由同一组交错规则生成</span>
+      <span data-zh="程序织物 / 非实拍" data-en="Procedural cloth / not a photograph">程序织物 / 非实拍</span>
+    </div>
+  </article>
   <div class="metrics rv" id="metrics">
-    <div><b data-count="24">24</b><span data-zh="个风格世界<br>不是换色换字" data-en="style worlds<br>not recolours">个风格世界<br>不是换色换字</span></div>
-    <div><b data-count="80">80</b><span data-zh="条大白话<br>转译成工程规范" data-en="plain-talk rules<br>→ engineering specs">条大白话<br>转译成工程规范</span></div>
-    <div><b data-count="6">6</b><span data-zh="条铁律<br>含原创性与双端预览" data-en="laws incl.<br>originality &amp; dual preview">条铁律<br>含原创性与双端预览</span></div>
-    <div><b data-count="0">0</b><span data-zh="外部字体/音频依赖<br>断网也能满血跑" data-en="remote font/audio deps<br>100% offline-safe">外部字体/音频依赖<br>断网也能满血跑</span></div>
+    <div><b data-count="29">29</b><span data-zh="个风格世界<br>各有可运行样本" data-en="Design worlds<br>With runnable specimens">个风格世界<br>各有可运行样本</span></div>
+    <div><b data-count="84">84</b><span data-zh="条大白话<br>转译成工程规范" data-en="Plain-talk rules<br>Mapped to engineering specs">条大白话<br>转译成工程规范</span></div>
+    <div><b data-count="4">4</b><span data-zh="种验收宽度<br>含减弱动效" data-en="Test widths<br>With reduced-motion checks">种验收宽度<br>含减弱动效</span></div>
+    <div><b data-count="0">0</b><span data-zh="外部字体或音频依赖<br>支持离线验收" data-en="Remote font or audio dependencies<br>Offline-ready QA">外部字体或音频依赖<br>支持离线验收</span></div>
   </div>
   <div class="sounds" id="sounds">
     <div class="shead rv"><div class="eyebrow" data-zh="v5.3 新增 · 四个会出声的世界" data-en="New in v5.3 · four worlds that make sound">v5.3 新增 · 四个会出声的世界</div>
@@ -581,23 +696,30 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
   </div>
 
   <div class="orbit rv" id="orbit">
-    <div class="ohead"><div><b class="pix">24 / 24 · 360° · DRAG</b><h3 data-zh="二十四个世界，<br>转一圈，没有一个重样。" data-en="Twenty-four worlds.<br>Spin it. None repeats.">二十四个世界，<br>转一圈，没有一个重样。</h3></div>
+    <div class="ohead"><div><b class="pix" data-zh="29 个世界 / 360°" data-en="29 worlds / 360°">29 个世界 / 360°</b><h3 data-zh="转一圈，<br>没有一个重样。" data-en="29 distinct worlds.<br>Spin to explore.">转一圈，<br>没有一个重样。</h3></div>
       <div class="onav"><button type="button" id="oPrev" aria-label="上一个世界">←</button><button type="button" id="oNext" aria-label="下一个世界">→</button></div></div>
-    <div class="drum" id="drum" tabindex="0" role="listbox" aria-label="24 个风格世界全景转盘，左右键切换，回车放大"><div class="ring" id="ring"></div></div>
-    <div class="ocap" aria-live="polite"><span class="on" id="oNum">01</span><div><b id="oName">报纸头版</b><i id="oEn">BROADSHEET GAZETTE</i><p id="oWorld"></p></div><em id="oNew" hidden>NEW · 5.3</em></div>
+    <div class="world-jump" role="group" aria-label="新版风格快速跳转">
+      <button type="button" data-world-jump="abyssal-bloom" data-zh="深海冷光" data-en="Abyssal Bloom">深海冷光</button>
+      <button type="button" data-world-jump="chrome-knot" data-zh="液态铬" data-en="Chrome Knot">液态铬</button>
+      <button type="button" data-world-jump="contour-trail" data-zh="等高线地形" data-en="Contour Trail">等高线地形</button>
+      <button type="button" data-world-jump="celadon-kiln" data-zh="宋瓷开片" data-en="Celadon Kiln">宋瓷开片</button>
+      <button type="button" data-world-jump="loom-selvedge" data-zh="经纬织场" data-en="Loom Selvedge">经纬织场</button>
+    </div>
+    <div class="drum" id="drum" tabindex="0" role="listbox" aria-label="29 个风格世界全景转盘，左右键切换，回车放大"><div class="ring" id="ring"></div></div>
+    <div class="ocap" aria-live="polite"><span class="on" id="oNum">01</span><div><b id="oName">报纸头版</b><i id="oEn">BROADSHEET GAZETTE</i><p id="oWorld"></p></div><em id="oNew" hidden>V5.5</em></div>
     <div class="oticks" id="oTicks" aria-hidden="true"></div>
     <p class="ohint pix" data-zh="拖动 / 滑动 / ← → 转动 · 点正面放大 · 开拟音听咔哒声" data-en="drag / swipe / ← → to spin · click front to enlarge · foley on for detents">拖动 / 滑动 / ← → 转动 · 点正面放大 · 开拟音听咔哒声</p>
   </div>
 
   <div class="flow"><h3 class="rv" data-zh="它是怎么逼 AI 做出好看页面的" data-en="How it forces an agent to make something beautiful">它是怎么逼 AI 做出好看页面的</h3>
-    <div class="step rv"><b>01</b><h4 data-zh="自主定风" data-en="Choose by fit">自主定风</h4><p data-zh="先看 24 个风格世界的 <code>best_for</code> 与 <code>avoid_for</code> 按契合度定风；不确定时先画出 2–4 张真实内容草图交给你拍板。<code>choose.mjs</code>" data-en="Picks by subject fit across 24 worlds; when unsure, builds 2–4 real-content candidate sketches for you to pick. <code>choose.mjs</code>">先看 24 个风格世界的 <code>best_for</code> 与 <code>avoid_for</code> 按契合度定风；不确定时先画出 2–4 张真实内容草图交给你拍板。<code>choose.mjs</code></p></div>
+    <div class="step rv"><b>01</b><h4 data-zh="自主定风" data-en="Choose by fit">自主定风</h4><p data-zh="先看 29 个风格世界的 <code>best_for</code> 与 <code>avoid_for</code> 按契合度定风；不确定时先画出 2–4 张真实内容草图交给你拍板。<code>choose.mjs</code>" data-en="Picks by subject fit across 29 worlds; when unsure, builds 2–4 real-content candidate sketches for you to pick. <code>choose.mjs</code>">先看 29 个风格世界的 <code>best_for</code> 与 <code>avoid_for</code> 按契合度定风；不确定时先画出 2–4 张真实内容草图交给你拍板。<code>choose.mjs</code></p></div>
     <div class="step rv"><b>02</b><h4 data-zh="先写一句概念" data-en="One-line concept">先写一句概念</h4><p data-zh="“这页是给谁做的什么，签名时刻是什么”——不允许描述任何样板。<code>deal.mjs</code>" data-en="“This page is ___ for ___; its signature moment is ___” — no specimen allowed in the sentence. <code>deal.mjs</code>">“这页是给谁做的什么，签名时刻是什么”——不允许描述任何样板。<code>deal.mjs</code></p></div>
     <div class="step rv"><b>03</b><h4 data-zh="物理动效与零素材拟音" data-en="Tactile physics &amp; procedural foley">物理动效与零素材拟音</h4><p data-zh="内置线性叠加弹簧、纯 2D SDF 折射玻璃、C² 不透明换卡与纯 Web Audio 材质拟音，动效与当前风格世界同材质。" data-en="Ships interruptible superposition springs, Canvas 2D SDF glass, opaque C² card swaps and zero-asset Web Audio foley matched to the chosen world.">内置线性叠加弹簧、纯 2D SDF 折射玻璃、C² 不透明换卡与纯 Web Audio 材质拟音，动效与当前风格世界同材质。</p></div>
-    <div class="step rv"><b>04</b><h4 data-zh="手机 + 电脑真浏览器预览" data-en="Real-browser preview, phone + desktop">手机 + 电脑真浏览器预览</h4><p data-zh="<code>qa.mjs</code> 断网渲染 390px 与 1440px、用 <code>elementsFromPoint</code> 捉拿遮挡/裁切/空白页；没过检结束钩子不放行。" data-en="<code>qa.mjs</code> renders offline at 390px &amp; 1440px and catches overlap, clipping and blank pages via <code>elementsFromPoint</code>."><code>qa.mjs</code> 断网渲染 390px 与 1440px、用 <code>elementsFromPoint</code> 捉拿遮挡/裁切/空白页；没过检结束钩子不放行。</p></div>
+    <div class="step rv"><b>04</b><h4 data-zh="四宽度浏览器实测" data-en="Real-browser checks at four widths">四宽度浏览器实测</h4><p data-zh="<code>qa.mjs</code> 在 360、390、768 和 1440px 断网验收布局与减弱动效；声明关键操作前后的预期变化，检查真实结果。" data-en="<code>qa.mjs</code> checks layout and reduced motion offline at 360, 390, 768 and 1440px, and runs before/after assertions for declared interactions."><code>qa.mjs</code> 在 360、390、768 和 1440px 断网验收布局与减弱动效；声明关键操作前后的预期变化，检查真实结果。</p></div>
     <div class="step rv"><b>05</b><h4 data-zh="三道硬核门禁" data-en="Three strict gates">三道硬核门禁</h4><p data-zh="<code>style-check</code> 风格结构 · <code>diverge</code> 防照抄原创性 · <code>slop-check</code> 反 AI 味与合成器级动画审计。" data-en="<code>style-check</code> style structure · <code>diverge</code> originality · <code>slop-check</code> anti-slop &amp; compositor-only motion audit."><code>style-check</code> 风格结构 · <code>diverge</code> 防照抄原创性 · <code>slop-check</code> 反 AI 味与合成器级动画审计。</p></div>
   </div>
 
-  <div class="dec"><h3 class="rv" data-zh="大白话实时解码器（80 条库）" data-en="Plain-talk decoder (80 rules)">大白话实时解码器（80 条库）</h3>
+  <div class="dec"><h3 class="rv" data-zh="大白话实时解码器" data-en="Plain-talk decoder">大白话实时解码器</h3>
     <div class="decbox rv"><input id="dIn" value="想要果冻感连点不卡顿，还要2D玻璃折射和拟音" aria-label="输入大白话"><div class="chips" id="dChips"></div><div class="dout" id="dOut"></div></div>
   </div>
 </div></section>
@@ -618,7 +740,7 @@ dialog::backdrop{background:rgb(8 6 2 / .82);backdrop-filter:blur(6px)}
 </main>
 
 <dialog id="pal" aria-label="命令面板"><input id="pIn" placeholder="输入命令或搜索页面… / Type a command…" aria-label="命令"><ul id="pList" role="listbox"></ul></dialog>
-<dialog id="lb"><div class="box"><img id="lbImg" alt=""><div class="t"><span class="en" id="lbEn"></span><h3 id="lbName"></h3><p id="lbWorld"></p><p id="lbSet"></p><div class="sg" id="lbSig"></div><button class="x" type="button" id="lbX">关闭 / Close · Esc</button></div></div></dialog>
+<dialog id="lb" aria-labelledby="lbName"><div class="box"><img id="lbImg" alt=""><div class="t"><span class="en" id="lbEn"></span><h3 id="lbName"></h3><p id="lbWorld"></p><p id="lbSet"></p><div class="sg" id="lbSig"></div><a id="lbSpecimen" class="taste-specimen-link" hidden rel="noopener" target="_blank"></a><button class="x" type="button" id="lbX">关闭 / Close · Esc</button></div></div></dialog>
 
 <script>
 (()=>{
@@ -660,7 +782,7 @@ const SFX=(()=>{
   return {
     get enabled(){return on},
     toggle(){on=!on;const b=$('#sfxBtn');b.setAttribute('aria-pressed',String(on));
-      b.dataset.zh=on?'🔊 拟音':'🔇 拟音';b.dataset.en=on?'🔊 Foley':'🔇 Foley';
+      b.dataset.zh=on?'拟音：开':'拟音：关';b.dataset.en=on?'Sound on':'Sound off';
       b.textContent=lang==='zh'?b.dataset.zh:b.dataset.en;if(on){ensure();this.play('glass')}return on},
     play(kind){if(!on)return;const c=ensure();if(!c)return;const t=c.currentTime;
       if(kind==='tick'){tone(c,t,.024,'sine',520,210,.09);noise(c,t,.01,2600,2.2,.04)}
@@ -675,6 +797,7 @@ const SFX=(()=>{
   };
 })();
 $('#sfxBtn').addEventListener('click',()=>SFX.toggle());
+document.addEventListener('studio:bix-pulse',()=>SFX.play('pulse'));
 
 /* ---------- 2. ANALYTICAL LINEAR-SUPERPOSITION SPRING ---------- */
 function springEval(dt,stiff=340,damp=24,mass=1){
@@ -714,7 +837,7 @@ $$('.lang button').forEach(b=>b.addEventListener('click',()=>{SFX.play('tick');s
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*65+'ms';io.observe(e)});
 const secs=['top','bothive','taste','get'].map(id=>document.getElementById(id));
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.rail nav a').forEach(a=>a.classList.toggle('on',a.dataset.sec===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>so.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.rail nav a').forEach(a=>{const active=a.dataset.sec===e.target.id;a.classList.toggle('on',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>so.observe(s));
 let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const m=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--p',(m>0?scrollY/m:0).toFixed(4))})},{passive:true});
 {const st=$('#stair');for(let i=0;i<24;i++){const b=document.createElement('i');b.style.height=(((i*7)%5)+1)*9+'px';st.appendChild(b)}}
 
@@ -1214,26 +1337,35 @@ const STYLES=[
   {"id": "dunhuang-mural", "name": "敦煌壁画", "en": "Dunhuang Mural", "world": "莫高窟的一面墙：斑驳剥落的泥壁、石头研磨的矿物色、飞天只以飘带出现", "set": "Canvas 飞天飘带：多条 verlet 丝带锚在缓慢漂移的点上，受风与指针推开，矿物色填充 + 土色描边", "sig": ["矿物色变量", "飞天飘带（verlet）", "泥壁颗粒/剥落", "拱形佛龛"]},
   {"id": "art-deco-gilded", "name": "装饰艺术·鎏金", "en": "Art Deco Gilded", "world": "1929 年外滩的爵士酒廊：墨绿漆面、鎏金细线、扇形日芒、阶梯式门框", "set": "SVG 日芒扇面：33 根鎏金扇骨 + 三道半圆光环，从中心依次 rotate 展开，像打开一面漆屏", "sig": ["日芒扇面", "鎏金变量", "阶梯切角", "超宽字距大写"]},
   {"id": "swiss-international", "name": "瑞士国际主义", "en": "Swiss International", "world": "Müller-Brockmann 的海报桌：12 栏网格、一种信号红、大量不印刷的白", "set": "可显示的 12 栏网格（按 G / 按钮切换）+ 滚动刻度：左缘红条量出阅读进度，固定角标读出当前章节号", "sig": ["12 栏网格", "信号红变量", "可显示网格线", "等宽数字"]},
-  {"id": "hk-neon-night", "name": "港风霓虹", "en": "HK Neon Night", "world": "凌晨一点雨后的旺角：一排垂下来的竖招牌，灯管倒映在湿马路上", "set": "垂挂霓虹招牌通电 + 湿路面倒影（镜像克隆 + 模糊 + feDisplacementMap 涟漪）+ Canvas 彩色雨丝", "sig": ["描边灯管字", "霓虹变量", "湿路面倒影", "雨丝 canvas"]}
+  {"id": "hk-neon-night", "name": "港风霓虹", "en": "HK Neon Night", "world": "凌晨一点雨后的旺角：一排垂下来的竖招牌，灯管倒映在湿马路上", "set": "垂挂霓虹招牌通电 + 湿路面倒影（镜像克隆 + 模糊 + feDisplacementMap 涟漪）+ Canvas 彩色雨丝", "sig": ["描边灯管字", "霓虹变量", "湿路面倒影", "雨丝 canvas"]},
+  {"id":"abyssal-bloom","name":"深海冷光","en":"Abyssal Bloom","world":"隔着深海观察窗看一束生物冷光，让黑暗成为留白","set":"以曲线织出半透明组织，叠色发光受光强调节","sig":["冷光叠色","分层微光曲线","斜体衬线标题","光学调节器"],"worldEn":"A deep-sea specimen wall: delicate luminous filaments dwell in the dark.","setEn":"Change their brightness to compare the same colony under different light.","release":"5.4","source":"assets/styles/abyssal-bloom.html"},
+  {"id":"chrome-knot","name":"液态铬","en":"Chrome Knot","world":"千禧年的唱片封套，镜面雕塑压住巨大的斜体字标","set":"曲面法线采样棚灯环境条，转动时高光滑过轮廓","sig":["压缩斜切标题","深度缓冲或曲面反射","指针旋转","可选材质","可变金属材质"],"worldEn":"A single metal sculpture under a fixed set of studio lights.","setEn":"Rotate the geometry and change its finish without moving the lights.","release":"5.4","source":"assets/styles/chrome-knot.html"},
+  {"id":"contour-trail","name":"等高线地形","en":"Contour Trail","world":"摊开的山径图，沿剖面读出自己在山里的位置","set":"沿线采样高程场，剖面指针和地图落点同步","sig":["高程或等高线","海拔剖面","距离读数","里程滑轨"],"worldEn":"One fictional mountain route, read as both terrain and a profile.","setEn":"Scrub the route to move the position and elevation markers together.","release":"5.4","source":"assets/styles/contour-trail.html"},
+  {"id":"celadon-kiln","name":"宋瓷开片","en":"Celadon Kiln","world":"光从侧窗照进展柜，近看釉层里的冰裂纹","set":"沿曲面铺设两级开片纹，切换釉色对照反光","sig":["釉色层","裂纹或釉面纹理","纵向馆签","釉样切换"],"worldEn":"A ceramic archive of one form and multiple glaze finishes.","setEn":"Compare crackle, tint and highlights while the vessel stays in place.","release":"5.4","source":"assets/styles/celadon-kiln.html"},
+  {"id":"loom-selvedge","name":"经纬织场","en":"Loom Selvedge","world":"现代织物工坊的布样档案，一页展示如何用相同经纬纱织出不同组织","set":"真实经纬上下关系控制的可换织法微距布样，与一张由同一矩阵生成的组织图联动","sig":["布幅与独立布边","同源经纬穿插","联动布样组织图","交互触发的梭口揭示"],"worldEn":"A textile archive: different weaves made from the same warp and weft.","setEn":"Switch the crossing pattern and see the cloth and its draft change together.","release":"5.5","source":"assets/styles/loom-selvedge.html"},
 ];
-const ORDER=["broadsheet-gazette", "neo-brutal-pop", "mainframe-terminal", "riso-overprint", "washi-sumi", "maison-noir", "darkroom-filmstrip", "warm-editorial-calm", "bauhaus-construct", "blueprint-draft", "clay-toybox", "liquid-glass-ios27", "cockpit-dense", "field-notes-botanical", "klein-monolith", "ink-guofeng", "hardware-synth", "papercut-depth", "arcade-crt", "kinetic-type-wall", "dunhuang-mural", "art-deco-gilded", "swiss-international", "hk-neon-night"];STYLES.sort((p,q)=>ORDER.indexOf(p.id)-ORDER.indexOf(q.id));
-const NEWS=new Set(['dunhuang-mural','art-deco-gilded','swiss-international','hk-neon-night']);
+const ORDER=["broadsheet-gazette", "neo-brutal-pop", "mainframe-terminal", "riso-overprint", "washi-sumi", "maison-noir", "darkroom-filmstrip", "warm-editorial-calm", "bauhaus-construct", "blueprint-draft", "clay-toybox", "liquid-glass-ios27", "cockpit-dense", "field-notes-botanical", "klein-monolith", "ink-guofeng", "hardware-synth", "papercut-depth", "arcade-crt", "kinetic-type-wall", "dunhuang-mural", "art-deco-gilded", "swiss-international", "hk-neon-night", "abyssal-bloom", "chrome-knot", "contour-trail", "celadon-kiln", "loom-selvedge"];STYLES.sort((p,q)=>ORDER.indexOf(p.id)-ORDER.indexOf(q.id));
+const newWorld=s=>Boolean(s.release);
 const lb=$('#lb');
-function openLB(s){SFX.play('tick');$('#lbImg').src='assets/shots/'+s.id+'.webp';$('#lbImg').alt=s.en;$('#lbEn').textContent=s.en+' · '+s.id;$('#lbName').textContent=s.name;$('#lbWorld').textContent=s.world;$('#lbSet').textContent='★ '+s.set;$('#lbSig').innerHTML=s.sig.map(x=>`<i>${x}</i>`).join('');lb.showModal()}
-/* ---------- 9. 24-WORLD CYCLORAMA (inertia + spring detents + foley tick) ---------- */
+function openLB(s){SFX.play('tick');$('#lbImg').src='assets/shots/'+s.id+'.webp';$('#lbImg').alt=s.en;$('#lbEn').textContent=s.en+' · '+s.id;const inEnglish=lang==='en'&&s.worldEn;$('#lbName').textContent=inEnglish?s.en:s.name;$('#lbWorld').textContent=inEnglish?s.worldEn:s.world;$('#lbSet').textContent='★ '+(inEnglish?s.setEn:s.set);$('#lbSig').innerHTML=s.sig.map(x=>`<i>${x}</i>`).join('');const source=$('#lbSpecimen');source.hidden=!s.source;if(s.source){source.href='https://github.com/cxc1344/taste-engine/blob/325f84e07a248b557e47c46db2dfaf101ee8674e/'+s.source;source.textContent=lang==='en'?'View runnable specimen source':'查看可运行样本源码'}lb.showModal()}
+/* ---------- 9. 29-WORLD CYCLORAMA (inertia + spring detents + foley tick) ---------- */
 (()=>{
   const drum=$('#drum'),ring=$('#ring'),N=STYLES.length,STEP=360/N;
-  ring.innerHTML=STYLES.map((s,i)=>`<button class="panel${NEWS.has(s.id)?' new':''}" type="button" role="option" style="--i:${i}" data-i="${i}" aria-label="${String(i+1).padStart(2,'0')} ${s.name} ${s.en}"><img src="assets/shots/sm/${s.id}.webp" alt="" width="640" height="400" decoding="async"${i<5||i>N-4?'':' loading="lazy"'}></button>`).join('');
+  ring.style.setProperty('--world-step',STEP+'deg');
+  $('#oTicks').style.setProperty('--world-count',N);
+  ring.innerHTML=STYLES.map((s,i)=>`<button class="panel${newWorld(s)?' new':''}" type="button" role="option" style="--i:${i}" data-i="${i}" aria-label="${String(i+1).padStart(2,'0')} ${s.name} ${s.en}"><img src="assets/shots/sm/${s.id}.webp" alt="" width="640" height="400" decoding="async"${i<5||i>N-4?'':' loading="lazy"'}></button>`).join('');
   drum.insertAdjacentHTML('beforeend','<div class="floor"></div>');
   const panels=$$('.panel',ring),ticks=$('#oTicks');
-  ticks.innerHTML=STYLES.map(s=>`<i${NEWS.has(s.id)?' class="n"':''}></i>`).join('');const tk=$$('i',ticks);
+  ticks.innerHTML=STYLES.map(s=>`<i${newWorld(s)?' class="n"':''}></i>`).join('');const tk=$$('i',ticks);
   let R=1000;
   const size=()=>{const w=ring.offsetWidth;R=w/(2*Math.tan(Math.PI/N));ring.style.setProperty('--r',R.toFixed(1)+'px')};
-  size();addEventListener('resize',size);
-  let lastAuto=0,a=0,v=0,target=null,front=-1,drag=null,moved=0,last=performance.now(),idleAt=performance.now(),vis=false,raf=0;
+  size();addEventListener('resize',()=>{size();paint()});
+  let a=0,v=0,target=null,front=-1,drag=null,moved=0,last=performance.now(),vis=false,raf=0;
+  const shortcuts=$$('[data-world-jump]');
   const mod=(n,m)=>((n%m)+m)%m;
-  function caption(i){const s=STYLES[i];$('#oNum').textContent=String(i+1).padStart(2,'0');$('#oName').textContent=s.name;$('#oEn').textContent=s.en;$('#oWorld').textContent=s.world;$('#oNew').hidden=!NEWS.has(s.id);
-    tk.forEach((t,j)=>t.classList.toggle('on',j===i));panels.forEach((p,j)=>{p.classList.toggle('front',j===i);p.setAttribute('aria-selected',String(j===i))})}
+  function caption(i){const s=STYLES[i];$('#oNum').textContent=String(i+1).padStart(2,'0');$('#oName').textContent=lang==='en'&&s.worldEn?s.en:s.name;$('#oEn').textContent=s.en;$('#oWorld').textContent=lang==='en'&&s.worldEn?s.worldEn:s.world;$('#oNew').hidden=!newWorld(s);$('#oNew').textContent=s.release?'V'+s.release:'';
+    shortcuts.forEach(b=>b.setAttribute('aria-current',String(b.dataset.worldJump===s.id)));
+    tk.forEach((t,j)=>t.classList.toggle('on',j===i));panels.forEach((p,j)=>{p.classList.toggle('front',j===i);p.setAttribute('aria-selected',String(j===i));p.tabIndex=-1})}
   function paint(){
     ring.style.transform=`translateZ(${(-R).toFixed(1)}px) rotateY(${a.toFixed(3)}deg)`;
     for(let i=0;i<N;i++){let d=mod(i*STEP+a+180,360)-180,ad=Math.abs(d);const p=panels[i];
@@ -1241,16 +1373,15 @@ function openLB(s){SFX.play('tick');$('#lbImg').src='assets/shots/'+s.id+'.webp'
       if(p.style.visibility)p.style.visibility='';p.style.opacity=Math.pow(clamp(1-ad/100,0,1),1.1).toFixed(3)}
     const f=mod(Math.round(-a/STEP),N);if(f!==front){if(front>=0)SFX.play('tick');front=f;caption(f)}
   }
-  function goTo(i,auto){const cur=-a/STEP;let k=Math.round(cur);let diff=mod(i-k+N/2,N)-N/2;target=-(k+diff)*STEP;v=0;if(!auto)idleAt=performance.now();if(RM){a=target;target=null;paint()}else kick()}
+  function goTo(i){const cur=-a/STEP;let k=Math.round(cur);let diff=mod(i-k+N/2,N)-N/2;target=-(k+diff)*STEP;v=0;if(RM){a=target;target=null;paint()}else kick()}
   function step(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;
     if(!drag){
       if(target!==null){const k=160,c=2*Math.sqrt(k)*.82;const acc=-k*(a-target)-c*v;v+=acc*dt;a+=v*dt;if(Math.abs(a-target)<.02&&Math.abs(v)<.05){a=target;v=0;target=null}}
       else if(Math.abs(v)>6){a+=v*dt;v*=Math.pow(.18,dt)}
       else if(Math.abs(v)>0){target=Math.round(a/STEP)*STEP}
-      else if(!RM&&now-idleAt>3500&&now-lastAuto>2600){lastAuto=now;goTo(mod(front+1,N),true)}
     }
     paint();
-    if(vis&&(drag||target!==null||Math.abs(v)>0))kick();else if(vis)setTimeout(()=>{if(vis)kick()},400);
+    if(vis&&(drag||target!==null||Math.abs(v)>0))kick();
   }
   function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(drum);
@@ -1258,14 +1389,16 @@ function openLB(s){SFX.play('tick');$('#lbImg').src='assets/shots/'+s.id+'.webp'
   addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!drag.axis&&Math.hypot(dx,dy)>6){drag.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';if(drag.axis==='x'){drum.classList.add('drag');try{drum.setPointerCapture(drag.id)}catch(_){}}}
     if(drag.axis!=='x')return;moved=Math.max(moved,Math.abs(dx));const k=.11*(innerWidth<860?1.5:1);a=drag.a+dx*k;
-    const now=performance.now(),dt=Math.max(1,now-drag.lt);drag.vx=lerp(drag.vx,(e.clientX-drag.lx)/dt*1000*k,.5);drag.lx=e.clientX;drag.lt=now;idleAt=now;kick()});
-  const up=e=>{if(!drag||(e&&e.pointerId!==drag.id))return;const was=drag;drag=null;drum.classList.remove('drag');idleAt=performance.now();
+    const now=performance.now(),dt=Math.max(1,now-drag.lt);drag.vx=lerp(drag.vx,(e.clientX-drag.lx)/dt*1000*k,.5);drag.lx=e.clientX;drag.lt=now;kick()});
+  const up=e=>{if(!drag||(e&&e.pointerId!==drag.id))return;const was=drag;drag=null;drum.classList.remove('drag');
     if(was.axis==='x'){v=clamp(was.vx,-900,900);if(Math.abs(v)<=6)target=Math.round(a/STEP)*STEP;if(RM){a=Math.round(a/STEP)*STEP;v=0;target=null;paint()}else kick()}};
   addEventListener('pointerup',up);addEventListener('pointercancel',up);
   drum.addEventListener('click',e=>{if(moved>6)return;const p=e.target.closest('.panel');if(!p)return;const i=+p.dataset.i;if(i===front)openLB(STYLES[i]);else goTo(i)});
   drum.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goTo(mod(front+1,N))}else if(e.key==='ArrowLeft'){e.preventDefault();goTo(mod(front-1,N))}else if(e.key==='Enter'||e.key===' '){e.preventDefault();openLB(STYLES[front])}});
+  shortcuts.forEach(b=>b.addEventListener('click',()=>goTo(STYLES.findIndex(s=>s.id===b.dataset.worldJump))));
   $('#oNext').onclick=()=>goTo(mod(front+1,N));$('#oPrev').onclick=()=>goTo(mod(front-1,N));
-  drum.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();target=null;a-=e.deltaX*.08;v=0;idleAt=performance.now();clearTimeout(drum._w);drum._w=setTimeout(()=>{target=Math.round(a/STEP)*STEP;kick()},120);kick()}},{passive:false});
+  drum.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();target=null;a-=e.deltaX*.08;v=0;clearTimeout(drum._w);drum._w=setTimeout(()=>{target=Math.round(a/STEP)*STEP;kick()},120);kick()}},{passive:false});
+  new MutationObserver(()=>caption(front)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   paint();
 })();
 
@@ -1293,15 +1426,31 @@ function openLB(s){SFX.play('tick');$('#lbImg').src='assets/shots/'+s.id+'.webp'
     if(cur){cur.b.classList.remove('on');clearTimeout(cur.t)}const ms=SND[kind](x.currentTime+.02);b.classList.add('on');cur={b,t:setTimeout(()=>{b.classList.remove('on');cur=null},ms)}}));
 })();
 
-/* ---------- 9c. BOOT REEL (once per session, skippable, small window = no large-area flashing) ---------- */
-(()=>{const boot=$('#boot');let seen=false;try{seen=sessionStorage.getItem('boot10')==='1'}catch(_){}if(RM||seen){boot.remove();return}
-  const ims=STYLES.map(s=>{const im=new Image();im.decoding='async';im.src='assets/shots/sm/'+s.id+'.webp';return im});
-  const ready=Promise.race([Promise.all(ims.map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,900))]);
-  let done=false;
-  const end=()=>{if(done)return;done=true;try{sessionStorage.setItem('boot10','1')}catch(_){}boot.classList.add('out');setTimeout(()=>boot.remove(),720)};
-  $('#bSkip').onclick=end;boot.addEventListener('pointerdown',end);
-  ready.then(()=>{if(done)return;let i=0;const n=STYLES.length,tick=()=>{if(done)return;const s=STYLES[i];$('#bImg').src=ims[i].src;$('#bNum').textContent=String(i+1).padStart(2,'0');$('#bName').textContent=s.en;i++;
-    if(i<n)setTimeout(tick,i<4?150:i>n-4?180:62);else setTimeout(()=>{$('#bName').textContent='taste-engine × BotHive';setTimeout(end,380)},260)};tick()});
+/* ---------- 9c. OPT-IN PROJECT REEL ---------- */
+(()=>{
+  const reel=$('#boot'), dis=$('#bImg'), heading=$('#bName');
+  let tick=0, i=0;
+  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const close=()=>{if(reel.open)reel.close()};
+  function frame(){
+    if(!reel.open || !STYLES.length)return;
+    const style=STYLES[i];
+    dis.src='assets/shots/sm/'+style.id+'.webp';
+    heading.textContent=style.en;
+    $('#bNum').textContent=String(i+1).padStart(2,'0');
+    if(!reduced() && i<STYLES.length-1){i++;tick=setTimeout(frame,235)}
+  }
+  $('#bSkip').addEventListener('click',close);
+  reel.addEventListener('close',()=>clearTimeout(tick));
+  reel.addEventListener('click',e=>{if(e.target===reel)close()});
+  $('#openReel').addEventListener('click',()=>{
+    if(reel.open || !STYLES.length)return;
+    i=0;
+    $('#bTotal').textContent=String(STYLES.length);
+    reel.showModal();
+    frame();
+    $('#bSkip').focus();
+  });
 })();
 $('#lbX').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 
@@ -1331,7 +1480,7 @@ const go=id=>()=>{pal.close();SFX.play('tick');document.getElementById(id).scrol
 function buildPal(){const z=lang==='zh';items=[
   [z?'跳到 · 工作室':'Go to · Studio',go('top')],
   ['Go to · BotHive',go('bothive')],
-  ['Go to · Taste Engine v5.2',go('taste')],
+  ['Go to · Taste Engine v5.5.0',go('taste')],
   [z?'跳到 · 获取':'Go to · Get',go('get')],
   [z?(SFX.enabled?'关闭 Web Audio 拟音':'开启 Web Audio 拟音'):(SFX.enabled?'Mute Web Audio Foley':'Enable Web Audio Foley'),()=>{pal.close();SFX.toggle();buildPal()}],
   [z?'下载 BotHive APK':'Download BotHive APK',()=>open('https://github.com/cxc1344/BotHive/releases','_blank')],
@@ -1346,35 +1495,7 @@ const openPal=()=>{pIn.value='';sel=0;buildPal();pal.showModal();pIn.focus()};
 $('#openPal').onclick=openPal;pal.addEventListener('click',e=>{if(e.target===pal)pal.close()});
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.open?pal.close():openPal()}});
 
-/* ---------- 11. BIX PIXEL PARTICLE HERO (UPGRADED WITH VELOCITY SPARKS) ---------- */
-const cv=$('#bee'),cx=cv.getContext('2d');
-const SPR=[[28,26,52,44,'bg'],[46,44,16,4,'b'],[42,48,24,8,'b'],[46,56,16,4,'b'],[50,60,8,4,'b'],[42,48,24,4,'d'],[46,56,16,4,'d'],[42,44,4,4,'d'],[62,44,4,4,'d'],[34,40,12,4,'w'],[34,44,8,6,'w'],[62,40,12,4,'w'],[66,44,8,6,'w'],[48,36,4,6,'d'],[56,36,4,6,'d'],[47,32,4,4,'y'],[57,32,4,4,'y']];
-const COL={b:'#f7b928',d:'#4a3f26',w:'#bee8ea',y:'#ffd866'};
-const grid={};for(const [x,y,w,h,c] of SPR)for(let i=0;i<w/4;i++)for(let j=0;j<h/4;j++){const gx=(x-28)/4+i,gy=(y-26)/4+j;if(c==='bg')delete grid[gx+','+gy];else grid[gx+','+gy]=c}
-let P=[],W=0,H=0,dpr=1,ptr={x:-999,y:-999,on:false},vis=true,t0=performance.now(),raf=0,bw=0;
-function build(){dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;
-  const mob=W<860;bw=mob?Math.min(W*.74,H*.34*13/11):Math.min(W*.34,H*.66*13/11);const cell=bw/13,n=mob?4:5,ps=cell/n;const ox=mob?(W-bw)/2:W*.76-bw/2,oy=mob?H*.04+30:H*.44-(bw*11/13)/2;
-  const old=P;P=[];let k=0;for(const key in grid){const [gx,gy]=key.split(',').map(Number),c=grid[key];for(let a=0;a<n;a++)for(let b=0;b<n;b++){const tx=ox+gx*cell+a*ps,ty=oy+gy*cell+b*ps;const o=old[k++];
-    P.push({tx,ty,x:o?o.x:Math.random()*W,y:o?o.y:Math.random()*H*1.2-H*.1,vx:0,vy:0,c:COL[c],wing:c==='w',s:ps,d:Math.random()*460})}}}
-function frame(now){raf=0;if(!vis)return;const t=(now-t0)/1000,K=RM?1:.058,D=RM?0:.82;
-  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);const R=Math.max(90,W*.088),R2=R*R;
-  const by={};for(const p of P){let ty=p.ty;if(p.wing&&!RM)ty+=Math.sin(t*9+(p.tx>0?0:1))*bw*.012;
-    if(now-t0>p.d){p.vx+=(p.tx-p.x)*K;p.vy+=(ty-p.y)*K;}
-    if(ptr.on){const dx=p.x-ptr.x,dy=p.y-ptr.y,d2=dx*dx+dy*dy;if(d2<R2&&d2>1){const d=Math.sqrt(d2),f=(1-d/R)*2.3;p.vx+=dx/d*f*3.4;p.vy+=dy/d*f*3.4}}
-    p.vx*=D;p.vy*=D;if(RM){p.x=p.tx;p.y=ty}else{p.x+=p.vx;p.y+=p.vy}
-    const spd=Math.abs(p.vx)+Math.abs(p.vy);
-    const col=spd>10?'#bee8ea':spd>5?'#ffd866':p.c;
-    (by[col]||(by[col]=[])).push(p)}
-  for(const c in by){cx.fillStyle=c;cx.beginPath();for(const p of by[c]){cx.rect(Math.round(p.x),Math.round(p.y),Math.ceil(p.s),Math.ceil(p.s))}cx.fill()}
-  raf=requestAnimationFrame(frame)}
-function kick(){if(!raf&&vis)raf=requestAnimationFrame(frame)}
-const hero=$('#top');
-hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.on=true});
-hero.addEventListener('pointerleave',()=>{ptr.on=false});
-hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;SFX.play('pulse');const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(const p of P){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1,f=Math.max(0,1-d/(W*.38))*28;p.vx+=dx/d*f;p.vy+=dy/d*f}});
-new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(cv);
-new ResizeObserver(()=>{build();kick()}).observe(cv);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){kick();kickSwitch();kickPhoneGlass()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){kickSwitch();kickPhoneGlass()}});
 
 setLang(lang);renderOut();syncPillTarget(true);
 })();

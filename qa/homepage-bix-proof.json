@@ -1,0 +1,6 @@
+{
+  "label": "Keyboard opens Bix and updates the front-panel readout",
+  "action": { "type": "press", "selector": "#bix-pulse", "key": "Enter" },
+  "before": "0%",
+  "expect": { "selector": "#bix-percent", "state": "text", "value": "100%" }
+}

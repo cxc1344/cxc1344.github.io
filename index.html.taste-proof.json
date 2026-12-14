@@ -1,0 +1,6 @@
+{
+  "label": "Keyboard changes the visible weave draft from twill to plain",
+  "action": { "type": "press", "selector": "#loom button[data-loom-weave=plain]", "key": "Enter" },
+  "before": "twill",
+  "expect": { "selector": "#loom [data-weave-draft]", "state": "attribute", "name": "data-pattern", "value": "plain" }
+}
