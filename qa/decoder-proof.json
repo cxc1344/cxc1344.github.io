@@ -1,0 +1,15 @@
+{
+  "label": "Open the 84-rule index with the keyboard",
+  "action": {
+    "type": "press",
+    "selector": "#rulesToggle",
+    "key": "Enter"
+  },
+  "before": "false",
+  "expect": {
+    "selector": "#rulesToggle",
+    "state": "attribute",
+    "name": "aria-expanded",
+    "value": "true"
+  }
+}

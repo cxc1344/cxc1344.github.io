@@ -1,0 +1,15 @@
+{
+  "label": "Keyboard switches the Android demonstration to the memory view",
+  "action": {
+    "type": "press",
+    "selector": "[data-dock=\"2\"]",
+    "key": "Enter"
+  },
+  "before": "0",
+  "expect": {
+    "selector": "#phone",
+    "state": "attribute",
+    "name": "data-step",
+    "value": "5"
+  }
+}

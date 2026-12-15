@@ -1,0 +1,14 @@
+{
+  "label": "Right arrow advances the gallery to the next design",
+  "action": {
+    "type": "press",
+    "selector": "#drum",
+    "key": "ArrowRight"
+  },
+  "before": "26",
+  "expect": {
+    "selector": "#oNum",
+    "state": "text",
+    "value": "27"
+  }
+}

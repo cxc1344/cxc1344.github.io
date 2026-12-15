@@ -1,6 +1,15 @@
 {
-  "label": "Keyboard changes the visible weave draft from twill to plain",
-  "action": { "type": "press", "selector": "#loom button[data-loom-weave=plain]", "key": "Enter" },
-  "before": "twill",
-  "expect": { "selector": "#loom [data-weave-draft]", "state": "attribute", "name": "data-pattern", "value": "plain" }
+  "label": "Enter on the assembly control moves the visible model from 0 to 100 percent",
+  "action": {
+    "type": "press",
+    "selector": "#bix-pulse",
+    "key": "Enter"
+  },
+  "before": "0",
+  "expect": {
+    "selector": ".bix-view",
+    "state": "attribute",
+    "name": "data-teardown",
+    "value": "100"
+  }
 }

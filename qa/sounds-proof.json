@@ -1,0 +1,15 @@
+{
+  "label": "Play the Neon sound sample with Enter",
+  "action": {
+    "type": "press",
+    "selector": "[data-snd=neon] .play",
+    "key": "Enter"
+  },
+  "before": "false",
+  "expect": {
+    "selector": "[data-snd=neon] .play",
+    "state": "attribute",
+    "name": "aria-pressed",
+    "value": "true"
+  }
+}

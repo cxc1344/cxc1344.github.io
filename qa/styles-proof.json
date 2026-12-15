@@ -1,0 +1,15 @@
+{
+  "label": "Filter the catalog by dark designs",
+  "action": {
+    "type": "press",
+    "selector": "[data-filter=dark]",
+    "key": "Enter"
+  },
+  "before": "false",
+  "expect": {
+    "selector": "[data-filter=dark]",
+    "state": "attribute",
+    "name": "aria-pressed",
+    "value": "true"
+  }
+}

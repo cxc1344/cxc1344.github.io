@@ -1,0 +1,15 @@
+{
+  "label": "Choose a simulated directory listing",
+  "action": {
+    "type": "press",
+    "selector": "[data-c=ls]",
+    "key": "Enter"
+  },
+  "before": "false",
+  "expect": {
+    "selector": "[data-c=ls]",
+    "state": "attribute",
+    "name": "aria-pressed",
+    "value": "true"
+  }
+}

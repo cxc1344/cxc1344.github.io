@@ -1,0 +1,15 @@
+{
+  "label": "Switch the spring control off",
+  "action": {
+    "type": "press",
+    "selector": "#swCanvas",
+    "key": "Enter"
+  },
+  "before": "true",
+  "expect": {
+    "selector": "#swCanvas",
+    "state": "attribute",
+    "name": "aria-checked",
+    "value": "false"
+  }
+}

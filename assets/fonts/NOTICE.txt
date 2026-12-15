@@ -1,0 +1,91 @@
+Font credits
+============
+
+The local typefaces are bundled with Taste Engine v5.5.0 and are
+distributed under the SIL Open Font License 1.1. See LICENSE-OFL.txt.
+The two studio-sc files are reduced character sets built from the bundled
+Noto Sans SC files (400 and 800), for the text on the studio pages.
+
+Copyright statements from the font name tables
+------------------------------------------------
+
+Archivo Black
+Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack)
+
+Archivo SemiBold
+Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+
+Baloo 2
+Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+
+Barlow Condensed, Barlow Condensed Medium
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+Bodoni Moda 11pt
+Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+
+Bricolage Grotesque 96pt ExtraBold
+Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+
+Caveat
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+Chakra Petch, Chakra Petch Medium
+Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)
+
+Cormorant Garamond Light
+Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+DM Mono, DM Mono Medium
+Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
+
+Fraunces
+Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+
+Geist
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
+
+Geist Mono
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
+
+IBM Plex Mono, IBM Plex Mono Medium
+Copyright 2017 IBM Corp. All rights reserved.
+
+Instrument Serif
+Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+
+Inter
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+JetBrains Mono
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+Jost
+Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+
+Newsreader 16pt 16pt
+Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+
+Noto Sans SC, Noto Sans TC, Noto Sans TC Black
+© 2014-2021 Adobe (http://www.adobe.com/).
+
+Noto Serif SC, Noto Serif SC Light
+© 2017-2024 Adobe (http://www.adobe.com/).
+
+Nunito ExtraLight
+Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+
+Playfair Display
+Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display".
+
+Silkscreen
+Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)
+
+Source Serif 4
+© 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’.
+
+Space Grotesk Light
+Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+Space Mono
+Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)
